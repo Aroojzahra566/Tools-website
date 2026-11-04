@@ -34,24 +34,9 @@ export default function Page() {
             "This generator runs entirely in your browser. The password is created on your device with the Web Crypto API and is never sent to a server, saved or logged. It exists only on this page until you leave or generate a new one.",
         },
         {
-          question: "How random are the passwords?",
-          answer:
-            "Each character is chosen with crypto.getRandomValues(), the browser’s cryptographically secure random number generator. A technique called rejection sampling makes every allowed character equally likely, and the final order is shuffled with the same secure source. Math.random(), which is not designed for security, is never used.",
-        },
-        {
-          question: "Which password length should I choose?",
-          answer:
-            "16 characters, the default here, suits most accounts. Use 20 or 32 for important accounts such as email and banking, and drop to 12 or 8 only when a site won’t accept more. Adding length increases strength more than adding character types.",
-        },
-        {
           question: "What does the strength estimate mean?",
           answer:
             "It shows the approximate entropy in bits: the password length multiplied by log₂ of the number of possible characters. Each extra bit doubles the number of guesses an attacker would need on average. It applies only to randomly generated passwords. No password is unbreakable, and a strong password still needs to be kept private and unique.",
-        },
-        {
-          question: "Should I write my passwords down?",
-          answer:
-            "The safest approach is a reputable password manager, which stores every password securely so you only need to remember one strong master password. Turn on two-factor authentication wherever it is offered.",
         },
       ]}
     >
@@ -78,44 +63,99 @@ export default function Page() {
         <li><strong>Symbols:</strong> <code>{CHARACTER_SETS.symbols}</code></li>
       </ul>
 
-      <h2>Understanding password strength</h2>
+      <h2>Understanding the strength estimate</h2>
       <p>
-        With all four types enabled there are 87 possible characters, so each one adds about 6.4 bits of entropy. An
-        8-character password has about 52 bits, a 12-character password about 77 bits, a 16-character password about
-        103 bits, and a 20-character password about 129 bits. Using numbers only, the
-        same 16 characters give just 53 bits, which shows why a varied character set and a longer length both matter.
+        The label under the password is an estimate of its entropy in bits: the length multiplied by log₂ of the
+        number of possible characters. With all four types ticked there are 87 possible characters, so each one adds
+        about 6.4 bits. The labels use these thresholds:
+      </p>
+      <div className="overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Label</th>
+              <th scope="col">Entropy</th>
+              <th scope="col">Example with all four types</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Very weak</td>
+              <td>under 36 bits</td>
+              <td>4 or 5 characters</td>
+            </tr>
+            <tr>
+              <td>Weak</td>
+              <td>36 to 59 bits</td>
+              <td>8 characters (about 52 bits)</td>
+            </tr>
+            <tr>
+              <td>Fair</td>
+              <td>60 to 79 bits</td>
+              <td>12 characters (about 77 bits)</td>
+            </tr>
+            <tr>
+              <td>Strong</td>
+              <td>80 to 111 bits</td>
+              <td>16 characters (about 103 bits)</td>
+            </tr>
+            <tr>
+              <td>Very strong</td>
+              <td>112 bits or more</td>
+              <td>20 characters (about 129 bits)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Fewer character types lower the figure: 16 characters using numbers only give about 53 bits. The estimate is
+        only meaningful for passwords this tool creates at random. It can’t judge a password you typed yourself, and
+        it isn’t a guarantee: a password that is reused, phished or stored carelessly can be stolen however strong it
+        is.
       </p>
 
-      <h2>8, 12, 16 or 20 characters: which length should you choose?</h2>
+      <h2>Which length to choose</h2>
       <ul>
-        <li><strong>8 characters:</strong> only when a website won’t accept more. It is the minimum many services allow, not a good target.</li>
-        <li><strong>12 characters:</strong> a reasonable minimum for less important accounts that also use two-factor authentication.</li>
-        <li><strong>16 characters:</strong> the default here, and the length CISA recommends as a minimum. A good choice for most accounts.</li>
-        <li><strong>20 or more:</strong> for email, banking and your password manager, or whenever you’re storing the password rather than typing it.</li>
+        <li>
+          <strong>16 characters</strong> (the default) for most accounts. It matches the minimum the US Cybersecurity
+          and Infrastructure Security Agency (CISA) recommends.
+        </li>
+        <li>
+          <strong>20 or more</strong> for email, banking and anything a password manager fills in for you.
+        </li>
+        <li>
+          <strong>8 or 12</strong> only when a website won’t accept more. Turn on two-step sign-in for that account.
+        </li>
       </ul>
       <p>
-        Use the length buttons above the slider to switch quickly. Our guide to{" "}
-        <Link href="/blog/how-to-generate-a-strong-password">generating a strong password</Link> compares each
-        length and explains when symbols matter.
+        If a site rejects symbols, untick <strong>Symbols</strong> and add two or three characters instead. Our guide
+        to <Link href="/blog/how-to-create-strong-passwords">creating a strong password</Link> compares weak and
+        strong examples and explains how to make a memorable passphrase for the passwords you type yourself.
       </p>
 
-      <h2>Good password habits</h2>
+      <h2>Handling the password safely</h2>
       <ul>
-        <li>Use a different password for every account, so one leak cannot unlock the others.</li>
-        <li>Store passwords in a password manager rather than in notes, documents or chat messages.</li>
-        <li>Turn on two-factor authentication for email, banking and social media accounts.</li>
-        <li>Change a password promptly if a service tells you it has been involved in a data breach.</li>
+        <li>
+          <strong>Save it before you submit it.</strong> Paste it into your password manager first, so it isn’t lost
+          if the sign-up page fails.
+        </li>
+        <li>
+          <strong>Mind your clipboard.</strong> This tool doesn’t clear the clipboard after copying. If you use
+          clipboard history (Win + V on Windows) or a clipboard app, copy something else afterwards.
+        </li>
+        <li>
+          <strong>Hide it on shared screens.</strong> The password stays visible until you leave the page or
+          generate another. Use the eye button to hide it.
+        </li>
+        <li>
+          <strong>Use each password once.</strong> Generate a new one for every account, so a breach at one site
+          doesn’t expose the others.
+        </li>
       </ul>
       <p>
-        Need a password you can remember? Follow our{" "}
-        <Link href="/blog/how-to-create-strong-passwords">step-by-step guide to creating a strong password</Link>,
-        including random passphrases. To see what good and bad passwords look like, browse these{" "}
-        <Link href="/blog/strong-password-examples-and-suggestions">strong password examples</Link>, and for
-        password managers, multifactor authentication and phishing, read{" "}
-        <Link href="/blog/how-to-create-a-secure-password">how to create a secure password</Link>.
-      </p>
-      <p>
-        Need to share a Wi-Fi password with guests? You can turn it into a scannable code with the{" "}
+        Password managers, two-step sign-in and what to do after a data breach are explained in{" "}
+        <Link href="/blog/how-to-create-a-secure-password">how to create a secure password and protect your accounts</Link>
+        . To share a Wi-Fi password with guests, you can also turn it into a code with the{" "}
         <Link href="/qr-code-generator">QR Code Generator</Link>.
       </p>
     </ToolPage>

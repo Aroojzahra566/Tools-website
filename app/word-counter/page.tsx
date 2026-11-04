@@ -14,25 +14,6 @@ export default function Page() {
       tool={<WordCounter />}
       faqs={[
         {
-          question: "How does the word counter decide what counts as a word?",
-          answer:
-            "It uses your browser’s built-in Unicode word segmentation (Intl.Segmenter). Runs of letters or numbers count as words, and punctuation, spaces and emoji do not. Contractions such as “don’t” count as one word, while hyphenated words such as “well-known” count as two. Different word processors use slightly different rules, so counts may vary by a few words on long documents.",
-        },
-        {
-          question: "Does the character count include spaces?",
-          answer:
-            "The “Characters” figure includes spaces, tabs and line breaks. “Characters (no spaces)” excludes all whitespace. Emoji and accented letters count as one character each, matching what you see on screen.",
-        },
-        {
-          question: "How are sentences and paragraphs counted?",
-          answer:
-            "Sentences are found with your browser’s built-in sentence rules, so a sentence usually ends at a full stop, question mark or exclamation mark, including marks such as ۔ or । in other scripts. A line on its own, such as a heading, also counts as one sentence. Every non-empty line counts as a paragraph, so blank lines between paragraphs don’t change the total. Abbreviations like “e.g.” can occasionally split a sentence, so treat the sentence count as a close estimate.",
-        },
-        {
-          question: "How is reading time calculated?",
-          answer: `Reading time divides the word count by ${READING_WPM} words per minute, a commonly cited average for adults reading non-fiction silently. Speaking time uses ${SPEAKING_WPM} words per minute. Actual speed depends on the reader and how complex the text is.`,
-        },
-        {
           question: "How long does it take to read 1,000 words?",
           answer: `About ${Math.round(1000 / READING_WPM)} minutes reading silently at ${READING_WPM} words per minute, and about ${Math.round(1000 / SPEAKING_WPM)} minutes reading aloud at ${SPEAKING_WPM} words per minute. Paste your own text above to see the estimate for its exact length.`,
         },
@@ -67,12 +48,48 @@ export default function Page() {
 
       <h2>What each number means</h2>
       <ul>
-        <li><strong>Words</strong> – sequences of letters or digits, separated by spaces or punctuation.</li>
-        <li><strong>Characters</strong> – every visible character plus spaces and line breaks.</li>
-        <li><strong>Characters (no spaces)</strong> – the same count with all whitespace removed. Some publishers and translators price work using this number.</li>
-        <li><strong>Sentences</strong> – text segments ending in a full stop, question mark or exclamation mark, or the end of the text. Abbreviations such as “e.g.” can occasionally be read as a sentence end.</li>
-        <li><strong>Paragraphs</strong> – each block of text separated by a line break. Blank lines are ignored.</li>
-        <li><strong>Reading and speaking time</strong> – estimates based on average reading ({READING_WPM} words per minute) and speaking ({SPEAKING_WPM} words per minute) speeds.</li>
+        <li>
+          <strong>Words</strong> are found with your browser’s built-in Unicode word rules (<code>Intl.Segmenter</code>).
+          Runs of letters or numbers count as words; punctuation, spaces and emoji don’t. A contraction such as
+          “don’t” is one word, while a hyphenated word such as “well-known” is two.
+        </li>
+        <li>
+          <strong>Characters</strong> include every letter, digit, punctuation mark, space, tab and line break. Emoji
+          and accented letters count as one character each, matching what you see on screen.
+        </li>
+        <li>
+          <strong>Characters (no spaces)</strong> is the same count with all whitespace removed. Some publishers and
+          translators price work using this number.
+        </li>
+        <li>
+          <strong>Sentences</strong> use your browser’s sentence rules, so a sentence usually ends at a full stop,
+          question mark or exclamation mark, including marks such as ۔ or । in other scripts. A line on its own, such
+          as a heading, also counts as a sentence.
+        </li>
+        <li>
+          <strong>Paragraphs</strong> are non-empty lines, so blank lines between paragraphs don’t change the total.
+        </li>
+        <li>
+          <strong>Reading and speaking time</strong> divide the word count by {READING_WPM} words per minute, a commonly
+          cited average for adults reading non-fiction silently, and by {SPEAKING_WPM} words per minute for speaking.
+          Real speed depends on the reader and the text.
+        </li>
+      </ul>
+
+      <h2>Limitations</h2>
+      <ul>
+        <li>
+          Word processors and websites use slightly different word rules, so counts can differ by a few words on long
+          documents, mostly because of hyphens, numbers and symbols.
+        </li>
+        <li>
+          Abbreviations such as “e.g.” or “Dr.” can occasionally be read as the end of a sentence, so treat the
+          sentence count as a close estimate.
+        </li>
+        <li>
+          Chinese and Japanese are written without spaces, so the browser splits them into dictionary words and the
+          word count is an estimate. The character count is often more useful for those languages.
+        </li>
       </ul>
 
       <h2>Common length limits</h2>

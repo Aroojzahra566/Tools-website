@@ -20,6 +20,22 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // Articles merged into another article keep working: each old URL redirects permanently (308) to the article
+  // that now covers it, so links and search results still reach the right content.
+  async redirects() {
+    return [
+      {
+        source: "/blog/how-to-generate-a-strong-password",
+        destination: "/blog/how-to-create-strong-passwords",
+        permanent: true,
+      },
+      {
+        source: "/blog/strong-password-examples-and-suggestions",
+        destination: "/blog/how-to-create-strong-passwords",
+        permanent: true,
+      },
+    ];
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {

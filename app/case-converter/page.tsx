@@ -13,16 +13,6 @@ export default function Page() {
       tool={<CaseConverter />}
       faqs={[
         {
-          question: "How do I convert uppercase text to lowercase?",
-          answer:
-            "Paste the text into the box and select lowercase. The converted version appears in the result box while your original stays unchanged, so you can try another style. Select Copy result to copy it. This also fixes text typed with Caps Lock on: choose Sentence case to restore normal capitals at the start of each sentence.",
-        },
-        {
-          question: "What does a capitalization converter do?",
-          answer:
-            "It changes which letters are capitals without you retyping anything. This one offers four styles: UPPERCASE, lowercase, Title Case and Sentence case. Only the capitalization changes; punctuation, spacing and line breaks stay exactly as you wrote them.",
-        },
-        {
           question: "Does it work with multiple lines and paragraphs?",
           answer:
             "Yes. Line breaks and blank lines are kept. In Sentence case and Title Case, the first word of each new line is capitalized, so lists and headings on separate lines convert correctly.",
@@ -31,11 +21,6 @@ export default function Page() {
           question: "What is the difference between Title Case and Sentence case?",
           answer:
             "Title Case capitalizes the main words, as in “The Lord of the Rings”. Sentence case capitalizes only the first word of each sentence (and the word “I”), as in “The lord of the rings”. Sentence case is common for web headings and is how ordinary prose is written.",
-        },
-        {
-          question: "Which words stay lowercase in Title Case?",
-          answer:
-            "Short articles, conjunctions and prepositions such as a, an, the, and, but, or, of, in, on, at, to, by and for stay lowercase unless they are the first or last word, or follow a colon. Style guides (AP, Chicago, APA) differ slightly, so check your guide for important headlines.",
         },
         {
           question: "Is Title Case the same as “proper case”?",
@@ -67,11 +52,88 @@ export default function Page() {
 
       <h2>The four styles</h2>
       <ul>
-        <li><strong>UPPERCASE</strong> – every letter is a capital: <code>MEETING NOTES FOR MONDAY</code>. Useful for short labels and acronyms; long passages in capitals are harder to read.</li>
-        <li><strong>lowercase</strong> – every letter is small: <code>meeting notes for monday</code>. Handy for cleaning up text typed with Caps Lock on, tags and email addresses.</li>
-        <li><strong>Title Case</strong> – main words are capitalized: <code>Meeting Notes for Monday</code>. Used for headlines, book titles and headings.</li>
-        <li><strong>Sentence case</strong> – only the first word of each sentence is capitalized: <code>Meeting notes for monday</code>. Note that “Monday” would need fixing by hand.</li>
+        <li>
+          <strong>UPPERCASE</strong> makes every letter a capital. Useful for short labels and acronyms; long passages
+          in capitals are harder to read.
+        </li>
+        <li>
+          <strong>lowercase</strong> makes every letter small. Handy for tags, email addresses and text typed with
+          Caps Lock on.
+        </li>
+        <li>
+          <strong>Title Case</strong> capitalizes the main words. Used for headlines, book titles and headings.
+        </li>
+        <li>
+          <strong>Sentence case</strong> capitalizes the first word of each sentence and the word “I”. This is how
+          ordinary prose is written, and many websites use it for headings.
+        </li>
       </ul>
+
+      <h2>Before and after examples</h2>
+      <p>These are the converter’s actual results for three typical inputs:</p>
+      <div className="overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Style</th>
+              <th scope="col">
+                <code>THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG.</code>
+              </th>
+              <th scope="col">
+                <code>hello world. this is a test! is it working?</code>
+              </th>
+              <th scope="col">
+                <code>how to set up a NASA account in 5 steps</code>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Title Case</th>
+              <td>The Quick Brown Fox Jumps Over the Lazy Dog.</td>
+              <td>Hello World. This Is a Test! Is It Working?</td>
+              <td>How to Set up a NASA Account in 5 Steps</td>
+            </tr>
+            <tr>
+              <th scope="row">Sentence case</th>
+              <td>The quick brown fox jumps over the lazy dog.</td>
+              <td>Hello world. This is a test! Is it working?</td>
+              <td>How to set up a nasa account in 5 steps</td>
+            </tr>
+            <tr>
+              <th scope="row">lowercase</th>
+              <td>the quick brown fox jumps over the lazy dog.</td>
+              <td>hello world. this is a test! is it working?</td>
+              <td>how to set up a nasa account in 5 steps</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The third example shows both limits of automatic conversion. Title Case keeps “NASA” because it was already in
+        capitals, but writes “Set up” where many style guides would capitalize “Up”, because “up” is on the list of
+        small words. Sentence case can’t tell that “NASA” is an acronym, so it becomes “nasa”.
+      </p>
+
+      <h2>How Title Case decides which words to capitalize</h2>
+      <ul>
+        <li>
+          The first and last words are always capitalized, as is the first word after a colon, a full stop, a question
+          or exclamation mark, a dash or a line break.
+        </li>
+        <li>
+          These short words stay lowercase anywhere else: a, an, and, as, at, but, by, for, from, if, in, into, nor,
+          of, off, on, onto, or, per, so, than, the, to, up, via, vs, with and yet.
+        </li>
+        <li>
+          Words already written entirely in capitals, such as “PDF” or “UK”, are kept, unless your whole text is in
+          capitals. In that case everything is converted, because the tool can’t tell acronyms from shouting.
+        </li>
+      </ul>
+      <p>
+        This is a simplified headline style. AP, Chicago, APA and MLA each have their own rules for short words, so
+        check the guide you follow for important titles.
+      </p>
 
       <h2>Limitations of automatic conversion</h2>
       <p>

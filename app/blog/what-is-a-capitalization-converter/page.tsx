@@ -18,14 +18,13 @@ const s = {
   limits: "What automatic conversion can’t do",
   mistakes: "Common capitalization mistakes",
   faq: "Frequently asked questions",
-  summary: "Summary",
 };
 
 export default function Page() {
   return (
     <ArticleLayout slug={SLUG} toc={toc(s)}>
       <p>
-        <strong>The short answer:</strong> a capitalization converter is a tool that changes which letters in your
+        A capitalization converter is a tool that changes which letters in your
         text are capitals, without retyping anything. You paste text in, choose a style such as UPPERCASE, lowercase,
         Title Case or Sentence case, and copy the result. It is the quickest way to fix text typed with Caps Lock on or
         to make a set of headings consistent.
@@ -349,14 +348,6 @@ export default function Page() {
         ]}
       />
 
-      <h2 id="summary">{s.summary}</h2>
-      <p>
-        A capitalization converter switches text between UPPERCASE, lowercase, Title Case and Sentence case in one
-        click. Use sentence case to fix Caps Lock text and for many headings, title case for headlines, and capitals
-        only for short labels and acronyms. Then check names and acronyms by hand. Try it with the{" "}
-        <Link href="/case-converter">Case Converter</Link>, check the length of your text with the{" "}
-        <Link href="/word-counter">Word Counter</Link>, or browse all our <Link href="/tools">free tools</Link>.
-      </p>
     </ArticleLayout>
   );
 }

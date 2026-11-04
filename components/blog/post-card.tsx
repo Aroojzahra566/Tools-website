@@ -1,37 +1,42 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { LayoutGrid } from "lucide-react";
 import { ToolLogo } from "@/components/tool-logo";
 import { formatDate, postPath, type Post } from "@/lib/blog";
+import { getTool } from "@/lib/tools";
 
 /** Article card used on the blog listing, the homepage and related-article lists. */
 export function PostCard({ post, headingLevel = "h3" }: { post: Post; headingLevel?: "h2" | "h3" }) {
   const Heading = headingLevel;
   return (
-    <article className="group card relative flex h-full flex-col overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-(--shadow-card-hover) has-focus-visible:border-brand-600">
-      <div
-        aria-hidden="true"
-        className="flex h-28 items-center justify-center border-b border-line bg-linear-to-br from-brand-50 via-paper to-lilac-50"
-      >
-        <ToolLogo slug={post.tool} className="size-14 transition-transform duration-200 group-hover:-rotate-6" />
-      </div>
-      <div className="flex flex-1 flex-col p-6">
-        <p className="text-sm text-ink-600">
-          <time dateTime={post.published}>{formatDate(post.published)}</time> · {post.readingMinutes} min read
-        </p>
-        <Heading className="mt-2 text-lg leading-snug font-semibold text-ink-900">
-          <Link
-            href={postPath(post.slug)}
-            className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none"
-          >
-            {post.title}
-          </Link>
-        </Heading>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-600">{post.description}</p>
-        <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600" aria-hidden="true">
-          Read article
-          <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-        </span>
-      </div>
+    <article className="group card relative flex h-full flex-col p-6 transition-colors duration-150 hover:border-brand-200 has-focus-visible:border-brand-600">
+      <p className="flex items-center gap-2 text-sm text-ink-600">
+        {post.tool ? (
+          <>
+            <ToolLogo slug={post.tool} className="size-6 rounded-md" />
+            <span>{getTool(post.tool).name}</span>
+          </>
+        ) : (
+          <>
+            <span className="grid size-6 place-items-center rounded-md bg-ink-900 text-white" aria-hidden="true">
+              <LayoutGrid className="size-3.5" />
+            </span>
+            <span>All tools</span>
+          </>
+        )}
+      </p>
+      <Heading className="mt-3 text-lg leading-snug font-semibold text-ink-900">
+        <Link
+          href={postPath(post.slug)}
+          className="after:absolute after:inset-0 after:rounded-2xl group-hover:text-brand-700 focus-visible:outline-none"
+        >
+          {post.title}
+        </Link>
+      </Heading>
+      <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-600">{post.description}</p>
+      <p className="mt-4 text-sm text-ink-500">
+        {post.updated !== post.published && "Updated "}
+        <time dateTime={post.updated}>{formatDate(post.updated)}</time> · {post.readingMinutes} min read
+      </p>
     </article>
   );
 }

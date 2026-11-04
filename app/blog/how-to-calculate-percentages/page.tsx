@@ -20,14 +20,13 @@ const s = {
   calculator: "Using the Percentage Calculator",
   mistakes: "Common mistakes",
   faq: "Frequently asked questions",
-  summary: "Summary",
 };
 
 export default function Page() {
   return (
     <ArticleLayout slug={SLUG} toc={toc(s)}>
       <p>
-        <strong>The short answer:</strong> most percentage questions use one of three formulas.
+        Most percentage questions use one of three formulas.
       </p>
       <ul>
         <li>
@@ -379,15 +378,6 @@ export default function Page() {
         ]}
       />
 
-      <h2 id="summary">{s.summary}</h2>
-      <p>
-        Nearly every percentage question comes down to one of three ideas: take a percentage of a number, express one
-        number as a percentage of another, or measure the change from an original value. Convert percentages to
-        decimals, always divide by the right reference value, and remember that zero can’t be a starting point. For
-        quick answers with the working shown, use the{" "}
-        <Link href="/percentage-calculator">Percentage Calculator</Link>. You can find our other free calculators and
-        text tools on the <Link href="/tools">tools page</Link>.
-      </p>
     </ArticleLayout>
   );
 }

@@ -4,7 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { JsonLd } from "@/components/ui/json-ld";
 import { PostCard } from "./post-card";
-import { ToolCallout } from "./tool-callout";
+import { AllToolsCallout, ToolCallout } from "./tool-callout";
 import { formatDate, getPost, postPath, relatedPosts } from "@/lib/blog";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 import { faqPageData } from "@/lib/structured-data";
@@ -109,7 +109,7 @@ export function ArticleLayout({ slug, toc, children }: { slug: string; toc: TocI
 
       <div className="container-page pb-20">
         <div className="mx-auto max-w-3xl lg:mx-0">
-          <ToolCallout tool={post.tool} />
+          {post.tool ? <ToolCallout tool={post.tool} /> : <AllToolsCallout />}
           <Link
             href="/blog"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700"

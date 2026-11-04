@@ -39,23 +39,9 @@ export default function Page() {
             "Images that are already heavily compressed, very small, or simple graphics saved as PNG can grow when they are re-encoded. The tool tells you when this happens and lets you keep the original. Lowering the quality, resizing, or switching to WebP usually helps.",
         },
         {
-          question: "Why doesn’t the quality slider work for PNG?",
-          answer:
-            "PNG is a lossless format: it keeps every pixel exactly, so there is no quality setting to lower. Browsers can only save PNGs at full quality. To make a PNG smaller, resize it or convert it to WebP, which supports transparency, or to JPEG if you don’t need transparency.",
-        },
-        {
           question: "Does compressing remove photo metadata?",
           answer:
             "Yes. Re-encoding through a canvas does not copy EXIF metadata such as camera details or GPS location into the new file. The image is rotated correctly before saving, so photos stay the right way up.",
-        },
-        {
-          question: "Which image files can I compress?",
-          answer: `JPEG, PNG and WebP files up to ${formatBytes(MAX_FILE_BYTES)}, on a computer or in your phone’s browser. Other formats, such as HEIC photos or GIFs, aren’t supported, so convert them to JPEG first. Images above about 16.7 megapixels are scaled down automatically to stay within browser memory limits, and the tool tells you when this happens.`,
-        },
-        {
-          question: "Which output format should I choose?",
-          answer:
-            "Use JPEG for photos that need to work everywhere. Use WebP for the smallest files on the web; it also keeps transparency. Use PNG only when you need a lossless copy, such as for screenshots with sharp text.",
         },
       ]}
     >
@@ -102,11 +88,70 @@ export default function Page() {
         between browsers, as each uses its own encoder.
       </p>
 
-      <h2>Supported formats</h2>
-      <ul>
-        <li><strong>Input:</strong> JPEG (.jpg, .jpeg), PNG (.png) and WebP (.webp). Animated images are saved as a single still frame.</li>
-        <li><strong>Output:</strong> JPEG and PNG in all modern browsers, and WebP where your browser supports saving it (the option is disabled if not).</li>
-      </ul>
+      <h2>Settings and limits</h2>
+      <div className="overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Setting</th>
+              <th scope="col">Options</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Input files</th>
+              <td>
+                JPEG (.jpg, .jpeg), PNG and WebP, up to {formatBytes(MAX_FILE_BYTES)}. HEIC photos and GIFs aren’t
+                supported; animated WebP files are saved as a single still frame.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Output format</th>
+              <td>
+                JPEG and PNG in every modern browser, and WebP where your browser can save it (the option is disabled
+                if not).
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Quality</th>
+              <td>10% to 100%, starting at 75%. Applies to JPEG and WebP only, because PNG is lossless.</td>
+            </tr>
+            <tr>
+              <th scope="row">Target size</th>
+              <td>Under 20 KB, 50 KB, 100 KB, 200 KB, 500 KB or 1 MB</td>
+            </tr>
+            <tr>
+              <th scope="row">Resize</th>
+              <td>Keep the original, or limit the longest side to 3840, 2560, 1920, 1280 or 800 pixels</td>
+            </tr>
+            <tr>
+              <th scope="row">Very large images</th>
+              <td>
+                Above about 16.7 megapixels, images are scaled down to stay within browser memory limits, and the tool
+                tells you
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Quality, dimensions and file size</h2>
+      <p>
+        Two things decide the file size: the number of pixels and how heavily they are compressed. Halving the width
+        and height leaves a quarter of the pixels, which usually saves more space than any quality setting, so resize
+        first if the image is bigger than it will be displayed. Then lower the quality until you can see a difference
+        in the comparison view, and go back up a step.
+      </p>
+      <p>
+        Choosing a format matters too. Use JPEG for photos that must open everywhere, WebP for the smallest files on
+        websites (it also keeps transparency), and PNG when you need an exact, lossless copy, for example a screenshot
+        with sharp text. A PNG can only get smaller here by being resized or converted.
+      </p>
+      <p>
+        Results differ from image to image. A detailed photo of leaves compresses less than a plain sky, and an image
+        that was already compressed may barely shrink, or even grow. The tool shows the exact size before you download,
+        and tells you when the new file is larger than the original.
+      </p>
 
       <h2>Tips for smaller files</h2>
       <ul>
@@ -115,8 +160,8 @@ export default function Page() {
         <li>Screenshots and logos with flat colors often compress better as WebP than as JPEG, without the blurry edges JPEG can create.</li>
       </ul>
       <p>
-        Creating a QR code to share a link to your images? Try the{" "}
-        <Link href="/qr-code-generator">QR Code Generator</Link>.
+        Our guide to <Link href="/blog/how-to-compress-images-online">compressing images online</Link> explains lossy
+        and lossless compression, the right dimensions for websites, and how to reduce photo size on a phone.
       </p>
     </ToolPage>
   );

@@ -37,20 +37,26 @@ export default function TermsPage() {
         you process, and for the results you create, such as QR codes and compressed images.
       </p>
 
-      <h2>Accuracy and availability</h2>
+      <h2>Accuracy</h2>
       <p>
-        We work to make every tool accurate and explain how each one works on its page. However, the tools are provided
-        “as is” and “as available”, without warranties of any kind, express or implied, including fitness for a
-        particular purpose. We do not guarantee that the site will always be available, error-free or that results will
-        meet your needs. Please check important results, such as calculations used for financial decisions, before
-        relying on them. See our <Link href="/disclaimer">Disclaimer</Link> for more detail.
+        We work to make every tool accurate and explain how each one works on its page. However, the tools and guides
+        are provided “as is”, without warranties of any kind, express or implied, including fitness for a particular
+        purpose. Please check important results, such as calculations used for financial or academic decisions,
+        before relying on them. See our <Link href="/disclaimer">Disclaimer</Link> for more detail.
+      </p>
+
+      <h2>Availability</h2>
+      <p>
+        The site is free and provided “as available”. We may change, pause or remove tools or pages, and the site may
+        be unavailable at times, for example during maintenance or a hosting outage. Because the tools don’t store
+        your work, keep your own copies of text, images and passwords.
       </p>
 
       <h2>Passwords and security</h2>
       <p>
-        The Password Generator uses your browser’s cryptographically secure random number generator. You are responsible
-        for storing and using generated passwords safely. We never see the passwords you generate and cannot recover
-        them.
+        The Password Generator uses your browser’s cryptographically secure random number generator, and its strength
+        rating is an estimate. No password can be guaranteed safe from every attack. You are responsible for storing
+        and using generated passwords safely. We never see the passwords you generate and can’t recover them.
       </p>
 
       <h2>Limitation of liability</h2>
@@ -66,10 +72,10 @@ export default function TermsPage() {
         belongs to you.
       </p>
 
-      <h2>Third-party links and advertising</h2>
+      <h2>Advertising and third-party links</h2>
       <p>
-        The site may contain links to other websites and, in the future, advertisements from third parties. We are not
-        responsible for third-party content, products or services.
+        The site uses Google AdSense, so pages may show advertisements from third parties. Guides sometimes link to other websites, such as official security or style-guide sources. We
+        don’t control third-party ads or websites and aren’t responsible for their content, products or services.
       </p>
 
       <h2>Privacy</h2>

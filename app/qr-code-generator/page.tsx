@@ -18,81 +18,159 @@ export default function Page() {
             "Copy the full web address, including “https://”, and paste it into the box. Select Generate QR code, check the preview, then download it. Scan the downloaded image with your phone to confirm it opens the right page before you print or share it.",
         },
         {
-          question: "What can I put in a QR code?",
+          question: "How much text can a QR code hold?",
           answer:
-            "Any text up to 2,331 bytes: a website link, a short message, a reference number, an email link such as mailto:hello@example.com or a phone link such as tel:+15551234567. Most letters use one byte, while accented letters and emoji use two to four. Shorter content gives a simpler code that scans more easily.",
-        },
-        {
-          question: "How do I download my QR code?",
-          answer:
-            "Select Download PNG. The image is saved as qr-code.png at the size you chose. If you change the text, size or colors afterwards, select Generate QR code again so the download matches your new settings.",
-        },
-        {
-          question: "Can I change the size and colors?",
-          answer:
-            "Yes. Choose a size from 128 to 1,024 pixels and pick any foreground and background color. The tool warns you when the contrast is too low for reliable scanning. A dark code on a light background works best, and 768 pixels or more is a good size for print.",
+            "This generator accepts up to 2,331 bytes. Most English letters use one byte, while accented letters and emoji use two to four. In practice, keep links and messages as short as you can: a long link makes a dense pattern that is harder to scan when printed small.",
         },
         {
           question: "Do these QR codes expire?",
           answer:
-            "No. These are static QR codes: the text or URL is stored directly in the pattern, so the code keeps working for as long as the content it points to exists. There is no service in between that could be switched off. The trade-off is that you can’t change the destination after printing; you would need to generate a new code.",
-        },
-        {
-          question: "Do you track scans of my QR code?",
-          answer:
-            "No. The code contains exactly what you typed, with no tracking link or redirect added, so scans go straight to your content and we never see them.",
-        },
-        {
-          question: "Why won’t my QR code scan?",
-          answer:
-            "The most common causes are low contrast between the colors, an inverted code (light pattern on a dark background), printing it too small, or a missing “https://” at the start of a link. Keep a dark foreground on a light background and print the code at least 2 cm (about 0.8 inches) wide.",
+            "No. The text or link is stored in the pattern itself, so the code keeps working for as long as the content it points to exists. The trade-off is that you can’t change the destination after printing; you would need to generate a new code.",
         },
         {
           question: "Can I use the QR codes commercially?",
           answer:
             "Yes. The images you generate are yours to use on packaging, menus, flyers, business cards or anywhere else.",
         },
+        {
+          question: "Is the text I enter sent anywhere?",
+          answer:
+            "No. The code is drawn in your browser, so the link or text you enter, including a Wi-Fi password, is not sent to our servers or stored.",
+        },
       ]}
     >
       <h2>How to create a QR code</h2>
       <ol>
-        <li>Enter a URL (such as <code>https://example.com</code>) or any text in the box.</li>
-        <li>Choose the image size and, optionally, the foreground and background colors.</li>
-        <li>Select <strong>Generate QR code</strong> and check the preview.</li>
-        <li>Select <strong>Download PNG</strong>, then scan the downloaded image with your phone before you share or print it.</li>
+        <li>
+          Enter a full link (such as <code>https://example.com</code>) or any text in the box. The counter shows how
+          many of the 2,331 available bytes you have used.
+        </li>
+        <li>
+          Choose the image size, from 128 to 1,024 pixels, and optionally the foreground and background colors. The
+          tool warns you if the two colors don’t contrast enough to scan reliably.
+        </li>
+        <li>
+          Select <strong>Generate QR code</strong> and check the preview. If you change the text, size or colors
+          afterwards, generate it again so the preview and download match.
+        </li>
+        <li>
+          Select <strong>Download PNG</strong>. The image is saved as <code>qr-code.png</code> at the size you chose.
+        </li>
       </ol>
 
-      <h2>How QR codes work</h2>
+      <h2>What you can put in a QR code</h2>
       <p>
-        A QR code stores data as a grid of dark and light squares. The three large squares in the corners help a camera
-        find and straighten the code, and extra error-correction data lets it be read even if part of it is dirty or
-        damaged. This generator uses error-correction level M, which can recover from roughly 15% damage while keeping
-        the pattern reasonably simple.
+        The code contains exactly the text you enter. Phones decide what to do with it from its format:
+      </p>
+      <div className="overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Content</th>
+              <th scope="col">What to enter</th>
+              <th scope="col">What a phone does</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Website link</td>
+              <td>
+                <code>https://www.example.com/menu</code>
+              </td>
+              <td>Offers to open the page</td>
+            </tr>
+            <tr>
+              <td>Email address</td>
+              <td>
+                <code>mailto:hello@example.com</code>
+              </td>
+              <td>Starts a new email on most phones</td>
+            </tr>
+            <tr>
+              <td>Phone number</td>
+              <td>
+                <code>tel:+15551234567</code>
+              </td>
+              <td>Offers to call the number</td>
+            </tr>
+            <tr>
+              <td>Wi-Fi network</td>
+              <td>
+                <code>WIFI:T:WPA;S:MyNetwork;P:MyPassword;;</code>
+              </td>
+              <td>Offers to join the network</td>
+            </tr>
+            <tr>
+              <td>Plain text</td>
+              <td>A reference number or short note</td>
+              <td>Shows the text</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        For Wi-Fi, replace <code>MyNetwork</code> and <code>MyPassword</code> with your network name and password,
+        exactly as they are written, and use <code>T:nopass</code> for an open network. A map location or a
+        document works through a link: copy the place’s share link from Google Maps or Apple Maps, or upload the
+        file somewhere that gives it a public link, then encode that link. A QR code can point to a file but can’t
+        contain one.
       </p>
       <p>
-        The text is encoded exactly as you enter it. If it is a link, your phone’s camera will offer to open it. If it
-        is plain text, the phone will simply show the text.
+        Shorter content makes a simpler pattern with larger squares, which scans more easily from a distance. This
+        generator uses error-correction level M, which lets a code be read with roughly 15% of it damaged or dirty.
       </p>
 
-      <h2>Examples</h2>
+      <h2>How to scan and test your code</h2>
+      <ol>
+        <li>Open the downloaded PNG on your computer screen, or print a test copy at the size you plan to use.</li>
+        <li>
+          Point your phone’s camera app at it. Most current iPhone and Android cameras recognise QR codes without a
+          separate app, and show a banner with the link or text.
+        </li>
+        <li>Check that it opens the exact page, starts the right email or joins the right network.</li>
+        <li>Try a second phone, ideally a different brand, and scan from the distance people will actually use.</li>
+      </ol>
+      <p>
+        If it won’t scan, the usual causes are low contrast, a light pattern on a dark background, a code printed too
+        small, or a link typed without <code>https://</code>.
+      </p>
+
+      <h2>Static code limitations</h2>
+      <p>
+        Codes made here are <strong>static</strong>: the content is stored in the pattern itself. That has
+        advantages and limits:
+      </p>
       <ul>
-        <li><strong>Website link:</strong> <code>https://www.example.com/menu</code> for a restaurant table card.</li>
-        <li><strong>Email address:</strong> <code>mailto:hello@example.com</code> opens a new email on most phones.</li>
-        <li><strong>Phone number:</strong> <code>tel:+15551234567</code> offers to call the number.</li>
-        <li><strong>Location:</strong> open the place in Google Maps or Apple Maps, use <strong>Share</strong> to copy its link, and paste that link to make a QR code that opens the map.</li>
-        <li><strong>PDF or document:</strong> upload the file to a service that gives it a public link, such as your website or cloud storage, then encode that link. The QR code points to the file; it can’t contain the file itself.</li>
-        <li><strong>Plain text:</strong> a Wi-Fi password, a reference number or a short note.</li>
+        <li>
+          <strong>They don’t expire</strong> and don’t depend on any service, so the code works for as long as the
+          page or details it contains are valid.
+        </li>
+        <li>
+          <strong>They can’t be edited.</strong> To change the destination, create a new code and replace the
+          printed one. If you may need to change it later, encode a page you control and update that page instead.
+        </li>
+        <li>
+          <strong>There is no scan tracking.</strong> No redirect is added, so neither we nor you can count scans.
+        </li>
+        <li>
+          <strong>No logos or custom shapes.</strong> The tool creates standard square codes in the colors you choose,
+          as PNG images.
+        </li>
       </ul>
 
       <h2>Printing tips</h2>
       <ul>
-        <li>Download a larger size (768 px or more) for print so the edges stay sharp.</li>
-        <li>Leave the plain margin around the code. Scanners need this “quiet zone” to find the edges, so the generator adds one four modules (squares) wide, as the QR code standard recommends.</li>
-        <li>Dark colors on a light background scan most reliably. Avoid light-on-dark designs.</li>
+        <li>Download 768 px or larger for print, and print the code at least 2 cm (about 0.8 inches) wide.</li>
+        <li>
+          Keep the plain margin around the code. Scanners need this quiet zone to find the edges, so the generator
+          adds one four squares (modules) wide, as the QR code standard recommends.
+        </li>
+        <li>Use a dark foreground on a light background. Light-on-dark codes fail on many phones.</li>
       </ul>
       <p>
-        Sharing a Wi-Fi network or account? Use the <Link href="/password-generator">Password Generator</Link> to
-        create a strong password first.
+        Our guide to <Link href="/blog/how-to-create-a-qr-code">creating a QR code</Link> covers sizes for print,
+        Wi-Fi codes in more detail and when a dynamic code is worth paying for. To create a strong Wi-Fi password
+        first, use the <Link href="/password-generator">Password Generator</Link>.
       </p>
     </ToolPage>
   );

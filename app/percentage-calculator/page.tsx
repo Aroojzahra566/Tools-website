@@ -13,26 +13,6 @@ export default function Page() {
       tool={<PercentageCalculator />}
       faqs={[
         {
-          question: "How do I calculate a percentage of a number?",
-          answer:
-            "Divide the percentage by 100 and multiply by the number. For example, 20% of 150 is 0.20 × 150 = 30.",
-        },
-        {
-          question: "How do I find what percent one number is of another?",
-          answer:
-            "Divide the part by the whole and multiply by 100. For example, 45 out of 60 is 45 ÷ 60 × 100 = 75%. Enter the two numbers in “X is what percent of Y?” to get the answer with its formula.",
-        },
-        {
-          question: "How do I calculate the percentage increase or decrease between two numbers?",
-          answer:
-            "Subtract the original value from the new value, divide by the original value and multiply by 100. From 80 to 100 is (100 − 80) ÷ 80 × 100 = 25% higher; from 100 to 80 is (80 − 100) ÷ 100 × 100 = 20% lower. The two answers differ because each uses a different starting value.",
-        },
-        {
-          question: "How do I calculate my percentage of marks?",
-          answer:
-            "Divide the marks you obtained by the total marks and multiply by 100. For example, 68 out of 80 is 85%. For several subjects, add up all obtained marks and all total marks first: 847 out of 1,100 is 77%.",
-        },
-        {
           question: "What is the difference between percentage change and percentage difference?",
           answer:
             "Percentage change measures how much a value moved from a starting point, so the direction matters: 40 to 60 is a 50% increase. Percentage difference compares two values with no starting point by dividing their difference by their average: 40 and 60 differ by 40%.",
@@ -128,9 +108,20 @@ export default function Page() {
         (because 1 is 25% of 4). News reports and financial documents use these terms differently, so it is worth
         checking which one is meant.
       </p>
+      <h2>Input and rounding</h2>
+      <ul>
+        <li>
+          Use a full stop for decimals, as in <code>12.5</code>. Commas and spaces are accepted only as thousands
+          separators, as in <code>1,250</code>, so <code>12,5</code> is rejected rather than guessed.
+        </li>
+        <li>
+          Results are shown with up to six decimal places. Round them yourself to the precision your task needs, such
+          as two places for money.
+        </li>
+      </ul>
       <p>
-        Working with text instead of numbers? The <Link href="/word-counter">Word Counter</Link> gives instant word and
-        character totals.
+        For more worked examples, including discounts, tax and the most common mistakes, read our guide to{" "}
+        <Link href="/blog/how-to-calculate-percentages">calculating percentages</Link>.
       </p>
     </ToolPage>
   );

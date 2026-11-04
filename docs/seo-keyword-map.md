@@ -128,13 +128,11 @@ Intent key: **T** = transactional (wants to use a tool now), **I** = information
 
 | Page | Primary (candidate) | Intent | Links to |
 | --- | --- | --- | --- |
-| `/blog` | QuickToolsWorld guides | I | All nine articles (newest first), tools |
+| `/blog` | QuickToolsWorld guides | I | All seven articles (newest first), tools |
 | `/blog/how-to-compress-images-online` | how to compress images online | I | Image Compressor (callout, steps, FAQ, conclusion) |
 | `/blog/how-to-create-a-qr-code` | how to create a QR code | I | QR Code Generator |
-| `/blog/how-to-create-strong-passwords` | create strong password | I (step-by-step tutorial) | Password Generator, the other three password articles, QR article (Wi-Fi), `/tools` |
-| `/blog/how-to-generate-a-strong-password` | generate strong password | I/T (using a generator) | Password Generator, other password articles, `/tools` |
-| `/blog/how-to-create-a-secure-password` | create secure password | I (account protection) | Password Generator, strong and generate articles, `/tools` |
-| `/blog/strong-password-examples-and-suggestions` | suggest strong password | I (what a strong password looks like, getting suggestions) | Password Generator, other password articles, `/tools` |
+| `/blog/how-to-create-strong-passwords` | create strong password | I (examples, length, generator, passphrase) | Password Generator, secure-password article, QR article (Wi-Fi) |
+| `/blog/how-to-create-a-secure-password` | create secure password | I (account protection) | Password Generator, strong-password article |
 | `/blog/what-is-a-capitalization-converter` | capitalization converter | I | Case Converter, Word Counter, `/tools` |
 | `/blog/how-to-calculate-percentages` | how to calculate percentage | I | Percentage Calculator, `/tools` |
 | `/blog/how-to-count-words-and-characters` | how to count words and characters | I | Word Counter, Case Converter, `/tools`, `/blog` |
@@ -155,28 +153,33 @@ The suggested new URLs `/blog/how-to-calculate-percentage` and `/blog/how-to-cre
 
 Secondary topics each article covers are listed in its table of contents. Do not create separate pages for small keyword variations (for example "compress JPG" vs "compress JPEG"). They belong on the existing page.
 
-### Password and capitalization articles (added October 31, 2026)
+### Password and capitalization articles (October 31, 2026; consolidated November 4, 2026)
 
-Evidence: Search Console URL-prefix property, last 28 days to October 28, 2026 (988 impressions, 1 click, 262 queries). Figures are impressions, not search volume. AC = Google autocomplete (US, English), October 31, 2026. Before these articles, `/blog/how-to-create-strong-passwords` received 525 of the 988 impressions, mostly for the password queries below, so its URL was kept.
+Evidence: Search Console URL-prefix property, last 28 days to October 28, 2026 (988 impressions, 1 click, 262 queries). Figures are impressions, not search volume. AC = Google autocomplete (US, English), October 31, 2026. `/blog/how-to-create-strong-passwords` received 525 of the 988 impressions, mostly for the password queries below.
+
+On October 31, four password articles were published, one per query variation. After the AdSense low-value-content rejection, the November 4 audit (`docs/site-audit-2026-11.md`) found that three of them answered the same question. They were merged:
+
+| Old URL | Now | Status |
+| --- | --- | --- |
+| `/blog/how-to-generate-a-strong-password` | `/blog/how-to-create-strong-passwords` | 308 redirect (next.config.ts) |
+| `/blog/strong-password-examples-and-suggestions` | `/blog/how-to-create-strong-passwords` | 308 redirect (next.config.ts) |
 
 | Article | Primary | Secondary and long-tail | Evidence |
 | --- | --- | --- | --- |
-| How to Generate a Strong Password | generate strong password | generate secure password, strong random password, password length (8/12/14/16/20), symbols, generate password based on word, easy to remember | SC: generate strong password (59), generate password based on word (35), generate secure password (25), strong random password (7), 16 character password generator (1). AC: "… 8/14/16 characters", "… easy to remember", "… for me" |
-| How to Create a Secure Password | create secure password | secure password, password manager, password reuse, MFA, phishing, breach, change passwords | SC: create secure password (39), secure password (4), how to make a secure password (3), create a secure password (2), creating secure passwords (2). AC: "secure password manager", "creating secure passwords you can remember" |
-| Strong Password Examples and Suggestions | suggest strong password | strong password examples, suggested passwords, suggest new password, Chrome/iPhone suggestions, suggestion not showing, good passwords | SC: suggest strong password (39), suggested passwords (24), good passwords (4), suggest new password (4), suggest a strong password (2). AC: "… google not showing", "… chrome", "… iphone", "strong password examples easy to remember" |
-| How to Create a Strong Password (existing URL) | create strong password | create a strong password, create complex password, create a password, passphrase, unique passwords, password I can remember | SC: create strong password (37), create a strong password (35), create a password (27), create complex password (27), how to create a strong password (11). AC: "… that I can remember", "… with numbers letters and symbols" |
-| What Is a Capitalization Converter? | capitalization converter | convert uppercase to lowercase, lowercase to uppercase, title case, sentence case, title vs sentence case, APA | SC: capitalization converter (29), title case converter uk (5), upper word converter (1), caps converter (1). AC: "title case vs sentence case", "what is title case in apa", "convert uppercase to lowercase in word/excel" |
+| How to Create a Strong Password, With Examples | create strong password | generate strong password, suggest strong password, strong password examples, password length, passphrase, Chrome/iPhone suggestions, generate password based on word | SC: generate strong password (59), suggest strong password (39), create strong password (37), create a strong password (35), generate password based on word (35), create complex password (27), suggested passwords (24) |
+| How to Create a Secure Password and Protect Your Accounts | create secure password | password manager, password reuse, MFA, passkeys, phishing, breach, change passwords | SC: create secure password (39), secure password (4), how to make a secure password (3). AC: "secure password manager" |
+| What Is a Capitalization Converter? | capitalization converter | convert uppercase to lowercase, lowercase to uppercase, title case, sentence case, APA | SC: capitalization converter (29), title case converter uk (5). AC: "title case vs sentence case", "what is title case in apa" |
 
-Cannibalization controls: each password article has a different job (tutorial, generator settings, account security, examples and browser suggestions), a different H1, introduction, tables and FAQ set, and shares under 0.5% of its 8-word phrases with any other. Each links to the others where the reader needs that topic rather than repeating it. The capitalization article explains the topic; the `/case-converter` tool page stays the target for "case converter" tool searches.
-
-The suggested URL `/blog/how-to-create-a-strong-password` was not created; the "create strong password" article remains at `/blog/how-to-create-strong-passwords`, which already ranks for those queries.
+Rule: one article per user need, not per keyword variation. Variations such as "generate", "suggest" and "create" strong password are sections of the same article. The secure-password article is kept because it answers a different question (protecting accounts after the password exists).
 
 ## Internal linking rules
 
 - Homepage → all tools, `/blog` and each article.
 - Each tool page → breadcrumb, related tools, "Browse all tools" (`/tools`), and its guides (one "Read the guides" box listing all of them) plus contextual links in the body.
-- Each article → its tool near the top (callout), within the step-by-step instructions, in the FAQ where useful, and in the conclusion; plus "More guides".
-- "More guides" under each article → other guides for the same tool first, then the newest guides for other tools (up to six).
-- Homepage → the newest guide for each tool (six cards) and "Visit the blog".
-- Header and footer → Home, All Tools, Blog, About, Contact; footer also links every tool and legal page.
+- Each article → its tool in the body where the reader uses it, in the FAQ where useful, and in the closing tool box; plus "More guides".
+- "More guides" under each article → other guides for the same tool first, then the newest guides for other tools (three cards).
+- Homepage → the newest guide for each tool (six cards) and "All guides".
+- `/tools` → every tool grouped by task, with its limits and its guides.
+- Header → Home, Tools (menu listing all six tools and `/tools`), Blog, About, Contact. Footer → Home, All Tools, Blog, About Us, Contact Us, every tool and the three legal pages.
+- Don't add links only to reach a page (for example a closing "browse our other tools" sentence). Link when the reader needs the other page.
 - Use normal `<a href>` links with short, descriptive anchor text. No keyword-stuffed anchors.

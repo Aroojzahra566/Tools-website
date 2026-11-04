@@ -22,14 +22,13 @@ const s = {
   web: "Image sizes and optimization for websites",
   mistakes: "Common image compression mistakes",
   faq: "Frequently asked questions",
-  summary: "Summary",
 };
 
 export default function Page() {
   return (
     <ArticleLayout slug={SLUG} toc={toc(s)}>
       <p>
-        <strong>The short answer:</strong> to compress images online without an obvious drop in quality, first
+        To compress images online without an obvious drop in quality, first
         resize them to the dimensions you actually need, then save photos as JPEG or WebP at a quality setting of about
         70–85%. Compare the result with the original at full size before you use it. Graphics with sharp edges, text
         or transparency usually belong in PNG or WebP instead.
@@ -471,16 +470,6 @@ export default function Page() {
         ]}
       />
 
-      <h2 id="summary">{s.summary}</h2>
-      <p>
-        Good image compression comes down to three decisions: the right dimensions, the right format and a sensible
-        quality setting. Resize to the size you need, use JPEG or WebP for photos and PNG for graphics with text or
-        transparency, and always compare the result with the original. When you are ready, open the{" "}
-        <Link href="/image-compressor">Image Compressor</Link> to try it with your own image. Making a QR code for a
-        flyer or menu as well? Our guide to{" "}
-        <Link href="/blog/how-to-create-a-qr-code">creating a QR code</Link> covers the right size and format for
-        print.
-      </p>
     </ArticleLayout>
   );
 }

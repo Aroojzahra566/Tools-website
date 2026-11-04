@@ -18,14 +18,13 @@ const s = {
   differences: "Why counters sometimes disagree",
   tips: "Tips for hitting a word or character limit",
   faq: "Frequently asked questions",
-  summary: "Summary",
 };
 
 export default function Page() {
   return (
     <ArticleLayout slug={SLUG} toc={toc(s)}>
       <p>
-        <strong>The short answer:</strong> paste your text into an online word counter and it shows the number of
+        Paste your text into an online word counter and it shows the number of
         words, characters, sentences and paragraphs straight away. A <strong>word</strong> is a run of letters or
         digits, while a <strong>character</strong> is every single letter, digit, punctuation mark and, in most counts,
         every space. When a limit is set in characters, check whether it includes spaces, because the two figures can
@@ -382,14 +381,6 @@ export default function Page() {
         ]}
       />
 
-      <h2 id="summary">{s.summary}</h2>
-      <p>
-        Words and characters measure different things: use the word count for essays and articles, and the character
-        count, usually including spaces, for posts, messages and forms. Sentence and paragraph counts help you check
-        structure, and small differences between tools come from different rules, not errors. To check your own text,
-        open the <Link href="/word-counter">Word Counter</Link>, and for more step-by-step guides, browse the{" "}
-        <Link href="/blog">blog</Link>.
-      </p>
     </ArticleLayout>
   );
 }

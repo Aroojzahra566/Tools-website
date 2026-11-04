@@ -9,24 +9,21 @@ export const metadata = postMetadata(SLUG);
 const s = {
   difference: "Strong password vs secure password",
   stolen: "How passwords are actually stolen",
-  create: "How to create a secure password",
   reuse: "Why password reuse is so dangerous",
   managers: "Use a password manager",
   mfa: "Turn on multifactor authentication",
   phishing: "Phishing: don’t hand your password over",
   breach: "What to do if a password is exposed",
   change: "Should you change passwords regularly?",
-  mistakes: "Common password security mistakes",
   plan: "A simple plan for securing your accounts",
   faq: "Frequently asked questions",
-  summary: "Summary",
 };
 
 export default function Page() {
   return (
     <ArticleLayout slug={SLUG} toc={toc(s)}>
       <p>
-        <strong>The short answer:</strong> to create a secure password, generate a long, random password that you use
+        To create a secure password, generate a long, random password that you use
         for one account only, store it in a password manager, and protect the account with multifactor
         authentication. Then keep it secure: never type it into a page you reached from an unexpected link, and change
         it straight away if the service reports a breach.
@@ -125,33 +122,11 @@ export default function Page() {
         of this guide.
       </p>
 
-      <h2 id="create">{s.create}</h2>
-      <ol>
-        <li>
-          <strong>Make it long and random.</strong> Use a{" "}
-          <Link href="/password-generator">password generator</Link> or your password manager, with 16 or more
-          characters. Our guide to{" "}
-          <Link href="/blog/how-to-generate-a-strong-password">generating a strong password</Link> explains which
-          settings to choose.
-        </li>
-        <li>
-          <strong>Use it for one account only.</strong> Generate a fresh password for every site.
-        </li>
-        <li>
-          <strong>Save it in a password manager</strong> before you submit it.
-        </li>
-        <li>
-          <strong>Add a second factor</strong> to the account, such as an authenticator app or a passkey.
-        </li>
-        <li>
-          <strong>Set up recovery options</strong> you control, such as a current phone number and backup codes stored
-          safely, so you aren’t locked out later.
-        </li>
-      </ol>
       <p>
-        For the few passwords you have to type from memory, such as your password manager’s main password, follow our{" "}
-        <Link href="/blog/how-to-create-strong-passwords">step-by-step guide to creating a strong password</Link> by
-        hand with a random passphrase.
+        Creating the password itself is the easy part: generate 16 or more random characters, or a passphrase of
+        random words for the few you type, as our{" "}
+        <Link href="/blog/how-to-create-strong-passwords">guide to creating a strong password</Link> explains step by
+        step. The rest of this guide is about what happens next.
       </p>
 
       <h2 id="reuse">{s.reuse}</h2>
@@ -188,6 +163,10 @@ export default function Page() {
         <li>Give it a long, unique main password or passphrase that you use nowhere else.</li>
         <li>Turn on multifactor authentication for the password manager or the account it belongs to.</li>
         <li>Set up its recovery method, because losing access to it means losing access to everything inside.</li>
+        <li>
+          Use its sharing feature when someone else needs a password, instead of sending it by text message, chat or
+          email.
+        </li>
       </ul>
       <p>
         The UK National Cyber Security Centre’s guide to{" "}
@@ -298,30 +277,6 @@ export default function Page() {
         passwords known to have been breached.
       </p>
 
-      <h2 id="mistakes">{s.mistakes}</h2>
-      <ul>
-        <li>
-          <strong>Reusing a password</strong> on more than one site, even with a small change.
-        </li>
-        <li>
-          <strong>Keeping passwords in plain text</strong>, such as notes apps, spreadsheets or emails to yourself.
-        </li>
-        <li>
-          <strong>Sharing passwords</strong> by text message or chat. Use your password manager’s sharing feature
-          instead.
-        </li>
-        <li>
-          <strong>Leaving email without MFA</strong>, which puts every account it can reset at risk.
-        </li>
-        <li>
-          <strong>Ignoring breach alerts</strong> from services or your password manager.
-        </li>
-        <li>
-          <strong>Signing in on shared computers</strong> and staying signed in, or saving passwords in a browser that
-          other people use.
-        </li>
-      </ul>
-
       <h2 id="plan">{s.plan}</h2>
       <p>You don’t have to fix every account at once. Work through them in order of importance:</p>
       <ol>
@@ -369,14 +324,6 @@ export default function Page() {
         ]}
       />
 
-      <h2 id="summary">{s.summary}</h2>
-      <p>
-        A secure password is more than a strong one. Generate a long, random password, use it for one account, keep it
-        in a password manager and back it up with multifactor authentication. Watch for phishing, and change passwords
-        when there’s a breach rather than on a schedule. Create your next password with the{" "}
-        <Link href="/password-generator">Password Generator</Link>, or browse our other{" "}
-        <Link href="/tools">free tools</Link>.
-      </p>
     </ArticleLayout>
   );
 }

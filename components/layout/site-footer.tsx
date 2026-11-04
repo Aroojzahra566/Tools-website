@@ -4,11 +4,12 @@ import { CurrentYear } from "./current-year";
 import { siteConfig } from "@/lib/site";
 import { tools, toolPath } from "@/lib/tools";
 
-const companyLinks = [
-  { href: "/about", label: "About Us" },
-  { href: "/contact", label: "Contact Us" },
+const siteLinks = [
+  { href: "/", label: "Home" },
   { href: "/tools", label: "All Tools" },
   { href: "/blog", label: "Blog" },
+  { href: "/about", label: "About Us" },
+  { href: "/contact", label: "Contact Us" },
 ];
 
 const legalLinks = [
@@ -63,7 +64,7 @@ export function SiteFooter() {
           title="Tools"
           links={tools.map((t) => ({ href: toolPath(t.slug), label: t.name }))}
         />
-        <FooterColumn title="Company" links={companyLinks} />
+        <FooterColumn title="Site" links={siteLinks} />
         <FooterColumn title="Legal" links={legalLinks} />
       </div>
       <div className="border-t border-line">

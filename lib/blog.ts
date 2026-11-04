@@ -18,8 +18,8 @@ export interface Post {
   updated: string;
   /** Rounded estimate at 238 words per minute. */
   readingMinutes: number;
-  /** The tool this article explains. */
-  tool: ToolSlug;
+  /** The tool this article explains. Leave it out for overview articles that cover all the tools. */
+  tool?: ToolSlug;
 }
 
 export const posts: readonly Post[] = [
@@ -31,13 +31,13 @@ export const posts: readonly Post[] = [
       "Learn how to compress JPG, PNG and WebP images online, reduce photo file size, choose the right dimensions for websites, and check quality.",
     published: "2026-10-22",
     updated: "2026-10-25",
-    readingMinutes: 12,
+    readingMinutes: 11,
     tool: "image-compressor",
   },
   {
     slug: "how-to-create-a-qr-code",
     title: "How to Create a QR Code from a Link or Text",
-    metaTitle: "How to Create a QR Code from a Link or Text | QuickToolsWorld",
+    metaTitle: "How to Create a QR Code from a Link, Text or Wi-Fi",
     description:
       "Create a QR code from a link, text or Wi-Fi details, choose the size and colors, test it before printing, and learn when you need a dynamic code.",
     published: "2026-10-22",
@@ -47,13 +47,13 @@ export const posts: readonly Post[] = [
   },
   {
     slug: "how-to-create-strong-passwords",
-    title: "How to Create a Strong Password: A Step-by-Step Guide",
-    metaTitle: "How to Create a Strong Password: A Step-by-Step Guide",
+    title: "How to Create a Strong Password, With Examples",
+    metaTitle: "How to Create a Strong Password, With Examples",
     description:
-      "Create a strong password step by step, by hand or with a generator: random passphrases, length, site password rules and a unique password for each account.",
+      "See what strong and weak passwords look like, how long a password should be, and how to create one with a generator, your browser or random words.",
     published: "2026-10-22",
-    updated: "2026-10-31",
-    readingMinutes: 7,
+    updated: "2026-11-04",
+    readingMinutes: 8,
     tool: "password-generator",
   },
   {
@@ -79,36 +79,14 @@ export const posts: readonly Post[] = [
     tool: "word-counter",
   },
   {
-    slug: "how-to-generate-a-strong-password",
-    title: "How to Generate a Strong Password, and Which Settings to Use",
-    metaTitle: "How to Generate a Strong Password: Length and Settings",
-    description:
-      "Generate a strong random password in seconds: which length and character types to choose, how generators work, and how to copy and store the result safely.",
-    published: "2026-10-31",
-    updated: "2026-10-31",
-    readingMinutes: 7,
-    tool: "password-generator",
-  },
-  {
     slug: "how-to-create-a-secure-password",
     title: "How to Create a Secure Password and Protect Your Accounts",
     metaTitle: "How to Create a Secure Password and Protect Your Accounts",
     description:
       "A secure password is strong, unique and well protected. Learn how passwords get stolen and how password managers, MFA and breach checks keep accounts safe.",
     published: "2026-10-31",
-    updated: "2026-10-31",
-    readingMinutes: 8,
-    tool: "password-generator",
-  },
-  {
-    slug: "strong-password-examples-and-suggestions",
-    title: "Strong Password Examples and Suggestions: What a Good Password Looks Like",
-    metaTitle: "Strong Password Suggestions and Examples to Learn From",
-    description:
-      "See what strong and weak passwords look like, why predictable patterns fail, and how to get a strong password suggestion from Chrome, iPhone or a generator.",
-    published: "2026-10-31",
-    updated: "2026-10-31",
-    readingMinutes: 6,
+    updated: "2026-11-04",
+    readingMinutes: 7,
     tool: "password-generator",
   },
   {
@@ -142,14 +120,14 @@ export function postsByDate(): Post[] {
 /** The newest guide for each tool, for compact listings such as the homepage. */
 export function latestPostPerTool(): Post[] {
   const seen = new Set<ToolSlug>();
-  return postsByDate().filter((p) => !seen.has(p.tool) && (seen.add(p.tool), true));
+  return postsByDate().filter((p) => p.tool !== undefined && !seen.has(p.tool) && (seen.add(p.tool), true));
 }
 
 /**
  * Related articles: other guides for the same tool first, then the newest
  * guides for other tools, up to `limit`.
  */
-export function relatedPosts(slug: string, limit = 6): Post[] {
+export function relatedPosts(slug: string, limit = 3): Post[] {
   const post = getPost(slug);
   const others = postsByDate().filter((p) => p.slug !== slug);
   const sameTool = others.filter((p) => p.tool === post.tool);

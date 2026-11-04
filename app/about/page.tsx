@@ -100,29 +100,38 @@ export default function AboutPage() {
         <Link href="/blog/what-is-a-capitalization-converter">capitalization converter</Link> does.
       </p>
 
-      <h2>What we care about</h2>
-      <h3>Simplicity</h3>
+      <h2>How the tools and guides are maintained</h2>
+      <ul>
+        <li>
+          <strong>Methods are documented.</strong> Each tool page explains how its results are worked out, such as the
+          word and sentence rules the Word Counter uses or the formulas behind each percentage calculation, and states
+          its limits.
+        </li>
+        <li>
+          <strong>Examples come from the tools.</strong> Worked examples on tool pages and in guides, such as the case
+          conversions and password strength figures, are produced with the same code the tools run.
+        </li>
+        <li>
+          <strong>Guides cite their sources and show dates.</strong> Facts such as password-length recommendations or
+          style-guide rules link to the organisation that published them, and every guide shows when it was
+          published and last updated.
+        </li>
+        <li>
+          <strong>Mistakes are corrected.</strong> If you report an error, we check it, fix the tool or page, and update
+          the date on any guide that changes.
+        </li>
+      </ul>
       <p>
-        Every tool does one job, with the tool itself at the top of the page and clear labels on every control. There
-        are no sign-ups, no usage limits and no premium tiers.
+        The tools adapt to phones, tablets and computers, can be used with a keyboard, and respect your device’s
+        reduced-motion setting. If something is hard to use with your setup, please{" "}
+        <Link href="/contact">tell us</Link>.
       </p>
-      <h3>Usability and accessibility</h3>
+
+      <h2>Privacy</h2>
       <p>
-        The tools adapt to phones, tablets and computers. Controls can be used with a keyboard, have visible focus
-        indicators and screen reader labels, and the site respects your device’s reduced-motion setting. If something is
-        hard to use with your setup, please <Link href="/contact">tell us</Link>.
-      </p>
-      <h3>Privacy</h3>
-      <p>
-        All six tools process your input in your browser. Your text, images and passwords are not uploaded to our
-        servers. Our <Link href="/privacy-policy">Privacy Policy</Link> explains exactly what information the site does
-        and doesn’t handle.
-      </p>
-      <h3>Helpful, reliable results</h3>
-      <p>
-        We aim for tools that give correct, predictable results. Each tool page explains how its results are worked out
-        and where its limits are, for example that title-case conversion can’t recognize every proper noun, or that
-        sentence counts are estimates. If you spot a mistake, we want to fix it.
+        The tools process what you enter in your browser, so your text, images and passwords are not uploaded. The
+        site is hosted by Vercel and loads Google’s AdSense script. Our <Link href="/privacy-policy">Privacy Policy</Link>{" "}
+        explains what each of these services receives.
       </p>
 
       <h2>Get in touch</h2>

@@ -22,14 +22,13 @@ const s = {
   safety: "Privacy and safety",
   mistakes: "Common mistakes",
   faq: "Frequently asked questions",
-  summary: "Summary",
 };
 
 export default function Page() {
   return (
     <ArticleLayout slug={SLUG} toc={toc(s)}>
       <p>
-        <strong>The short answer:</strong> paste your link or text into a QR code generator, generate the code, check
+        Paste your link or text into a QR code generator, generate the code, check
         that it scans with your phone, and download it as an image. For printing, choose a large image size, keep dark
         modules on a light background, and leave the blank margin around the code untouched.
       </p>
@@ -401,15 +400,6 @@ export default function Page() {
         ]}
       />
 
-      <h2 id="summary">{s.summary}</h2>
-      <p>
-        Creating a QR code is quick. Making one that works every time takes a little care: encode the exact URL with{" "}
-        <code>https://</code>, choose a size suited to where it will appear, keep dark modules on a light background
-        with an intact quiet zone, and test it on real phones. Ready to make yours? Open the{" "}
-        <Link href="/qr-code-generator">QR Code Generator</Link>. If the code will appear next to a photo on a website
-        or flyer, our guide to <Link href="/blog/how-to-compress-images-online">compressing images</Link> helps keep
-        the page fast.
-      </p>
     </ArticleLayout>
   );
 }

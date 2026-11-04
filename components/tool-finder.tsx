@@ -32,12 +32,8 @@ export function ToolFinder({ intro, aside }: { intro: ReactNode; aside?: ReactNo
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-line bg-linear-to-b from-surface to-canvas pt-14 pb-16 sm:pt-20 sm:pb-20">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,var(--color-line-strong)_1px,transparent_0)] mask-[radial-gradient(ellipse_at_top_left,black_20%,transparent_65%)] bg-size-[22px_22px]"
-        />
-        <div className="relative container-page grid items-center gap-12 lg:grid-cols-[1.15fr_1fr]">
+      <section className="border-b border-line bg-surface pt-12 pb-14 sm:pt-16 sm:pb-16">
+        <div className={`container-page ${aside ? "grid items-center gap-12 lg:grid-cols-[1.15fr_1fr]" : ""}`}>
           <div>
             {intro}
             <form role="search" onSubmit={onSubmit} className="mt-8 max-w-xl">
@@ -57,7 +53,7 @@ export function ToolFinder({ intro, aside }: { intro: ReactNode; aside?: ReactNo
                   placeholder="Find a tool..."
                   autoComplete="off"
                   aria-describedby={`${inputId}-status`}
-                  className="h-14 w-full rounded-2xl transition-shadow border border-line-strong bg-paper pr-12 pl-12 text-base text-ink-900 shadow-(--shadow-card) placeholder:text-ink-500 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/15 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+                  className="h-13 w-full rounded-xl transition-shadow border border-line-strong bg-paper pr-12 pl-12 text-base text-ink-900 shadow-(--shadow-card) placeholder:text-ink-500 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/15 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
                 />
                 {query && (
                   <button
@@ -82,7 +78,7 @@ export function ToolFinder({ intro, aside }: { intro: ReactNode; aside?: ReactNo
         </div>
       </section>
 
-      <section id="tools" aria-labelledby="tools-heading" className="container-page mt-16 scroll-mt-24 sm:mt-20">
+      <section id="tools" aria-labelledby="tools-heading" className="container-page mt-12 scroll-mt-24 sm:mt-14">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <h2 id="tools-heading" className="text-2xl font-semibold tracking-tight text-ink-900">
             {query.trim() ? "Search results" : "All tools"}
