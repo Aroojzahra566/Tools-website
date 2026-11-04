@@ -136,6 +136,7 @@ Intent key: **T** = transactional (wants to use a tool now), **I** = information
 | `/blog/what-is-a-capitalization-converter` | capitalization converter | I | Case Converter, Word Counter, `/tools` |
 | `/blog/how-to-calculate-percentages` | how to calculate percentage | I | Percentage Calculator, `/tools` |
 | `/blog/how-to-count-words-and-characters` | how to count words and characters | I | Word Counter, Case Converter, `/tools`, `/blog` |
+| `/blog/easy-to-use-online-tools-for-everyday-tasks` | easy-to-use online tools (secondary: QuickToolsWorld, online productivity tools, tools for students, free tools online) | I/C (which tool for which task, who the site suits) | All six tools, all seven tool guides, `/tools`, Privacy Policy. Overview article with no `tool` in `lib/blog.ts`, so it stays off the homepage's one-guide-per-tool cards. "free online tools" stays the homepage's primary keyword. |
 
 ### Article keyword mapping (updated October 25, 2026)
 

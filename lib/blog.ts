@@ -24,6 +24,16 @@ export interface Post {
 
 export const posts: readonly Post[] = [
   {
+    slug: "easy-to-use-online-tools-for-everyday-tasks",
+    title: "Easy-to-Use Online Tools for Everyday Tasks: A Practical Guide to QuickToolsWorld",
+    metaTitle: "Easy-to-Use Online Tools: A Guide to QuickToolsWorld",
+    description:
+      "What QuickToolsWorld’s six free online tools do, how to use each one step by step, and how students, writers and professionals can save time with them.",
+    published: "2026-11-04",
+    updated: "2026-11-04",
+    readingMinutes: 15,
+  },
+  {
     slug: "how-to-compress-images-online",
     title: "How to Compress Images Online Without Losing Too Much Quality",
     metaTitle: "How to Compress Images Online Without Losing Quality",
