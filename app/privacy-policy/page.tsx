@@ -61,6 +61,11 @@ export default function PrivacyPolicyPage() {
       <ul>
         <li>Text you type or paste, and the numbers you calculate with, are processed on the page itself.</li>
         <li>
+          PDFs and text files you open in the Word Counter are read from your device by your browser. PDF text is
+          extracted on the page with PDF.js, an open-source library served from our own domain. The file is not
+          uploaded.
+        </li>
+        <li>
           Images you choose are read from your device and re-encoded by your browser. They are not uploaded, and the
           compressed file is created on your device.
         </li>
@@ -185,7 +190,7 @@ export default function PrivacyPolicyPage() {
       <h2 id="contact">Contact</h2>
       <p>
         Questions about this policy can be sent to <Email /> or through the <Link href="/contact">contact page</Link>.
-        See also our <Link href="/terms">Terms of Use</Link> and <Link href="/disclaimer">Disclaimer</Link>.
+        See also our <Link href="/terms">Terms &amp; Conditions</Link> and <Link href="/disclaimer">Disclaimer</Link>.
       </p>
     </InfoPage>
   );

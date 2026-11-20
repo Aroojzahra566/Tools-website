@@ -22,6 +22,7 @@ export function ToolPage({
   tool,
   children,
   faqs,
+  guideOrder,
 }: {
   slug: ToolSlug;
   intro: ReactNode;
@@ -30,10 +31,13 @@ export function ToolPage({
   /** Guide content (how to use, how it works, examples). */
   children: ReactNode;
   faqs: FaqItem[];
+  /** Slugs of this tool's guides in the order to list them. Guides not named follow in registry order. */
+  guideOrder?: string[];
 }) {
   const meta = getTool(slug);
   const related = meta.related.map(getTool);
-  const guides = postsForTool(slug);
+  const rank = (s: string) => (guideOrder?.includes(s) ? guideOrder.indexOf(s) : Number.MAX_SAFE_INTEGER);
+  const guides = [...postsForTool(slug)].sort((a, b) => rank(a.slug) - rank(b.slug));
 
   return (
     <>

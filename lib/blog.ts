@@ -24,6 +24,138 @@ export interface Post {
 
 export const posts: readonly Post[] = [
   {
+    slug: "pdf-word-counter",
+    title: "PDF Word Counter: How to Count Words in a PDF Accurately",
+    metaTitle: "PDF Word Counter: Count Words in a PDF Online, Free",
+    description:
+      "Count the words in a PDF in your browser, without uploading it. Learn why scanned PDFs need OCR and why PDF word counts can differ from Word or Google Docs.",
+    published: "2026-11-20",
+    updated: "2026-11-20",
+    readingMinutes: 6,
+    tool: "word-counter",
+  },
+  {
+    slug: "how-word-counters-work",
+    title: "How Word Counters Work: What Counts as a Word and Why Totals Differ",
+    metaTitle: "How Word Counters Work, and Why Word Counts Differ",
+    description:
+      "How word counters decide what a word is, why hyphens, numbers and links change the total between tools, and how to choose a counter you can trust for strict limits.",
+    published: "2026-11-20",
+    updated: "2026-11-20",
+    readingMinutes: 6,
+    tool: "word-counter",
+  },
+  {
+    slug: "word-frequency-counter",
+    title: "Word Frequency Counter: Find Your Most Repeated Words",
+    metaTitle: "Word Frequency Counter: Find Repeated Words in Text",
+    description:
+      "See how often each word appears in your text, why “the” always comes first, how stop words change the results, and how to use frequency to cut repetition.",
+    published: "2026-11-20",
+    updated: "2026-11-20",
+    readingMinutes: 5,
+    tool: "word-counter",
+  },
+  {
+    slug: "word-counter-for-books",
+    title: "Word Counter for Books: Manuscript Length, Chapters and Genre Ranges",
+    metaTitle: "Word Counter for Books: Novel and Manuscript Word Counts",
+    description:
+      "Count the words in a book manuscript, track chapter lengths and progress, and compare your draft with commonly quoted novel lengths by genre.",
+    published: "2026-11-20",
+    updated: "2026-11-20",
+    readingMinutes: 6,
+    tool: "word-counter",
+  },
+  {
+    slug: "word-counter-without-brackets",
+    title: "Word Counter Without Brackets: Exclude Text in Parentheses",
+    metaTitle: "Word Counter Without Brackets or Parentheses",
+    description:
+      "Count words while leaving out text in parentheses, square brackets or curly braces, such as citations and stage directions, with worked examples and manual methods.",
+    published: "2026-11-20",
+    updated: "2026-11-20",
+    readingMinutes: 5,
+    tool: "word-counter",
+  },
+  {
+    slug: "percentage-increase-calculator",
+    title: "Percentage Increase Calculator: Find the Increase Between Two Numbers",
+    metaTitle: "Percentage Increase Calculator, With Formula and Examples",
+    description:
+      "Find the percentage increase between two numbers with a free calculator, then check the formula, worked examples for prices, pay and sales, and Excel formulas.",
+    published: "2026-11-06",
+    updated: "2026-11-06",
+    readingMinutes: 7,
+    tool: "percentage-calculator",
+  },
+  {
+    slug: "how-to-calculate-percentage-increases",
+    title: "How to Calculate Percentage Increases, Step by Step",
+    metaTitle: "How to Calculate Percentage Increases: A Step-by-Step Guide",
+    description:
+      "Learn to work out a percentage increase by hand in three steps, check your answer, and solve price, salary and exam-mark problems, including working backwards.",
+    published: "2026-11-06",
+    updated: "2026-11-06",
+    readingMinutes: 7,
+    tool: "percentage-calculator",
+  },
+  {
+    slug: "how-to-check-word-count-on-google-docs",
+    title: "How to Check Word Count on Google Docs (Computer, Phone and Tablet)",
+    metaTitle: "How to Check Word Count on Google Docs: Shortcut and Steps",
+    description:
+      "Find the word count in Google Docs from the Tools menu or with Ctrl + Shift + C, count selected text, keep a live count on screen, and check it on your phone.",
+    published: "2026-11-06",
+    updated: "2026-11-06",
+    readingMinutes: 6,
+    tool: "word-counter",
+  },
+  {
+    slug: "online-character-counter",
+    title: "Character Counter Guide: What Counts as a Character, Including Emoji",
+    metaTitle: "Character Counter: What Counts, Spaces, Emoji and Limits",
+    description:
+      "How an online character counter treats spaces, punctuation, line breaks, accented letters and emoji, why X and SMS count differently, and how to count in Excel.",
+    published: "2026-11-06",
+    updated: "2026-11-06",
+    readingMinutes: 7,
+    tool: "word-counter",
+  },
+  {
+    slug: "title-case-converter",
+    title: "Title Case Converter: How to Convert Headings to Title Case",
+    metaTitle: "Title Case Converter: Convert Headings, With Examples",
+    description:
+      "How a title case converter decides which words to capitalize, with before-and-after examples, the words it can get wrong, and how AP and Chicago differ.",
+    published: "2026-11-06",
+    updated: "2026-11-06",
+    readingMinutes: 6,
+    tool: "case-converter",
+  },
+  {
+    slug: "what-words-not-to-capitalize-in-a-title",
+    title: "What Words Should Not Be Capitalized in a Title?",
+    metaTitle: "Words Not to Capitalize in a Title: AP, APA, Chicago, MLA",
+    description:
+      "Articles, short conjunctions and short prepositions usually stay lowercase in titles, but AP, APA, Chicago and MLA differ. See the rules, exceptions and examples.",
+    published: "2026-11-06",
+    updated: "2026-11-06",
+    readingMinutes: 6,
+    tool: "case-converter",
+  },
+  {
+    slug: "free-qr-code-generator",
+    title: "How to Choose a Free QR Code Generator (and Avoid Codes That Expire)",
+    metaTitle: "Free QR Code Generator Guide: Avoid Codes That Expire",
+    description:
+      "What “free” means on QR code generators, why some free codes stop working, how to check a code is static, and how to create and download one without signing up.",
+    published: "2026-11-06",
+    updated: "2026-11-06",
+    readingMinutes: 7,
+    tool: "qr-code-generator",
+  },
+  {
     slug: "easy-to-use-online-tools-for-everyday-tasks",
     title: "Easy-to-Use Online Tools for Everyday Tasks: A Practical Guide to QuickToolsWorld",
     metaTitle: "Easy-to-Use Online Tools: A Guide to QuickToolsWorld",
@@ -106,7 +238,7 @@ export const posts: readonly Post[] = [
     description:
       "What a capitalization converter does, how to convert uppercase to lowercase and back, and when to use title case or sentence case, with real examples.",
     published: "2026-10-31",
-    updated: "2026-10-31",
+    updated: "2026-11-06",
     readingMinutes: 7,
     tool: "case-converter",
   },

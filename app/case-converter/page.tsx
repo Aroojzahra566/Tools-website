@@ -118,8 +118,8 @@ export default function Page() {
       <h2>How Title Case decides which words to capitalize</h2>
       <ul>
         <li>
-          The first and last words are always capitalized, as is the first word after a colon, a full stop, a question
-          or exclamation mark, a dash or a line break.
+          The first and last words of each line are always capitalized, as is the first word after a colon, a full
+          stop, a question or exclamation mark, or a dash.
         </li>
         <li>
           These short words stay lowercase anywhere else: a, an, and, as, at, but, by, for, from, if, in, into, nor,
@@ -132,7 +132,10 @@ export default function Page() {
       </ul>
       <p>
         This is a simplified headline style. AP, Chicago, APA and MLA each have their own rules for short words, so
-        check the guide you follow for important titles.
+        check the guide you follow for important titles. Our guide to{" "}
+        <Link href="/blog/what-words-not-to-capitalize-in-a-title">words not to capitalize in a title</Link> compares
+        them, and the <Link href="/blog/title-case-converter">title case conversion guide</Link> lists the words worth
+        checking after you convert.
       </p>
 
       <h2>Limitations of automatic conversion</h2>

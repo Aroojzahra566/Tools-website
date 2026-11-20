@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Terms of Use",
+  title: "Terms & Conditions",
   description: `The terms for using ${siteConfig.name}: acceptable use of the free tools, ownership of your content, accuracy, liability and how to contact us.`,
   path: "/terms",
 });
@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 export default function TermsPage() {
   const name = siteConfig.name;
   return (
-    <InfoPage title="Terms of Use" path="/terms" updated={siteConfig.legalLastUpdated}>
+    <InfoPage title="Terms & Conditions" path="/terms" updated={siteConfig.legalLastUpdated}>
       <p>
         These terms apply to your use of {name} and its tools (the “site”). By using the site you agree to them. If you
         do not agree, please do not use the site.
@@ -32,7 +32,7 @@ export default function TermsPage() {
 
       <h2>Your content</h2>
       <p>
-        Text, images and other material you use with the tools stay yours. Because the tools run in your browser, we do
+        Text, files, images and other material you use with the tools stay yours. Because the tools run in your browser, we do
         not receive or store that material. You are responsible for making sure you have the right to use any content
         you process, and for the results you create, such as QR codes and compressed images.
       </p>

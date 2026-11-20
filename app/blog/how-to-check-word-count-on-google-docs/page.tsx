@@ -1,0 +1,302 @@
+import Link from "next/link";
+import { ArticleFaq, ArticleLayout } from "@/components/blog/article-layout";
+import { postMetadata, toc } from "@/lib/blog-page";
+
+const SLUG = "how-to-check-word-count-on-google-docs";
+export const metadata = postMetadata(SLUG);
+
+const s = {
+  desktop: "On a computer: use the Tools menu",
+  shortcut: "The keyboard shortcut",
+  selection: "Count only part of a document",
+  live: "Keep the word count on screen while you type",
+  mobile: "On an Android phone, iPhone or iPad",
+  numbers: "What the numbers mean",
+  excluded: "What Google Docs doesn’t count",
+  compare: "Google Docs versus a standalone word counter",
+  when: "When a separate counter is useful",
+  faq: "Frequently asked questions",
+};
+
+const help = "https://support.google.com/docs/answer/39003";
+
+export default function Page() {
+  return (
+    <ArticleLayout slug={SLUG} toc={toc(s)}>
+      <p>
+        To check the word count in Google Docs on a computer, open your document and select{" "}
+        <strong>Tools › Word count</strong>, or press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd> (
+        <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd> on a Mac). A window shows the number of pages, words,
+        characters and characters excluding spaces. In the Google Docs app on a phone or tablet, tap{" "}
+        <strong>More</strong> (the three-dot menu) and then <strong>Word count</strong>.
+      </p>
+      <p>
+        The steps below cover each method, how to count a selection, how to keep a live count on screen, and what
+        Google Docs leaves out of its totals. The instructions follow{" "}
+        <a href={help} rel="noopener">
+          Google’s own help page on word count
+        </a>
+        . QuickToolsWorld is not affiliated with Google.
+      </p>
+
+      <h2 id="desktop">{s.desktop}</h2>
+      <ol>
+        <li>Open the document in Google Docs in your web browser.</li>
+        <li>
+          In the menu bar at the top, select <strong>Tools</strong>.
+        </li>
+        <li>
+          Select <strong>Word count</strong>.
+        </li>
+        <li>Read the totals in the window that opens, then close it when you are done.</li>
+      </ol>
+      <p>
+        The count applies to the whole document unless you have selected some text first. Google notes that word count is
+        only available in Google Docs, not in its other editors such as Sheets and Slides.
+      </p>
+
+      <h2 id="shortcut">{s.shortcut}</h2>
+      <div className="overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Computer</th>
+              <th scope="col">Shortcut</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Windows or ChromeOS</td>
+              <td>
+                <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd>
+              </td>
+            </tr>
+            <tr>
+              <td>Mac</td>
+              <td>
+                <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        This opens the same Word count window as the Tools menu. The shortcut is listed in{" "}
+        <a href="https://support.google.com/docs/answer/179738" rel="noopener">
+          Google’s list of Docs keyboard shortcuts
+        </a>
+        . If it does nothing, click inside the document first so that Google Docs, not another part of the browser, has
+        the keyboard focus. A browser extension that uses the same shortcut can also block it.
+      </p>
+
+      <h2 id="selection">{s.selection}</h2>
+      <p>
+        To count one section, such as a single answer, an abstract or the introduction of an essay:
+      </p>
+      <ol>
+        <li>Select the text by dragging across it, or click at the start and Shift-click at the end.</li>
+        <li>
+          Open <strong>Tools › Word count</strong> or press the shortcut.
+        </li>
+        <li>The window now reports the counts for the text you selected.</li>
+      </ol>
+      <p>
+        This is the easiest way to check one part of a longer document against its own limit, for example each question
+        on an application form drafted in a single doc.
+      </p>
+
+      <h2 id="live">{s.live}</h2>
+      <p>If you are writing to a limit, you can keep a running count visible on a computer:</p>
+      <ol>
+        <li>
+          Open <strong>Tools › Word count</strong>.
+        </li>
+        <li>
+          Tick <strong>Display word count while typing</strong> and select <strong>OK</strong>.
+        </li>
+        <li>
+          A small box appears in the bottom-left corner of the document and updates as you write. Click it to choose
+          whether it shows pages, words, characters or characters without spaces.
+        </li>
+        <li>
+          To remove it, click the box and choose <strong>Hide word count</strong>.
+        </li>
+      </ol>
+
+      <h2 id="mobile">{s.mobile}</h2>
+      <p>The Google Docs app for Android, iPhone and iPad has a word count too:</p>
+      <ol>
+        <li>Open the document in the Google Docs app.</li>
+        <li>
+          Tap <strong>More</strong>, the three-dot menu at the top of the screen.
+        </li>
+        <li>
+          Tap <strong>Word count</strong>.
+        </li>
+      </ol>
+      <p>
+        The app shows words, characters and characters excluding spaces. To count part of the document, select the text
+        first. If you open a document in a phone’s web browser instead of the app, the menu layout may differ, so the
+        app is the more reliable option.
+      </p>
+
+      <h2 id="numbers">{s.numbers}</h2>
+      <ul>
+        <li>
+          <strong>Pages</strong> depends on the page size, margins, font and spacing, so it changes if you change the
+          formatting even when the text stays the same.
+        </li>
+        <li>
+          <strong>Words</strong> is the figure most essay and article limits use.
+        </li>
+        <li>
+          <strong>Characters</strong> includes spaces. Use it for limits such as social media posts and many online
+          forms.
+        </li>
+        <li>
+          <strong>Characters excluding spaces</strong> leaves out the spaces. Use it only when the instructions ask for
+          it.
+        </li>
+      </ul>
+      <p>
+        Not sure which character figure a limit uses? Our{" "}
+        <Link href="/blog/online-character-counter">guide to counting characters</Link> explains how spaces, line breaks
+        and emoji are counted.
+      </p>
+
+      <h2 id="excluded">{s.excluded}</h2>
+      <p>
+        According to Google, the word count covers everything in the document except <strong>headers, footers and
+        footnotes</strong>, unless you select some text yourself. This matters if your limit includes footnotes, as some
+        academic limits do. In that case, count the footnotes separately, for example by copying their text into a word
+        counter, and add the two totals.
+      </p>
+      <p>
+        If your document is split into several tabs, check which part of it the count covers before relying on the
+        total. Google’s help page doesn’t describe how tabs are counted, so the simplest check is to select the text you
+        need and count the selection.
+      </p>
+      <p>
+        Also remember that word counters don’t all split words the same way. Hyphenated words, numbers such as “9:30”,
+        web addresses and symbols can be counted differently by different tools, so a small difference between Google
+        Docs and another counter is normal.
+      </p>
+
+      <h2 id="compare">{s.compare}</h2>
+      <div className="overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col">Google Docs word count</th>
+              <th scope="col">QuickToolsWorld Word Counter</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Where it works</th>
+              <td>Text inside a Google Docs document</td>
+              <td>Any text you can paste into a web page</td>
+            </tr>
+            <tr>
+              <th scope="row">Words and characters</th>
+              <td>Yes, with and without spaces</td>
+              <td>Yes, with and without spaces</td>
+            </tr>
+            <tr>
+              <th scope="row">Pages</th>
+              <td>Yes</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <th scope="row">Sentences and paragraphs</th>
+              <td>No</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <th scope="row">Reading and speaking time</th>
+              <td>No</td>
+              <td>Yes, estimates</td>
+            </tr>
+            <tr>
+              <th scope="row">Headers, footers, footnotes</th>
+              <td>Left out unless selected</td>
+              <td>Counted if you paste them in</td>
+            </tr>
+            <tr>
+              <th scope="row">Account needed</th>
+              <td>A Google account to use Docs</td>
+              <td>No; text stays in your browser</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        If your document is already in Google Docs, its built-in count is the quickest option. A separate counter is
+        useful when the text lives somewhere else.
+      </p>
+
+      <h2 id="when">{s.when}</h2>
+      <ul>
+        <li>
+          <strong>Text outside Google Docs,</strong> such as an email, a form field, a content management system or a
+          social media draft.
+        </li>
+        <li>
+          <strong>Checking the exact text you will submit.</strong> Pasting it into a counter shows the count for exactly
+          what will be sent, including any footnotes you paste with it.
+        </li>
+        <li>
+          <strong>Speeches and presentations,</strong> where a speaking-time estimate helps you fit a time slot.
+        </li>
+        <li>
+          <strong>Sentence and paragraph counts,</strong> which help you spot paragraphs that have grown too long.
+        </li>
+        <li>
+          <strong>PDF files,</strong> which Google Docs can only count after converting them. Our guide to{" "}
+          <Link href="/blog/pdf-word-counter">counting words in a PDF</Link> covers the options.
+        </li>
+      </ul>
+      <p>
+        The <Link href="/word-counter">QuickToolsWorld Word Counter</Link> shows words, characters with and without
+        spaces, sentences, paragraphs, and reading and speaking time as you type. For more on how counts are made and
+        why they vary, read{" "}
+        <Link href="/blog/how-to-count-words-and-characters">how to count words and characters</Link>.
+      </p>
+
+      <ArticleFaq
+        items={[
+          {
+            q: "How do I see the word count in Google Docs?",
+            a: "On a computer, open the document and select Tools, then Word count. The window shows pages, words, characters and characters excluding spaces. In the mobile app, tap More (three dots), then Word count.",
+          },
+          {
+            q: "Is there a keyboard shortcut for word count in Google Docs?",
+            a: "Yes. Press Ctrl + Shift + C on Windows or ChromeOS, or ⌘ + Shift + C on a Mac. It opens the same Word count window as the Tools menu.",
+          },
+          {
+            q: "Can I check the word count of selected text?",
+            a: "Yes. Select the text first, then open Tools › Word count or press the shortcut. The Word count window then reports the counts for the selected text instead of the whole document.",
+          },
+          {
+            q: "Does Google Docs include footnotes in the word count?",
+            a: "No. Google says the word count covers everything except headers, footers and footnotes, unless you select that text. If your limit includes footnotes, count them separately and add them to the total.",
+          },
+          {
+            q: "How do I keep the word count visible in Google Docs?",
+            a: "Open Tools › Word count, tick Display word count while typing and select OK. A box in the bottom-left corner then shows a live count. Click it to switch between words, characters and pages, or to hide it.",
+          },
+          {
+            q: "Why is my Google Docs word count different from another counter?",
+            a: "Tools follow different rules for hyphenated words, numbers, web addresses and symbols, and Google Docs leaves out headers, footers and footnotes. The difference is usually small. For a strict limit, use the count from the system you are submitting to.",
+          },
+        ]}
+      />
+
+      <p>
+        Looking for other writing tools? The <Link href="/tools">full list of free tools</Link> includes a case
+        converter for fixing capitalization.
+      </p>
+    </ArticleLayout>
+  );
+}

@@ -36,7 +36,9 @@ export default function DisclaimerPage() {
       <ul>
         <li>
           <strong>Word Counter:</strong> other software may count words and sentences slightly differently. If a limit
-          is set by a school, publisher or platform, use their counting method as the final word.
+          is set by a school, publisher or platform, use their counting method as the final word. Text extracted from
+          a PDF can include headers, footers and page numbers, and scanned pages can’t be read at all. Excluding
+          bracketed text is only appropriate when whoever sets the limit allows it.
         </li>
         <li>
           <strong>Percentage Calculator:</strong> results are rounded for display. It applies standard formulas but is
@@ -88,7 +90,7 @@ export default function DisclaimerPage() {
       </p>
 
       <p>
-        For the terms that apply to your use of the site, see our <Link href="/terms">Terms of Use</Link>.
+        For the terms that apply to your use of the site, see our <Link href="/terms">Terms &amp; Conditions</Link>.
       </p>
     </InfoPage>
   );

@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { LogoTiles, logoColors } from "@/components/layout/logo";
+import { LogoArt } from "@/components/layout/logo";
 import { siteConfig } from "@/lib/site";
 import { tools } from "@/lib/tools";
 
@@ -26,8 +26,7 @@ export default function OpengraphImage() {
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <svg viewBox="0 0 32 32" width="72" height="72">
-            <rect width="32" height="32" rx="8" fill={logoColors.bg} />
-            <LogoTiles />
+            <LogoArt uid="og" />
           </svg>
           <span style={{ display: "flex", fontSize: 44, fontWeight: 700, color: "#0b1a33" }}>
             {first}

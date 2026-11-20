@@ -1,29 +1,63 @@
 import Link from "next/link";
+import { useId } from "react";
 import { siteConfig } from "@/lib/site";
 
 /**
- * Brand mark: a 2×2 grid of tool tiles, with the accent tile nudged forward
- * to suggest a shortcut. Colors are fixed so the mark looks the same everywhere,
- * including app/icon.svg, app/apple-icon.tsx and app/opengraph-image.tsx.
+ * Brand mark: a browser window with a violet-to-blue gradient, three window
+ * dots, and a crossed wrench and screwdriver ("useful tools in your browser").
+ * It is a simplified vector version of the source artwork in
+ * docs/brand/quicktoolsworld-logo-source.png. The glow and orbit ring from that
+ * artwork are left out: they blur at favicon size and add weight to every page.
+ *
+ * The same drawing is used by app/icon.svg, app/apple-icon.tsx and
+ * app/opengraph-image.tsx; keep them in sync when changing it.
  */
-export const logoColors = { bg: "#0b1a33", tile: "#ffffff", lilac: "#c3b6f7", accent: "#2f6bff" };
+export const logoColors = {
+  violet: "#8b2cf5",
+  indigo: "#3a3ff0",
+  blue: "#1d8bff",
+  white: "#ffffff",
+};
 
-export function LogoTiles() {
+/** The drawing inside a 32×32 viewBox. `uid` keeps gradient and mask ids unique on the page. */
+export function LogoArt({ uid }: { uid: string }) {
+  const bg = `${uid}-bg`;
+  const notch = `${uid}-notch`;
   return (
     <>
-      <rect x="6.5" y="6.5" width="8.5" height="8.5" rx="2.25" fill={logoColors.tile} />
-      <rect x="17" y="6.5" width="8.5" height="8.5" rx="2.25" fill={logoColors.lilac} />
-      <rect x="6.5" y="17" width="8.5" height="8.5" rx="2.25" fill={logoColors.tile} />
-      <rect x="18.5" y="18.5" width="8.5" height="8.5" rx="2.25" fill={logoColors.accent} />
+      <defs>
+        <linearGradient id={bg} x1="0" y1="32" x2="32" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor={logoColors.violet} />
+          <stop offset="0.5" stopColor={logoColors.indigo} />
+          <stop offset="1" stopColor={logoColors.blue} />
+        </linearGradient>
+        <mask id={notch} maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
+          <rect width="32" height="32" fill="#fff" />
+          <rect x="21.1" y="11.4" width="3" height="5.2" rx="0.6" transform="rotate(45 22.6 14)" fill="#000" />
+        </mask>
+      </defs>
+      <rect width="32" height="32" rx="8" fill={`url(#${bg})`} />
+      <path d="M0 11.25H32" stroke={logoColors.white} strokeOpacity="0.28" strokeWidth="0.75" />
+      <circle cx="7" cy="6.4" r="1.55" fill={logoColors.white} />
+      <circle cx="11.6" cy="6.4" r="1.55" fill={logoColors.white} />
+      <circle cx="16.2" cy="6.4" r="1.55" fill={logoColors.white} />
+      {/* Screwdriver: handle top-left, shaft to bottom-right. */}
+      <path d="M10 15.1L12.9 18" stroke={logoColors.white} strokeWidth="3.4" strokeLinecap="round" />
+      <path d="M13.4 18.5L22.4 27.5" stroke={logoColors.white} strokeWidth="1.9" strokeLinecap="round" />
+      {/* Wrench: shaft bottom-left, open head top-right. */}
+      <g mask={`url(#${notch})`}>
+        <path d="M9.6 27.4L18.6 18.4" stroke={logoColors.white} strokeWidth="2.9" strokeLinecap="round" />
+        <circle cx="20.6" cy="16.2" r="3.9" fill={logoColors.white} />
+      </g>
     </>
   );
 }
 
 export function LogoMark({ className = "size-8" }: { className?: string }) {
+  const uid = `qtw${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
-      <rect width="32" height="32" rx="8" fill={logoColors.bg} />
-      <LogoTiles />
+      <LogoArt uid={uid} />
     </svg>
   );
 }

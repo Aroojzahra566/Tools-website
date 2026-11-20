@@ -14,7 +14,7 @@ const siteLinks = [
 
 const legalLinks = [
   { href: "/privacy-policy", label: "Privacy Policy" },
-  { href: "/terms", label: "Terms of Use" },
+  { href: "/terms", label: "Terms & Conditions" },
   { href: "/disclaimer", label: "Disclaimer" },
 ];
 

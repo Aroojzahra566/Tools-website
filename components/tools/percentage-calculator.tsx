@@ -101,7 +101,8 @@ function evaluate(calc: Calculator, rawA: string, rawB: string): Outcome {
   return { kind: "ok", value: r.value, sentence: calc.describe(a as number, b as number, r.value) };
 }
 
-function CalculatorCard({ calc }: { calc: Calculator }) {
+function CalculatorCard({ calc, headingLevel = 2 }: { calc: Calculator; headingLevel?: 2 | 3 }) {
+  const Heading = headingLevel === 3 ? "h3" : "h2";
   const [a, setA] = useState("");
   const [b, setB] = useState("");
   const id = useId();
@@ -133,9 +134,9 @@ function CalculatorCard({ calc }: { calc: Calculator }) {
 
   return (
     <section aria-labelledby={`${id}-title`} className="card flex flex-col p-5 sm:p-6">
-      <h2 id={`${id}-title`} className="text-lg font-semibold text-ink-900">
+      <Heading id={`${id}-title`} className="text-lg font-semibold text-ink-900">
         {calc.title}
-      </h2>
+      </Heading>
       <div className="mt-4 flex flex-col gap-3 min-[420px]:flex-row">
         {input(0, a, setA, invalidA)}
         {input(1, b, setB, invalidB)}
@@ -199,6 +200,16 @@ export function PercentageCalculator() {
       {calculators.map((calc) => (
         <CalculatorCard key={calc.key} calc={calc} />
       ))}
+    </div>
+  );
+}
+
+/** The percentage increase panel on its own, for embedding in an article under an H2. */
+export function PercentageIncreaseCalculator() {
+  const calc = calculators.find((c) => c.key === "increase")!;
+  return (
+    <div className="tool-embed my-6">
+      <CalculatorCard calc={calc} headingLevel={3} />
     </div>
   );
 }

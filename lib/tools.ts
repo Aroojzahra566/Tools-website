@@ -32,12 +32,12 @@ export const tools: readonly Tool[] = [
     slug: "word-counter",
     name: "Word Counter",
     summary:
-      "Count words, characters, sentences, and paragraphs instantly.",
-    metaTitle: "Word Counter – Words & Characters With or Without Spaces",
-    h1: "Free Online Word and Character Counter",
+      "Count words, characters, sentences, and paragraphs in text or PDFs.",
+    metaTitle: "Word Counter – Free Word Count & Character Counter Online",
+    h1: "Free Online Word Counter",
     metaDescription:
-      "Count words, characters with or without spaces, sentences, paragraphs and reading time. Works with English, Urdu, Hindi, Arabic and more.",
-    keywords: ["word count", "character count", "characters", "letters", "length", "essay", "reading time", "text", "writing", "words"],
+      "Free word count counter: paste text or open a PDF to count words, characters and sentences, find repeated words, and exclude bracketed text.",
+    keywords: ["word count", "character count", "characters", "letters", "length", "essay", "reading time", "text", "writing", "words", "pdf", "word frequency", "repeated words", "brackets", "parentheses", "manuscript", "book"],
     related: ["case-converter", "password-generator", "percentage-calculator"],
   },
   {

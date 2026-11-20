@@ -276,7 +276,9 @@ export default function Page() {
       </p>
       <p>
         If you might need to change the destination later, a simple alternative is to encode a page on your own
-        website. You can then update that page, or redirect it, whenever you like.
+        website. You can then update that page, or redirect it, whenever you like. To check whether a code from
+        another generator is static, and what to look for in a free generator, see{" "}
+        <Link href="/blog/free-qr-code-generator">how to choose a free QR code generator</Link>.
       </p>
 
       <h2 id="uses">{s.uses}</h2>

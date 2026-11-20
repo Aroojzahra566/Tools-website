@@ -13,7 +13,7 @@ A fast, privacy-friendly website with six browser-based tools:
 | Case Converter | `/case-converter` |
 | Percentage Calculator | `/percentage-calculator` |
 
-Plus `/`, `/tools`, `/blog` (with seven guides), `/about`, `/contact`, `/privacy-policy`, `/terms`, `/disclaimer`, a custom 404, `/sitemap.xml`, `/robots.txt` and `/ads.txt`.
+Plus `/`, `/tools`, `/blog` (with fifteen guides), `/about`, `/contact`, `/privacy-policy`, `/terms`, `/disclaimer`, a custom 404, `/sitemap.xml`, `/robots.txt` and `/ads.txt`.
 
 Every tool runs entirely in the browser. There is no backend, database or account system, and user input is never uploaded.
 
@@ -137,7 +137,7 @@ Nobody can guarantee rankings or that Google will index every page, but these st
 1. Go to [Google Search Console](https://search.google.com/search-console) and choose **Add property**.
 2. Pick **Domain** and enter `quicktoolsworld.com`. This covers `www` and non-`www`, and `http` and `https`.
 3. Google shows a `TXT` record. Add it to your DNS at the registrar, wait a few minutes, and select **Verify**.
-4. Open **Indexing → Sitemaps**, enter `sitemap.xml` and select **Submit**. The full address is `https://www.quicktoolsworld.com/sitemap.xml`, and it lists 21 pages: the homepage, all tools, the blog, the seven articles and the information pages. Two merged articles redirect permanently to `/blog/how-to-create-strong-passwords` (see `redirects()` in `next.config.ts`).
+4. Open **Indexing → Sitemaps**, enter `sitemap.xml` and select **Submit**. The full address is `https://www.quicktoolsworld.com/sitemap.xml`, and it lists 29 pages: the homepage, all tools, the blog, the fifteen articles and the information pages. Two merged articles redirect permanently to `/blog/how-to-create-strong-passwords` (see `redirects()` in `next.config.ts`).
 
 If you prefer a **URL prefix** property, you can verify with an HTML meta tag instead. Add the code Google gives you to the `verification` field of the `metadata` export in `app/layout.tsx`, for example `verification: { google: "code-from-search-console" }`. Never commit a made-up code.
 

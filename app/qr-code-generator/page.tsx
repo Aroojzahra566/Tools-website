@@ -148,6 +148,8 @@ export default function Page() {
         <li>
           <strong>They can’t be edited.</strong> To change the destination, create a new code and replace the
           printed one. If you may need to change it later, encode a page you control and update that page instead.
+          Our guide to <Link href="/blog/free-qr-code-generator">choosing a free QR code generator</Link> explains
+          how to tell static and dynamic codes apart.
         </li>
         <li>
           <strong>There is no scan tracking.</strong> No redirect is added, so neither we nor you can count scans.

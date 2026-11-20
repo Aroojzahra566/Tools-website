@@ -33,15 +33,15 @@ export const siteConfig = {
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "support@quicktoolsworld.com",
 
   /** Shown on legal pages. Update when you change a policy. */
-  legalLastUpdated: "November 4, 2026",
+  legalLastUpdated: "November 20, 2026",
   /** "Last updated" date shown on the Privacy Policy. Change it whenever the policy changes. */
-  privacyLastUpdated: "November 4, 2026",
+  privacyLastUpdated: "November 20, 2026",
   /**
    * ISO date used as sitemap lastModified for the homepage, tools and info pages.
    * Change it only when the content of those pages meaningfully changes.
    * Blog posts have their own dates in lib/blog.ts.
    */
-  contentLastModified: "2026-11-04",
+  contentLastModified: "2026-11-20",
   /** Fallback copyright year; the footer shows the visitor's current year once loaded. */
   copyrightYear: 2026,
 

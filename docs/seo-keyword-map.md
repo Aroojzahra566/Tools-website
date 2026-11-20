@@ -128,7 +128,7 @@ Intent key: **T** = transactional (wants to use a tool now), **I** = information
 
 | Page | Primary (candidate) | Intent | Links to |
 | --- | --- | --- | --- |
-| `/blog` | QuickToolsWorld guides | I | All seven articles (newest first), tools |
+| `/blog` | QuickToolsWorld guides | I | All fifteen articles (newest first), tools |
 | `/blog/how-to-compress-images-online` | how to compress images online | I | Image Compressor (callout, steps, FAQ, conclusion) |
 | `/blog/how-to-create-a-qr-code` | how to create a QR code | I | QR Code Generator |
 | `/blog/how-to-create-strong-passwords` | create strong password | I (examples, length, generator, passphrase) | Password Generator, secure-password article, QR article (Wi-Fi) |
@@ -173,6 +173,22 @@ On October 31, four password articles were published, one per query variation. A
 
 Rule: one article per user need, not per keyword variation. Variations such as "generate", "suggest" and "create" strong password are sections of the same article. The secure-password article is kept because it answers a different question (protecting accounts after the password exists).
 
+### Seven keyword articles (November 6, 2026)
+
+Evidence: Search Console URL-prefix property, all data available (October 20 – November 3, 2026; 1,460 impressions, 1 click, 311 queries). Figures are impressions, not search volume. AC = Google autocomplete (US, English), November 6, 2026. No search volumes or difficulty scores were available.
+
+| Article | Primary | Secondary and long-tail | Evidence | Kept distinct from |
+| --- | --- | --- | --- | --- |
+| `/blog/percentage-increase-calculator` | percentage increase calculator | percentage increase formula, between two numbers, salary, year over year, over several years (CAGR), Excel formula, percentage change | SC: "how to calculate percentage increase between two numbers" (2), "percent increase and decrease problems" (2). AC: formula, between two numbers, excel, salary, over time, year over year | Tool page keeps "percentage calculator". This article embeds only the increase panel and covers calculator, business and Excel use |
+| `/blog/how-to-calculate-percentage-increases` | how to calculate percentage increases | work out percentage increase, examples, without a calculator, multiplier, increase a number by a percentage, reverse percentage | AC: "how to calculate percentage increase", "…in salary", "…from one number to another" | Teaches the method (mental maths, checking, practice questions); links to the calculator article for quick answers |
+| `/blog/how-to-check-word-count-on-google-docs` | how to check word count on Google Docs | Google Docs word count shortcut, selected text, display while typing, mobile/app, footnotes, Mac | AC: mobile, shortcut, mac, app, ipad, phone, including footnotes, all tabs. No SC queries yet. Facts from support.google.com/docs/answer/39003 and /179738 | Google Docs instructions only; character rules live in the character article |
+| `/blog/online-character-counter` | character counter | with/without spaces, count characters online, letter counter, emoji, X and SMS counting, Excel LEN | SC: "character counting in word" (1), "count space" (1). AC: with spaces, including spaces, in word, excel | Existing words-and-characters article keeps limits and word rules; this one covers what counts as a character (Unicode, emoji, platform weighting). No new tool page |
+| `/blog/title-case-converter` | title case converter | convert to title case, title case examples, AP/Chicago, headings on separate lines | SC: "title case converter uk" (5), "capitalization converter" (43). AC: ap, chicago, online, excel | How conversion works and what to fix after converting; style rules are summarized and linked |
+| `/blog/what-words-not-to-capitalize-in-a-title` | what words not to capitalize in a title | title case small words, prepositions, AP/APA/Chicago/MLA, is/with/to in titles | AC: mla, apa, apa 7, chicago, ap style, bluebook (not covered) | Rules by style guide; no conversion walkthrough |
+| `/blog/free-qr-code-generator` | free QR code generator | no expiration, no sign up, static vs dynamic, check if a code is static, URL/text, download | SC: "free qr code generator no expiration" (10), "qr code generator free no sign up" (7), "qr code generator free no expiration" (6), "free qr code generator no sign up" (5). AC: no sign up, no expiration, that doesn't expire | Informational (how to choose, why codes expire). The tool page title already targets the transactional query, so the article links to it with that anchor. Watch both URLs in Search Console for cannibalization |
+
+Facts checked for these articles: Chicago 18th edition capitalizes prepositions of five or more letters; X weights emoji and CJK characters as 2 and URLs as 23 (docs.x.com); Google Docs word count excludes headers, footers and footnotes. Google does not document how word count treats document tabs, so the article doesn't claim a behaviour.
+
 ## Internal linking rules
 
 - Homepage → all tools, `/blog` and each article.
@@ -184,3 +200,20 @@ Rule: one article per user need, not per keyword variation. Variations such as "
 - Header → Home, Tools (menu listing all six tools and `/tools`), Blog, About, Contact. Footer → Home, All Tools, Blog, About Us, Contact Us, every tool and the three legal pages.
 - Don't add links only to reach a page (for example a closing "browse our other tools" sentence). Link when the reader needs the other page.
 - Use normal `<a href>` links with short, descriptive anchor text. No keyword-stuffed anchors.
+
+## Word counting cluster: seven target keywords (November 20, 2026)
+
+Full strategy, research notes and the Search Console plan: `docs/seo-word-count-strategy.md`.
+
+| Keyword | Target page | Notes |
+| --- | --- | --- |
+| word count counter | `/word-counter` | Tool intent, so the tool page is the target. `/blog/word-count-counter` redirects here. |
+| pdf word counter | `/blog/pdf-word-counter` | Live counter embedded at the top |
+| word counter pdf | `/blog/pdf-word-counter` | Same intent; `/blog/word-counter-pdf` redirects here |
+| word frequency counter | `/blog/word-frequency-counter` | Live counter embedded at the top |
+| word counter for books | `/blog/word-counter-for-books` | Informational: lengths, chapters, progress |
+| word counter books | `/blog/word-counter-for-books` | Same intent; `/blog/word-counter-books` redirects here |
+| word counter without brackets | `/blog/word-counter-without-brackets` | Live counter embedded at the top |
+
+`/blog/how-word-counters-work` supports the cluster with an informational angle (why counts differ) and
+deliberately does not target "word count counter".

@@ -34,6 +34,24 @@ const nextConfig: NextConfig = {
         destination: "/blog/how-to-create-strong-passwords",
         permanent: true,
       },
+      // These keyword variants have the same search intent as an existing article, so they point to it
+      // instead of publishing a near-duplicate page (see docs/audit-2026-11-20-word-counter.md).
+      {
+        source: "/blog/word-counter-pdf",
+        destination: "/blog/pdf-word-counter",
+        permanent: true,
+      },
+      // "word count counter" is a tool search, so the Word Counter itself is its target page.
+      {
+        source: "/blog/word-count-counter",
+        destination: "/word-counter",
+        permanent: true,
+      },
+      {
+        source: "/blog/word-counter-books",
+        destination: "/blog/word-counter-for-books",
+        permanent: true,
+      },
     ];
   },
   partialPrefetching: true,

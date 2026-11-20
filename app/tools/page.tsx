@@ -18,8 +18,9 @@ export const metadata = pageMetadata({
 const details: Record<ToolSlug, { useFor: string; limits: string }> = {
   "word-counter": {
     useFor:
-      "Checking essays, posts and form answers against a word or character limit. Shows words, characters with and without spaces, sentences, paragraphs, and reading and speaking time.",
-    limits: "Counts can differ slightly from word processors around hyphens and abbreviations.",
+      "Checking essays, posts, manuscripts and form answers against a word or character limit. Works with pasted text, text files and text-based PDFs. Shows words, characters with and without spaces, sentences, paragraphs, unique words, reading and speaking time, and a word frequency table, and can leave bracketed text out of the count.",
+    limits:
+      "Counts can differ slightly from word processors around hyphens and abbreviations. Scanned PDFs need OCR first, and text extracted from a PDF includes headers and page numbers.",
   },
   "case-converter": {
     useFor:

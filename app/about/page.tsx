@@ -16,7 +16,7 @@ export const metadata = pageMetadata({
 /** How each tool helps, in plain terms. */
 const toolHelp: Record<ToolSlug, string> = {
   "word-counter":
-    "Counts words, characters, sentences and paragraphs as you type, so you can check an essay, a cover letter or a social post against a length limit.",
+    "Counts words, characters, sentences and paragraphs as you type or from a text-based PDF, shows your most-used words, and can leave bracketed text out of the count, so you can check an essay, a manuscript chapter or a social post against a length limit.",
   "image-compressor":
     "Reduces image file sizes so photos fit upload limits, send faster by email and load quicker on websites. You can compare the result before you download it.",
   "qr-code-generator":

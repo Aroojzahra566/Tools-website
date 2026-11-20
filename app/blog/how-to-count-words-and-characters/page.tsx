@@ -131,7 +131,8 @@ export default function Page() {
         Line breaks count too. In the <Link href="/word-counter">Word Counter</Link>, the “Characters” figure includes
         spaces, tabs and line breaks, and an emoji or accented letter counts as one character, matching what you see
         on screen. Other systems may count some emoji as two characters, which is worth remembering if a limit is very
-        tight.
+        tight. Our <Link href="/blog/online-character-counter">character counter guide</Link> explains emoji, accents,
+        invisible characters and how X and text messages count.
       </p>
 
       <h2 id="sentences">{s.sentences}</h2>
@@ -322,6 +323,10 @@ export default function Page() {
           estimated.
         </li>
       </ul>
+      <p>
+        For a side-by-side table of how hyphens, times, links and emoji are counted, see{" "}
+        <Link href="/blog/how-word-counters-work">how word counters work</Link>.
+      </p>
       <p>
         If an exact count decides whether your submission is accepted, use the count shown by the system you are
         submitting to, and leave yourself a small margin.

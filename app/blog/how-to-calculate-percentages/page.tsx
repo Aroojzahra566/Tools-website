@@ -118,6 +118,12 @@ export default function Page() {
         absolute value (the number without its sign). That keeps the direction right when the starting value is
         negative: going from −20 to −10 is a 50% increase, because the value moved up.
       </p>
+      <p>
+        For salary, sales and Excel examples, use the{" "}
+        <Link href="/blog/percentage-increase-calculator">percentage increase calculator</Link>. To practise the
+        method by hand, including working backwards from a percentage, see{" "}
+        <Link href="/blog/how-to-calculate-percentage-increases">how to calculate percentage increases</Link>.
+      </p>
 
       <h2 id="decrease">{s.decrease}</h2>
       <p>

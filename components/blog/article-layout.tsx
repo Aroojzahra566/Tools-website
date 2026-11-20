@@ -19,7 +19,21 @@ export interface TocItem {
  * a table of contents, the article body, a closing tool link and related
  * articles. Also outputs BlogPosting structured data that matches the page.
  */
-export function ArticleLayout({ slug, toc, children }: { slug: string; toc: TocItem[]; children: ReactNode }) {
+export function ArticleLayout({
+  slug,
+  toc,
+  children,
+  tool,
+}: {
+  slug: string;
+  toc: TocItem[];
+  children: ReactNode;
+  /**
+   * Optional working tool shown between the headline and the article, for guides whose readers mostly want to
+   * do the task right away (for example a PDF word count). It is kept outside the article text styles.
+   */
+  tool?: ReactNode;
+}) {
   const post = getPost(slug);
   const url = absoluteUrl(postPath(slug));
   const related = relatedPosts(slug);
@@ -81,6 +95,12 @@ export function ArticleLayout({ slug, toc, children }: { slug: string; toc: TocI
           </p>
         </div>
       </div>
+
+      {tool && (
+        <section aria-label="Try it now" className="container-page pt-8 sm:pt-10">
+          {tool}
+        </section>
+      )}
 
       <div className="container-page grid gap-10 py-10 sm:py-14 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-14">
         <aside className="lg:order-2">

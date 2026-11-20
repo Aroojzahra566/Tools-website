@@ -158,8 +158,13 @@ export default function Page() {
           APA title case
         </a>
         , every word of four letters or more is capitalized, so “From” and “With” take capitals. AP style also
-        capitalizes prepositions of four or more letters. Chicago and MLA lowercase prepositions whatever their
-        length. After converting, adjust the few words your guide treats differently.
+        capitalizes prepositions of four or more letters. Chicago’s 18th edition capitalizes them from five letters,
+        and MLA lowercases prepositions whatever their length. After converting, adjust the few words your guide
+        treats differently. Our guide to{" "}
+        <Link href="/blog/what-words-not-to-capitalize-in-a-title">which words not to capitalize in a title</Link>{" "}
+        compares the four styles word by word, and the{" "}
+        <Link href="/blog/title-case-converter">title case converter guide</Link> shows how conversion works on real
+        headings.
       </p>
       <p>
         Title case is not the same as capitalizing every word. Excel’s <code>PROPER</code> function and Google Docs’

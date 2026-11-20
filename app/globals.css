@@ -177,6 +177,10 @@ body {
   .prose-content pre code {
     @apply bg-transparent p-0 text-[1em];
   }
+  /* Interactive tools placed inside an article keep their own spacing, not the article's. */
+  .prose-content .tool-embed :where(h2, h3, p, ul, ol) {
+    @apply m-0;
+  }
 }
 
 @keyframes fade-in {

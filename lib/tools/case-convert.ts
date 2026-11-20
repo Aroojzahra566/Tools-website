@@ -39,7 +39,10 @@ function toTitleCase(text: string): string {
     // Capitalize the first word of the text and the first word after a colon or line break.
     const before = text.slice(0, offset);
     const startsPhrase = i === 0 || /[:.!?—–]\s*$|\n\s*$/u.test(before);
-    if (!startsPhrase && i !== lastIndex && MINOR_WORDS.has(lower)) return lower;
+    // The last word of the text, or of a line, is always capitalized ("What to Look For").
+    const after = text.slice(offset + word.length);
+    const endsPhrase = i === lastIndex || /^[^\p{L}\p{N}\n]*\n/u.test(after);
+    if (!startsPhrase && !endsPhrase && MINOR_WORDS.has(lower)) return lower;
     return capitalize(lower);
   });
 }
