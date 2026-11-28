@@ -58,6 +58,50 @@ export default function ContactPage() {
             </div>
           </section>
 
+          <section aria-labelledby="contact-faq-heading" className="mt-8">
+            <h2 id="contact-faq-heading" className="text-base font-semibold text-ink-900">
+              Quick answers before you write
+            </h2>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-700 marker:text-brand-500">
+              <li>
+                <strong>Is my text, image or password uploaded?</strong> No. All six tools run in your browser. The{" "}
+                <Link href="/privacy-policy" className="font-medium text-brand-600 underline underline-offset-2">
+                  Privacy Policy
+                </Link>{" "}
+                explains exactly what is and isn’t processed.
+              </li>
+              <li>
+                <strong>My word count differs from Word or Google Docs.</strong> Small differences are normal; see{" "}
+                <Link href="/blog/how-word-counters-work" className="font-medium text-brand-600 underline underline-offset-2">
+                  why word counts differ between tools
+                </Link>
+                .
+              </li>
+              <li>
+                <strong>My PDF shows no text.</strong> It is probably a scanned PDF, which needs OCR first. The{" "}
+                <Link href="/blog/pdf-word-counter" className="font-medium text-brand-600 underline underline-offset-2">
+                  PDF word count guide
+                </Link>{" "}
+                explains how to tell.
+              </li>
+              <li>
+                <strong>My QR code won’t scan.</strong> Check the contrast, size and quiet zone in{" "}
+                <Link href="/blog/how-to-create-a-qr-code" className="font-medium text-brand-600 underline underline-offset-2">
+                  how to create and test a QR code
+                </Link>
+                .
+              </li>
+              <li>
+                <strong>The compressed image isn’t smaller.</strong> Already-optimised files sometimes can’t shrink
+                further; try another format or a smaller size, as described in{" "}
+                <Link href="/blog/how-to-compress-images-online" className="font-medium text-brand-600 underline underline-offset-2">
+                  how to compress images online
+                </Link>
+                .
+              </li>
+            </ul>
+          </section>
+
           <div className="mt-8 space-y-3 text-sm leading-relaxed text-ink-600">
             <p>
               For a bug or technical issue, please tell us which tool you were using, your browser and device, and what

@@ -62,9 +62,8 @@ export default function Page() {
         Subtract the starting value from the new value, divide by the starting value, and multiply by 100:{" "}
         <code>(Y − X) ÷ |X| × 100</code>. <strong>Example:</strong> rent rising from $1,200 to $1,320 is
         (1,320 − 1,200) ÷ 1,200 × 100 = a 10% increase. For more examples, including salaries, sales and Excel
-        formulas, see the{" "}
-        <Link href="/blog/percentage-increase-calculator">percentage increase calculator guide</Link>, or learn to work increases out by hand with our{" "}
-        <Link href="/blog/how-to-calculate-percentage-increases">step-by-step tutorial</Link>.
+        formulas, and how to work increases out by hand, see our{" "}
+        <Link href="/blog/how-to-calculate-percentage-increases">guide to calculating percentage increases</Link>.
       </p>
       <h3>Percentage decrease from X to Y</h3>
       <p>

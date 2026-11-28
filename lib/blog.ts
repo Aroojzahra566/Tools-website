@@ -79,24 +79,13 @@ export const posts: readonly Post[] = [
     tool: "word-counter",
   },
   {
-    slug: "percentage-increase-calculator",
-    title: "Percentage Increase Calculator: Find the Increase Between Two Numbers",
-    metaTitle: "Percentage Increase Calculator, With Formula and Examples",
-    description:
-      "Find the percentage increase between two numbers with a free calculator, then check the formula, worked examples for prices, pay and sales, and Excel formulas.",
-    published: "2026-11-06",
-    updated: "2026-11-06",
-    readingMinutes: 7,
-    tool: "percentage-calculator",
-  },
-  {
     slug: "how-to-calculate-percentage-increases",
-    title: "How to Calculate Percentage Increases, Step by Step",
-    metaTitle: "How to Calculate Percentage Increases: A Step-by-Step Guide",
+    title: "How to Calculate Percentage Increase: Formula, Examples and Calculator",
+    metaTitle: "How to Calculate Percentage Increase, With Calculator",
     description:
-      "Learn to work out a percentage increase by hand in three steps, check your answer, and solve price, salary and exam-mark problems, including working backwards.",
+      "Work out a percentage increase in three steps or with the calculator, with price, pay, exam and sales examples, yearly growth, Excel formulas and answer checks.",
     published: "2026-11-06",
-    updated: "2026-11-06",
+    updated: "2026-11-28",
     readingMinutes: 7,
     tool: "percentage-calculator",
   },

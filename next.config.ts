@@ -41,6 +41,12 @@ const nextConfig: NextConfig = {
         destination: "/blog/pdf-word-counter",
         permanent: true,
       },
+      // Merged on November 28, 2026: the two percentage-increase articles answered the same question.
+      {
+        source: "/blog/percentage-increase-calculator",
+        destination: "/blog/how-to-calculate-percentage-increases",
+        permanent: true,
+      },
       // "word count counter" is a tool search, so the Word Counter itself is its target page.
       {
         source: "/blog/word-count-counter",

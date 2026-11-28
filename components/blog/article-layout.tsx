@@ -97,7 +97,11 @@ export function ArticleLayout({
       </div>
 
       {tool && (
-        <section aria-label="Try it now" className="container-page pt-8 sm:pt-10">
+        <section aria-labelledby="try-it-now" className="container-page pt-8 sm:pt-10">
+          {/* Keeps the heading order H1 → H2 → H3 when the embedded tool has its own H3 title. */}
+          <h2 id="try-it-now" className="sr-only">
+            Try it now
+          </h2>
           {tool}
         </section>
       )}

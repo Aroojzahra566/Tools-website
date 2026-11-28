@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArticleFaq, ArticleLayout } from "@/components/blog/article-layout";
-import { ToolCallout } from "@/components/blog/tool-callout";
+import { PercentageIncreaseCalculator } from "@/components/tools/percentage-calculator";
 import { postMetadata, toc } from "@/lib/blog-page";
 
 const SLUG = "how-to-calculate-percentage-increases";
@@ -12,9 +12,13 @@ const s = {
   price: "Example 1: a price rise",
   salary: "Example 2: a pay rise",
   marks: "Example 3: exam marks",
+  business: "Example 4: sales and business figures",
   mental: "Working it out without a calculator",
   multiplier: "The multiplier method",
   backwards: "Working backwards from a percentage increase",
+  years: "Increases over several years",
+  excel: "Percentage increase in Excel and Google Sheets",
+  difference: "Percentage increase versus percentage difference",
   check: "How to check your answer",
   mistakes: "Mistakes to watch for",
   practice: "Practice questions",
@@ -23,14 +27,22 @@ const s = {
 
 export default function Page() {
   return (
-    <ArticleLayout slug={SLUG} toc={toc(s)}>
+    <ArticleLayout slug={SLUG} toc={toc(s)} tool={<PercentageIncreaseCalculator />}>
       <p>
         You can work out any percentage increase in three steps: find the increase, divide it by the original value,
         and multiply by 100. If a number grows from 20 to 25, the increase is 5, 5 ÷ 20 = 0.25, and 0.25 × 100 = 25%.
       </p>
       <p>
-        This guide explains why the method works, walks through price, pay and exam examples, and shows how to do the
-        calculation in your head, work backwards and check your answer. There are practice questions at the end.
+        Enter two numbers in the calculator above to get the answer straight away. This guide explains why the method
+        works, walks through price, pay, exam and business examples, and shows how to do the calculation in your head,
+        work backwards, handle growth over several years, use Excel or Google Sheets, and check your answer. There are
+        practice questions at the end.
+      </p>
+      <p>
+        The calculator accepts decimals and thousands separators such as <code>1,250.50</code> (use a full stop for the
+        decimal point), tells you when the new value is smaller and the change is really a decrease, and explains why
+        a change from 0 can’t be expressed as a percentage. It is the same calculation as the increase panel in the{" "}
+        <Link href="/percentage-calculator">Percentage Calculator</Link>, and your numbers stay in your browser.
       </p>
 
       <h2 id="steps">{s.steps}</h2>
@@ -110,6 +122,19 @@ export default function Page() {
         the result actually fell by 2 percentage points. Comparing raw marks out of different totals gives the wrong
         picture. To convert a score to a percentage, divide the marks by the total and multiply by 100, as explained in
         our <Link href="/blog/how-to-calculate-percentages">guide to calculating percentages</Link>.
+      </p>
+
+      <h2 id="business">{s.business}</h2>
+      <p>
+        Business reports often compare the same period in two years (year over year) so that seasonal changes don’t
+        distort the result. Third-quarter revenue of $184,000 last year and $211,600 this year is an increase of 27,600,
+        and 27,600 ÷ 184,000 × 100 = 15%. Month-over-month comparisons work the same way, with the previous month as
+        the original value. Website visitors rising from 3,400 to 5,100 is 1,700 ÷ 3,400 × 100 = 50%.
+      </p>
+      <p>
+        If the original value can be negative, such as a loss improving from −20 to −10, divide by the size of the
+        original (20) rather than −20, so the result reads as a 50% increase. The calculator does this automatically;
+        for ordinary positive numbers it makes no difference.
       </p>
 
       <h2 id="mental">{s.mental}</h2>
@@ -201,6 +226,92 @@ export default function Page() {
         because the 15% was calculated on the original price, not the new one.
       </p>
 
+      <h2 id="years">{s.years}</h2>
+      <p>
+        When a value grows over several years, you can report the total increase or the average increase per year. They
+        are not the same thing.
+      </p>
+      <p>
+        Suppose an investment grows from $10,000 to $14,641 over four years. The <strong>total increase</strong> is
+        4,641 ÷ 10,000 × 100 = 46.41%. Dividing that by four gives 11.6%, but that overstates the yearly rate, because
+        each year’s growth builds on the previous year’s.
+      </p>
+      <p>
+        The <strong>average annual growth rate</strong>, often called the compound annual growth rate (CAGR), is{" "}
+        <strong>(end value ÷ start value)<sup>1 ÷ years</sup> − 1</strong>. Here that is (14,641 ÷ 10,000)
+        <sup>1/4</sup> − 1 = 0.10, or 10% a year. You can check it with the multiplier method: 10,000 × 1.1 × 1.1 × 1.1
+        × 1.1 = 14,641.
+      </p>
+
+      <h2 id="excel">{s.excel}</h2>
+      <p>
+        If the original value is in cell A2 and the new value in B2, enter this formula in C2 and format the cell as a
+        percentage:
+      </p>
+      <pre>
+        <code>=(B2-A2)/A2</code>
+      </pre>
+      <ul>
+        <li>
+          <code>=B2/A2-1</code> gives the same answer using the multiplier.
+        </li>
+        <li>
+          <code>=(B2-A2)/ABS(A2)</code> keeps the direction right when the original value can be negative.
+        </li>
+        <li>
+          <code>=IF(A2=0,&quot;&quot;,(B2-A2)/A2)</code> leaves the cell blank instead of showing a #DIV/0! error when
+          the original value is 0.
+        </li>
+        <li>
+          <code>=(B2/A2)^(1/4)-1</code> gives the average yearly increase over four years.
+        </li>
+        <li>
+          <code>=(B2-A2)/A2*100</code> gives a plain number such as 12.5. Don’t combine it with percentage formatting,
+          or you will see 1250%.
+        </li>
+      </ul>
+      <p>These formulas work the same way in Microsoft Excel and Google Sheets.</p>
+
+      <h2 id="difference">{s.difference}</h2>
+      <p>
+        Percentage increase has a direction: it measures change from an original value to a new one. Percentage
+        difference compares two values of equal standing, such as the price of one item in two shops, and divides the
+        gap by their average.
+      </p>
+      <div className="overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Measure</th>
+              <th scope="col">Formula</th>
+              <th scope="col">For 40 and 60</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Percentage increase (40 to 60)</td>
+              <td>(60 − 40) ÷ 40 × 100</td>
+              <td>50%</td>
+            </tr>
+            <tr>
+              <td>Percentage decrease (60 to 40)</td>
+              <td>(60 − 40) ÷ 60 × 100</td>
+              <td>33.33%</td>
+            </tr>
+            <tr>
+              <td>Percentage difference</td>
+              <td>|60 − 40| ÷ ((60 + 40) ÷ 2) × 100</td>
+              <td>40%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Use the increase when one value clearly came first, and the difference when neither is the starting point. Our{" "}
+        <Link href="/blog/how-to-calculate-percentages">guide to calculating percentages</Link> also covers decreases
+        and percentage points.
+      </p>
+
       <h2 id="check">{s.check}</h2>
       <ul>
         <li>
@@ -216,16 +327,10 @@ export default function Page() {
           the formula means the value fell.
         </li>
         <li>
-          <strong>Use a calculator to confirm.</strong> The{" "}
-          <Link href="/blog/percentage-increase-calculator">percentage increase calculator</Link> shows the answer for
-          any two numbers, so you can check your working.
+          <strong>Use a calculator to confirm.</strong> Enter the two values in the calculator at the top of this page
+          to check your working.
         </li>
       </ul>
-
-      <ToolCallout tool="percentage-calculator">
-        Check your answer: enter the starting and new values in the increase panel and see the result with its
-        formula.
-      </ToolCallout>
 
       <h2 id="mistakes">{s.mistakes}</h2>
       <ul>
@@ -246,6 +351,10 @@ export default function Page() {
         </li>
         <li>
           <strong>Mixing units,</strong> such as pence and pounds, or minutes and hours.
+        </li>
+        <li>
+          <strong>Adding up successive increases.</strong> A 10% rise followed by a 20% rise is 1.1 × 1.2 = 1.32, a 32%
+          rise in total, not 30%.
         </li>
       </ul>
 
@@ -268,6 +377,18 @@ export default function Page() {
           {
             q: "How do you work out a percentage increase?",
             a: "Take the new value minus the original value, divide by the original value, and multiply by 100. From 1,200 to 1,500: 300 ÷ 1,200 = 0.25, which is a 25% increase.",
+          },
+          {
+            q: "Can a percentage increase be more than 100%?",
+            a: "Yes. Any value that more than doubles has increased by more than 100%. Going from 8 to 20 is a 150% increase, because the increase of 12 is one and a half times the original 8. Doubling is exactly 100%.",
+          },
+          {
+            q: "How do I calculate a percentage increase in Excel?",
+            a: "With the original value in A2 and the new value in B2, enter =(B2-A2)/A2 and format the cell as a percentage. The formula works the same way in Google Sheets.",
+          },
+          {
+            q: "How do I find the average yearly percentage increase?",
+            a: "Use the compound annual growth rate: (end value ÷ start value) to the power of (1 ÷ number of years), minus 1. Growth from 10,000 to 14,641 over four years is an average of 10% a year, even though the total increase is 46.41%.",
           },
           {
             q: "How can I calculate a percentage increase without a calculator?",
