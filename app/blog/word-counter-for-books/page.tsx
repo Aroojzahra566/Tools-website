@@ -6,10 +6,31 @@ import { postMetadata, toc } from "@/lib/blog-page";
 const SLUG = "word-counter-for-books";
 export const metadata = postMetadata(SLUG);
 
+/**
+ * Counted on December 1, 2026 with the Word Counter's own counting code, from Project Gutenberg plain-text
+ * editions (text between the "START" and "END" markers, so title pages and contents are included).
+ * [title, Gutenberg ebook number, words, whitespace-split words, chapters, Nebula category]
+ */
+const classics: [string, number, number, number, string, string][] = [
+  ["The Metamorphosis (Kafka, English translation)", 5200, 22048, 21935, "3 parts", "Novella"],
+  ["Alice’s Adventures in Wonderland", 11, 26775, 26525, "12", "Novella"],
+  ["A Christmas Carol", 46, 28849, 28541, "5 staves", "Novella"],
+  ["The Great Gatsby", 64317, 48710, 48208, "9", "Novel"],
+  ["Treasure Island", 120, 69113, 68637, "34", "Novel"],
+  ["Frankenstein (1818 text)", 84, 75266, 75042, "24, plus 4 letters", "Novel"],
+  ["Pride and Prejudice", 1342, 127998, 127360, "61", "Novel"],
+  ["A Tale of Two Cities", 98, 137433, 135886, "45", "Novel"],
+  ["Dracula", 345, 162522, 161321, "27", "Novel"],
+  ["Moby-Dick", 2701, 216930, 212796, "135, plus epilogue", "Novel"],
+];
+
+const fmt = new Intl.NumberFormat("en-US");
+
 const s = {
   why: "Why authors track word count",
   categories: "Novel, novella, short story: length categories",
   genre: "Typical book lengths by genre",
+  classics: "How long are famous books? We counted ten",
   count: "How to count the words in a manuscript",
   matter: "Front matter and back matter",
   chapters: "Tracking chapters and manuscript progress",
@@ -147,6 +168,63 @@ export default function Page() {
         publishers you are considering.
       </p>
 
+      <h2 id="classics">{s.classics}</h2>
+      <p>
+        Genre ranges are easier to judge against books you know. We counted ten well-known books with the same code
+        our <Link href="/word-counter">Word Counter</Link> uses, using the free plain-text editions published by
+        Project Gutenberg (downloaded from the official mirror run by the{" "}
+        <a href="https://www.pglaf.org/" rel="noopener">
+          Project Gutenberg Literary Archive Foundation
+        </a>
+        ). Each count covers the whole edition between Gutenberg’s start and end markers, so it includes the title page
+        and contents and runs a few hundred words higher than the story alone.
+      </p>
+      <div className="overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Book</th>
+              <th scope="col">Words (Word Counter)</th>
+              <th scope="col">Words (split at spaces)</th>
+              <th scope="col">Chapters</th>
+              <th scope="col">Nebula category</th>
+            </tr>
+          </thead>
+          <tbody>
+            {classics.map(([title, id, words, spaces, chapters, category]) => (
+              <tr key={id}>
+                <td>{title}</td>
+                <td>{fmt.format(words)}</td>
+                <td>{fmt.format(spaces)}</td>
+                <td>{chapters}</td>
+                <td>{category}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>Three things stand out:</p>
+      <ul>
+        <li>
+          <strong>Famous “novels” can be novellas.</strong> By the Nebula Awards’ definition (40,000 words or more),{" "}
+          <em>Alice’s Adventures in Wonderland</em> and <em>A Christmas Carol</em> are novellas, and{" "}
+          <em>The Great Gatsby</em> clears the line by under 9,000 words. A debut adult novel of Gatsby’s length would
+          be at the short end of what many publishers expect today.
+        </li>
+        <li>
+          <strong>Chapter length varies more than you might think.</strong> <em>Moby-Dick</em> averages about 1,600
+          words per chapter and <em>Pride and Prejudice</em> about 2,100, while <em>Dracula</em> averages about 6,000
+          and <em>Gatsby</em> about 5,400. There is no standard chapter length; consistency within your own book matters
+          more.
+        </li>
+        <li>
+          <strong>Hyphen-heavy prose counts differently between tools.</strong> Our counter, which treats each part of a
+          hyphenated word as a word, found 4,134 more words in <em>Moby-Dick</em> (1.9%) than a simple split at spaces.
+          For the other nine books the gap was 0.3% to 1.1%, which still means two tools can disagree by hundreds of
+          words on a long manuscript.
+        </li>
+      </ul>
+
       <h2 id="count">{s.count}</h2>
       <p>You can count a manuscript in several ways:</p>
       <ol>
@@ -167,7 +245,7 @@ export default function Page() {
       </ol>
       <p>
         Expect small differences between tools. Hyphenated words and numbers are counted differently by different
-        software, as explained in <Link href="/blog/how-word-counters-work">how word counters work</Link>. Across a
+        software, as explained in <Link href="/blog/how-to-count-words-and-characters#rules">how word counters decide what a word is</Link>. Across a
         90,000-word novel, a difference of a few hundred words doesn’t matter, and query letters commonly round the
         total to the nearest thousand anyway.
       </p>
@@ -248,7 +326,7 @@ export default function Page() {
         There is no correct chapter length, but a chapter that is far longer or shorter than its neighbours is worth a
         second look. The <strong>Word frequency</strong> table is useful at this stage too: it shows if a character’s
         name, a filler word such as “just”, or a favourite description appears far more often than you thought. See
-        our <Link href="/blog/word-frequency-counter">word frequency guide</Link> for tips.
+        the <Link href="/word-counter#word-frequency">word frequency section of the Word Counter</Link> for tips.
       </p>
 
       <h2 id="planning">{s.planning}</h2>

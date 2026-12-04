@@ -44,6 +44,37 @@ const principles = [
   },
 ];
 
+/** Concrete tasks and the exact tool and setting to use. */
+const tasks: { task: string; href: string; tool: string; how: string }[] = [
+  { task: "Keep an essay or statement within a word limit", href: "/word-counter", tool: "Word Counter", how: "Words; tick bracket options if citations don’t count" },
+  { task: "Count the words in a PDF without uploading it", href: "/word-counter", tool: "Word Counter", how: "Open PDF or text file (text-based PDFs up to 50 MB)" },
+  { task: "Get a photo under a form’s size limit", href: "/image-compressor", tool: "Image Compressor", how: "JPEG with a target size, such as Under 100 KB" },
+  { task: "Make website images load faster", href: "/image-compressor", tool: "Image Compressor", how: "WebP, quality 70–85%, longest side 1920 px or less" },
+  { task: "Let guests join your Wi-Fi without typing the password", href: "/qr-code-generator", tool: "QR Code Generator", how: "Wi-Fi network, then download PNG or SVG" },
+  { task: "Create a password for a new account", href: "/password-generator", tool: "Password Generator", how: "16+ characters; avoid look-alikes if you’ll type it" },
+  { task: "Fix text typed with Caps Lock on", href: "/case-converter", tool: "Case Converter", how: "Sentence case, then check names" },
+  { task: "Turn column names into code-friendly names", href: "/case-converter", tool: "Case Converter", how: "camelCase, snake_case or kebab-case, one per line" },
+  { task: "Find a price before VAT or before a discount", href: "/percentage-calculator", tool: "Percentage Calculator", how: "Original value before a change of X%" },
+  { task: "Report growth between two periods", href: "/percentage-calculator", tool: "Percentage Calculator", how: "Percentage increase from X to Y" },
+];
+
+/** What happens to your input in each tool, taken from the code. */
+const dataFlow: { tool: string; text: string }[] = [
+  { tool: "Word Counter", text: "Counts with your browser’s built-in language rules. PDFs are read on your device by PDF.js, served from our own domain." },
+  { tool: "Image Compressor", text: "Decodes and re-encodes the image in the browser’s canvas. The file is never sent anywhere; the download is created in the page." },
+  { tool: "QR Code Generator", text: "Draws the code in the page, then reads it back with an open-source decoder to confirm it scans as exactly what you typed." },
+  { tool: "Password Generator", text: "Uses crypto.getRandomValues, the browser’s cryptographic random source, with unbiased selection. Passwords are never stored or sent." },
+  { tool: "Case Converter and Percentage Calculator", text: "Plain calculations in the page. Results update as you type and disappear when you close the tab." },
+];
+
+const limits = [
+  "No batch processing: images are compressed one at a time.",
+  "No accounts or history: nothing is saved between visits, so copy or download results before closing the page.",
+  "QR codes are static: you can’t change the link after printing or count scans.",
+  "Scanned PDFs need OCR (text recognition) first; the Word Counter reads text-based PDFs only.",
+  "Title case follows a general headline style, not one style guide exactly.",
+];
+
 const faqs: FaqItem[] = [
   {
     question: "Are my files uploaded to a server?",
@@ -89,8 +120,9 @@ function HeroIntro() {
         Free online tools for everyday tasks
       </h1>
       <p className="mt-5 max-w-2xl text-lg leading-relaxed text-pretty text-ink-600">
-        Count words, compress images, create QR codes, generate passwords, change text case and work out percentages.
-        Every tool runs in your browser, with no account and no uploads.
+        Six focused tools for jobs that come up at school, at work and at home: count the words in an essay or PDF,
+        shrink a photo to an upload limit, make a QR code for your Wi-Fi, generate a password, fix capitalization and
+        work out percentages. Every tool runs in your browser, with no account and no uploads.
       </p>
     </>
   );
@@ -126,16 +158,91 @@ export default function HomePage() {
 
       <ToolFinder intro={<HeroIntro />} />
 
+      <section aria-labelledby="tasks-heading" className="container-page mt-20 sm:mt-24">
+        <div className="max-w-2xl">
+          <h2 id="tasks-heading" className="text-2xl font-semibold tracking-tight text-ink-900">
+            What you can do here
+          </h2>
+          <p className="mt-2 text-ink-600">
+            Common tasks, the tool that handles each one, and the setting to choose. Students, writers, office workers,
+            teachers and small businesses use the same few tools for different jobs.
+          </p>
+        </div>
+        <div className="mt-6 overflow-x-auto rounded-xl border border-line">
+          <table className="w-full min-w-[640px] text-left text-sm">
+            <thead className="bg-surface text-ink-900">
+              <tr>
+                <th scope="col" className="px-4 py-3 font-semibold">
+                  Task
+                </th>
+                <th scope="col" className="px-4 py-3 font-semibold">
+                  Tool
+                </th>
+                <th scope="col" className="px-4 py-3 font-semibold">
+                  What to use
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {tasks.map((t) => (
+                <tr key={t.task}>
+                  <td className="px-4 py-3 text-ink-800">{t.task}</td>
+                  <td className="px-4 py-3">
+                    <Link href={t.href} className={inlineLink}>
+                      {t.tool}
+                    </Link>
+                  </td>
+                  <td className="px-4 py-3 text-ink-600">{t.how}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <section aria-labelledby="how-heading" className="container-page mt-20 sm:mt-24">
         <h2 id="how-heading" className="text-2xl font-semibold tracking-tight text-ink-900">
-          How the tools work
+          About QuickToolsWorld
         </h2>
+        <p className="mt-2 max-w-3xl text-ink-600">
+          QuickToolsWorld is an independently run site: six browser-based tools and a set of guides that explain the
+          tasks behind them, each ending with a note on how it was checked.{" "}
+          <Link href="/about" className={inlineLink}>
+            Who runs it and how guides are checked
+          </Link>
+          .
+        </p>
         <ul className="mt-6 grid gap-6 border-t border-line pt-6 md:grid-cols-3 md:gap-10">
           {principles.map(({ title, text }) => (
             <li key={title}>
               <h3 className="font-semibold text-ink-900">{title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-600">{text}</p>
             </li>
+          ))}
+        </ul>
+
+        <h3 className="mt-10 font-semibold text-ink-900">What happens to your input in each tool</h3>
+        <dl className="mt-4 grid gap-x-10 gap-y-4 md:grid-cols-2">
+          {dataFlow.map(({ tool, text }) => (
+            <div key={tool}>
+              <dt className="text-sm font-semibold text-ink-800">{tool}</dt>
+              <dd className="mt-1 text-sm leading-relaxed text-ink-600">{text}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-6 max-w-3xl text-sm leading-relaxed text-ink-600">
+          The site does load Google AdSense, which uses cookies to show and measure ads, and our host keeps standard
+          server logs. Neither receives what you type or the files you open in a tool. The{" "}
+          <Link href="/privacy-policy" className={inlineLink}>
+            Privacy Policy
+          </Link>{" "}
+          explains both.
+        </p>
+
+        <h3 className="mt-10 font-semibold text-ink-900">What the tools don’t do</h3>
+        <ul className="mt-3 max-w-3xl list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-600">
+          {limits.map((l) => (
+            <li key={l}>{l}</li>
           ))}
         </ul>
       </section>
@@ -152,7 +259,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/blog"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700"
+            className="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700"
           >
             All guides
             <ArrowRight className="size-4" aria-hidden="true" />

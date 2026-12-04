@@ -26,19 +26,13 @@
   --color-brand-600: #1f4fd6;
   --color-brand-700: #1a42b5;
 
-  /* Lavender secondary accent. Use sparingly: highlights, small details. */
-  --color-lilac-50: #f3f0fe;
-  --color-lilac-100: #e7e1fd;
-  --color-lilac-300: #c3b6f7;
-  --color-lilac-400: #a08ef0;
-  --color-lilac-600: #5b45c8;
-
-  /* Warm neutral surfaces and lines */
-  --color-canvas: #fcfbf8; /* page background */
+  /* Cool neutral surfaces and lines: white and very light grey, so navy text and the blue accent carry the
+     colour. */
+  --color-canvas: #ffffff; /* page background */
   --color-paper: #ffffff; /* cards, inputs */
-  --color-surface: #f4f2ec; /* subtle panels and section bands */
-  --color-line: #e7e3da;
-  --color-line-strong: #d3cdc0;
+  --color-surface: #f5f7fa; /* subtle panels and section bands */
+  --color-line: #e3e7ee;
+  --color-line-strong: #cbd2dc;
 
   --color-danger-50: #fef2f2;
   --color-danger-600: #b42318;
@@ -95,7 +89,7 @@ body {
   }
 
   .card {
-    @apply rounded-2xl border border-line bg-paper shadow-(--shadow-card);
+    @apply rounded-xl border border-line bg-paper shadow-(--shadow-card);
   }
 
   .btn {
@@ -161,8 +155,15 @@ body {
   .prose-content td {
     @apply border-b border-line px-3 py-2 align-top;
   }
+  .prose-content thead th {
+    @apply bg-surface;
+  }
+  /* Row headers inside the table body look like ordinary cells, not like the column header row. */
+  .prose-content tbody th {
+    @apply border-b border-line align-top font-semibold;
+  }
   .prose-content blockquote {
-    @apply my-6 rounded-r-xl border-l-4 border-lilac-300 bg-lilac-50/60 px-5 py-3 text-ink-800;
+    @apply my-6 rounded-r-lg border-l-4 border-brand-200 bg-brand-50/60 px-5 py-3 text-ink-800;
   }
   .prose-content strong {
     @apply font-semibold text-ink-900;

@@ -193,7 +193,7 @@ export function ImageCompressor() {
             dragging ? "border-brand-500 bg-brand-50" : "border-line-strong"
           }`}
         >
-          <span className="flex size-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 ring-1 ring-brand-100">
+          <span className="flex size-14 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-100">
             {status === "loading" ? (
               <LoaderCircle className="size-7 animate-spin" aria-hidden="true" />
             ) : (

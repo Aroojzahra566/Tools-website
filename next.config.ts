@@ -58,6 +58,15 @@ const nextConfig: NextConfig = {
         destination: "/blog/word-counter-for-books",
         permanent: true,
       },
+      // Consolidated on November 29, 2026 after the "low value content" review (docs/content-consolidation-2026-11-29.md).
+      { source: "/blog/how-to-create-a-secure-password", destination: "/blog/how-to-create-strong-passwords", permanent: true },
+      { source: "/blog/free-qr-code-generator", destination: "/blog/how-to-create-a-qr-code", permanent: true },
+      { source: "/blog/title-case-converter", destination: "/blog/what-is-a-capitalization-converter", permanent: true },
+      { source: "/blog/how-word-counters-work", destination: "/blog/how-to-count-words-and-characters", permanent: true },
+      // "word frequency counter" is a tool search; the Word Counter page now holds the frequency guide.
+      { source: "/blog/word-frequency-counter", destination: "/word-counter", permanent: true },
+      // The platform overview repeated the tool pages; the All Tools page and homepage cover it.
+      { source: "/blog/easy-to-use-online-tools-for-everyday-tasks", destination: "/tools", permanent: true },
     ];
   },
   partialPrefetching: true,

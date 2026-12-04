@@ -17,6 +17,12 @@ export default function TermsPage() {
         These terms apply to your use of {name} and its tools (the “site”). By using the site you agree to them. If you
         do not agree, please do not use the site.
       </p>
+      <h2>Who provides the site</h2>
+      <p>
+        {name} is an independently run website, published and maintained by its operator under the {name} name. In
+        these terms, “we” and “us” mean that operator. You can contact us at{" "}
+        <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>.
+      </p>
 
       <h2>Using the tools</h2>
       <p>
@@ -61,7 +67,7 @@ export default function TermsPage() {
 
       <h2>Limitation of liability</h2>
       <p>
-        To the fullest extent permitted by law, {name} and its operators will not be liable for any indirect,
+        To the fullest extent permitted by law, {name} and its operator will not be liable for any indirect,
         incidental, special or consequential loss, or for any loss of data, profits or business, arising from your use
         of, or inability to use, the site. Nothing in these terms limits liability that cannot be limited by law.
       </p>

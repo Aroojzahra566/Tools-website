@@ -11,7 +11,16 @@ const modes: { mode: CaseMode; label: string }[] = [
   { mode: "lower", label: "lowercase" },
   { mode: "title", label: "Title Case" },
   { mode: "sentence", label: "Sentence case" },
+  { mode: "capitalized", label: "Capitalize Every Word" },
 ];
+
+const codeModes: { mode: CaseMode; label: string }[] = [
+  { mode: "camel", label: "camelCase" },
+  { mode: "snake", label: "snake_case" },
+  { mode: "kebab", label: "kebab-case" },
+];
+
+const allModes = [...modes, ...codeModes];
 
 const fmt = new Intl.NumberFormat("en-US");
 
@@ -37,6 +46,22 @@ export function CaseConverter() {
               aria-pressed={mode === m.mode}
               onClick={() => setMode(m.mode)}
               className={`btn ${mode === m.mode ? "btn-primary" : "btn-secondary"}`}
+            >
+              {m.label}
+            </button>
+          ))}
+        </div>
+        <p id={`${id}-code-modes`} className="mt-4 text-xs font-semibold text-ink-700">
+          For code, file names and URLs <span className="font-normal text-ink-600">(each line converted separately)</span>
+        </p>
+        <div role="group" aria-labelledby={`${id}-code-modes`} className="mt-2 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap">
+          {codeModes.map((m) => (
+            <button
+              key={m.mode}
+              type="button"
+              aria-pressed={mode === m.mode}
+              onClick={() => setMode(m.mode)}
+              className={`btn font-mono ${mode === m.mode ? "btn-primary" : "btn-secondary"}`}
             >
               {m.label}
             </button>
@@ -95,7 +120,7 @@ export function CaseConverter() {
             className="min-h-[260px] flex-1 resize-y border-y border-line bg-paper/60 px-4 py-3 text-base leading-relaxed text-ink-900 placeholder:text-ink-500 focus:outline-none sm:px-6"
           />
           <p className="px-4 py-2.5 text-xs text-ink-600 sm:px-6">
-            Showing {modes.find((m) => m.mode === mode)?.label}. Changing the style never alters your original text.
+            Showing {allModes.find((m) => m.mode === mode)?.label}. Changing the style never alters your original text.
           </p>
         </div>
       </div>

@@ -14,9 +14,7 @@ export default function Page() {
       guideOrder={[
         "pdf-word-counter",
         "word-counter-for-books",
-        "word-frequency-counter",
         "word-counter-without-brackets",
-        "how-word-counters-work",
         "how-to-count-words-and-characters",
         "online-character-counter",
         "how-to-check-word-count-on-google-docs",
@@ -127,6 +125,8 @@ export default function Page() {
         The <strong>Open PDF or text file</strong> button accepts PDFs and plain-text files (.txt and .md). PDFs are
         read with PDF.js, Mozilla’s open-source PDF library, which runs inside your browser, so the file is never
         uploaded. A message reports how many pages were read and warns you if any page had no selectable text.
+        Headers, footers and hyphenated line breaks are extracted too; in{" "}
+        <Link href="/blog/pdf-word-counter#test">our PDF test</Link> they added 3% and 30% to the count respectively.
       </p>
       <ul>
         <li>
@@ -156,15 +156,100 @@ export default function Page() {
         <Link href="/blog/word-counter-without-brackets">counting words without brackets</Link> for worked examples.
       </p>
 
-      <h2>Word frequency</h2>
+      <h2 id="word-frequency">Word frequency counter: find your most repeated words</h2>
       <p>
-        The frequency table ranks your words by how often they appear, with each word’s count and its share of all
-        counted words. Capitalisation is ignored, so “The” and “the” are combined. Tick{" "}
-        <strong>Ignore common words</strong> to hide English function words such as “the”, “and” and “of”, and show
-        the top 10, 25 or 50 words. Different forms of a word, such as “write” and “writing”, are listed separately.
-        Learn how to use it to cut repetition in our{" "}
-        <Link href="/blog/word-frequency-counter">word frequency guide</Link>, or read about{" "}
-        <Link href="/blog/word-counter-for-books">tracking word counts for books and manuscripts</Link>.
+        Where the word count tells you <em>how much</em> you have written, the frequency table below the counter shows{" "}
+        <em>what</em> you have written: every word ranked by how often it appears, with its count and its share of all
+        counted words. Capitalisation is ignored, so “The” and “the” are combined, and you can show the top 10, 25 or 50
+        words. The <strong>Unique words</strong> figure shows how many different words you used.
+      </p>
+      <p>Here is a short paragraph with a repetition problem, and what the table shows for it:</p>
+      <blockquote>
+        <p>
+          Our team reviewed the draft. The draft was clear, but the draft repeated the word really. Really, the team
+          really liked the ending, and the team agreed the ending worked.
+        </p>
+      </blockquote>
+      <div className="overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Word</th>
+              <th scope="col">Count</th>
+              <th scope="col">All words</th>
+              <th scope="col">Ignoring common words</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>the</td>
+              <td>8</td>
+              <td>26.7%</td>
+              <td>hidden</td>
+            </tr>
+            <tr>
+              <td>draft</td>
+              <td>3</td>
+              <td>10.0%</td>
+              <td>16.7%</td>
+            </tr>
+            <tr>
+              <td>really</td>
+              <td>3</td>
+              <td>10.0%</td>
+              <td>16.7%</td>
+            </tr>
+            <tr>
+              <td>team</td>
+              <td>3</td>
+              <td>10.0%</td>
+              <td>16.7%</td>
+            </tr>
+            <tr>
+              <td>ending</td>
+              <td>2</td>
+              <td>6.7%</td>
+              <td>11.1%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The paragraph has 30 words but only 16 different ones. “The” comes first, as it does in almost any English
+        text: small function words such as <em>the</em>, <em>of</em> and <em>and</em> (called stop words) hold sentences
+        together but say little. Tick <strong>Ignore common words</strong> to hide them; the percentages are then
+        worked out from the 18 remaining words, and the real problem stands out: “draft”, “really” and “team” each
+        appear three times in two sentences. A revision could replace one “draft” with “it”, cut “really”, and combine
+        the mentions of the team.
+      </p>
+      <p>Ways to use it:</p>
+      <ul>
+        <li>
+          <strong>Find habit words</strong> such as “just”, “very”, “really” or “actually”, and character names or
+          filler words that appear more than you intended in fiction.
+        </li>
+        <li>
+          <strong>Check variety in an essay.</strong> A key term used 40 times in 1,500 words may be essential or may be
+          repetition; the number prompts the question, and you decide.
+        </li>
+        <li>
+          <strong>Review web copy</strong> for accidental repetition. Don’t aim for a keyword percentage: Google’s{" "}
+          <a href="https://developers.google.com/search/docs/essentials/spam-policies" rel="noopener">
+            spam policies
+          </a>{" "}
+          name keyword stuffing as a practice that can harm a page.
+        </li>
+        <li>
+          <strong>Study a text</strong>, such as finding the vocabulary that appears most in something you are learning
+          to read in another language.
+        </li>
+      </ul>
+      <p>
+        Its limits: different forms of a word (“write”, “writes”, “writing”) are listed separately; phrases such as “in
+        order to” appear only as separate words; the stop-word list is English only; and in short texts the
+        percentages are noisy, since a word used twice in 50 words is already 4%. Frequency is most useful on a few
+        hundred words or more. To track lengths across chapters instead, see our guide to{" "}
+        <Link href="/blog/word-counter-for-books">word counts for books and manuscripts</Link>.
       </p>
 
       <h2>Limitations</h2>

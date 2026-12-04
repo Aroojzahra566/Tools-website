@@ -12,6 +12,8 @@ export interface PasswordOptions {
   lowercase: boolean;
   numbers: boolean;
   symbols: boolean;
+  /** Leave out characters that are easy to confuse when read or typed by hand: I, O, l, 0 and 1. */
+  avoidAmbiguous?: boolean;
 }
 
 export const CHARACTER_SETS = {
@@ -22,6 +24,15 @@ export const CHARACTER_SETS = {
 } as const;
 
 export type CharacterGroup = keyof typeof CHARACTER_SETS;
+
+/** Characters dropped by the avoidAmbiguous option. */
+export const AMBIGUOUS = "IOl01";
+
+/** The characters a group contributes with the given options. */
+export function groupCharacters(group: CharacterGroup, options: Pick<PasswordOptions, "avoidAmbiguous">): string {
+  const chars = CHARACTER_SETS[group];
+  return options.avoidAmbiguous ? [...chars].filter((c) => !AMBIGUOUS.includes(c)).join("") : chars;
+}
 
 export const MIN_LENGTH = 4;
 export const MAX_LENGTH = 128;
@@ -67,9 +78,9 @@ export function generatePassword(options: PasswordOptions): string | null {
   const groups = selectedGroups(options);
   if (groups.length === 0) return null;
   const length = Math.min(MAX_LENGTH, Math.max(MIN_LENGTH, Math.round(options.length), groups.length));
-  const pool = groups.map((g) => CHARACTER_SETS[g]).join("");
+  const pool = groups.map((g) => groupCharacters(g, options)).join("");
 
-  const chars = groups.map((g) => pick(CHARACTER_SETS[g]));
+  const chars = groups.map((g) => pick(groupCharacters(g, options)));
   while (chars.length < length) chars.push(pick(pool));
   return shuffle(chars).join("");
 }
@@ -92,7 +103,7 @@ export interface StrengthEstimate {
 export function estimateStrength(options: PasswordOptions): StrengthEstimate | null {
   const groups = selectedGroups(options);
   if (groups.length === 0) return null;
-  const poolSize = groups.reduce((sum, g) => sum + CHARACTER_SETS[g].length, 0);
+  const poolSize = groups.reduce((sum, g) => sum + groupCharacters(g, options).length, 0);
   const bits = Math.round(options.length * Math.log2(poolSize));
   if (bits < 36) return { bits, label: "Very weak", score: 0 };
   if (bits < 60) return { bits, label: "Weak", score: 1 };

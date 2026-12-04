@@ -217,3 +217,17 @@ Full strategy, research notes and the Search Console plan: `docs/seo-word-count-
 
 `/blog/how-word-counters-work` supports the cluster with an informational angle (why counts differ) and
 deliberately does not target "word count counter".
+
+## Consolidation after the low-value-content rejection (November 29, 2026)
+
+Six more articles were merged or retired, with 308 redirects. Full table, reasons and tests:
+`docs/content-consolidation-2026-11-29.md`. Keyword targets that moved:
+
+| Keyword | Target page now |
+| --- | --- |
+| word frequency counter | `/word-counter` (section `#word-frequency`) |
+| how word counters work / why word counts differ | `/blog/how-to-count-words-and-characters` |
+| create secure password, password manager, MFA | `/blog/how-to-create-strong-passwords` |
+| free QR code generator no expiration / no sign up | `/blog/how-to-create-a-qr-code` (tool page keeps the transactional query) |
+| title case converter | `/case-converter` (tool) and `/blog/what-is-a-capitalization-converter` |
+| easy-to-use online tools | `/` and `/tools` |

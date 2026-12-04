@@ -60,6 +60,23 @@ export function percentDifference(a: number, b: number): CalcResult {
   return finite((Math.abs(a - b) / mean) * 100);
 }
 
+/** Y increased (or decreased, for a negative X) by X%  →  Y × (1 + X ÷ 100). */
+export function applyChange(value: number, percent: number): CalcResult {
+  return finite(value * (1 + percent / 100));
+}
+
+/**
+ * Reverse percentage: the original value before a change of X% produced Y
+ * →  Y ÷ (1 + X ÷ 100). Used for prices before tax or before a discount.
+ */
+export function originalBeforeChange(after: number, percent: number): CalcResult {
+  if (percent === -100) {
+    return { ok: false, error: "A 100% decrease leaves 0 from any starting value, so the original can’t be worked out." };
+  }
+  if (percent < -100) return { ok: false, error: "A decrease can’t be more than 100%." };
+  return finite(after / (1 + percent / 100));
+}
+
 export function formatNumber(n: number): string {
   return new Intl.NumberFormat("en-US", { maximumFractionDigits: 6 }).format(n);
 }

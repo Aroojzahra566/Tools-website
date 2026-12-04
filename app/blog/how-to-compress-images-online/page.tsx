@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArticleFaq, ArticleLayout } from "@/components/blog/article-layout";
 import { ToolCallout } from "@/components/blog/tool-callout";
@@ -5,6 +6,16 @@ import { postMetadata, toc } from "@/lib/blog-page";
 
 const SLUG = "how-to-compress-images-online";
 export const metadata = postMetadata(SLUG);
+
+/** Measured with the Image Compressor in Chrome on November 29, 2026. Sizes in KB (1 KB = 1,024 bytes), as the tool shows them. */
+const testRows: [string, string, string, string, string][] = [
+  ["JPEG, quality 80", "346.0 KB (−20%)", "2880 × 1800", "49.3 KB (−96%)", "1536 × 1024"],
+  ["WebP, quality 80", "196.6 KB (−55%)", "2880 × 1800", "52.3 KB (−95%)", "1536 × 1024"],
+  ["JPEG, quality 60", "255.1 KB (−41%)", "2880 × 1800", "34.7 KB (−97%)", "1536 × 1024"],
+  ["PNG (lossless)", "603.4 KB (+40%)", "2880 × 1800", "674.7 KB (−40%)", "1536 × 1024"],
+  ["JPEG, target under 200 KB", "194.5 KB (−55%)", "2592 × 1620", "78.6 KB (−93%)", "1536 × 1024"],
+  ["WebP, quality 80, longest side 1280 px", "65.5 KB (−85%)", "1280 × 800", "41.2 KB (−96%)", "1280 × 853"],
+];
 
 const s = {
   what: "What image compression is",
@@ -17,6 +28,7 @@ const s = {
   target: "How to compress an image to 100 KB or another size limit",
   phone: "How to reduce photo size on a phone",
   vary: "Why results vary between images",
+  test: "Our test: a screenshot and a graphic, six settings each",
   compare: "How to check the file size and quality of the result",
   png: "When PNG is the better choice",
   web: "Image sizes and optimization for websites",
@@ -297,6 +309,108 @@ export default function Page() {
         saving it again may barely shrink it, or may even make it larger. Different browsers also use different
         encoders, so the same settings can produce slightly different sizes in Chrome, Firefox and Safari.
       </p>
+
+      <h2 id="test">{s.test}</h2>
+      <p>
+        Advice such as “WebP is smaller” or “use quality 80” depends on the image, so we measured it. We put two of our
+        own images through the <Link href="/image-compressor">Image Compressor</Link> in Chrome on November 29,
+        2026, downloaded every result and checked that each downloaded file was exactly the size the tool displayed
+        (all twelve were):
+      </p>
+      <ul>
+        <li>
+          <strong>A screenshot</strong>: one of our guide pages captured on a high-density laptop screen, saved as a
+          2880 × 1800 PNG of 432.2 KB. Mostly flat background and sharp text.
+        </li>
+        <li>
+          <strong>A graphic</strong>: the original artwork for our logo, a 1536 × 1024 PNG of 1.09 MB with smooth
+          gradients and hard white edges.
+        </li>
+      </ul>
+      <p>
+        We had no camera photo of our own to publish, so this test doesn’t cover photographs; the earlier sections
+        explain how photos behave.
+      </p>
+      <div className="overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Setting</th>
+              <th scope="col">Screenshot (432 KB)</th>
+              <th scope="col">Dimensions</th>
+              <th scope="col">Graphic (1.09 MB)</th>
+              <th scope="col">Dimensions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {testRows.map(([setting, shot, shotDims, art, artDims]) => (
+              <tr key={setting}>
+                <td>{setting}</td>
+                <td>{shot}</td>
+                <td>{shotDims}</td>
+                <td>{art}</td>
+                <td>{artDims}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <figure className="my-6">
+        <Image
+          src="/images/blog/compression-test-screenshot.png"
+          width={1264}
+          height={326}
+          alt="Three crops of the same text enlarged 2×: the original PNG is crisp, the JPEG at quality 60 has grey speckles around the letters, and the WebP at quality 80 is nearly as clean as the original."
+          className="h-auto w-full rounded-lg border border-line"
+          /* Served as the original lossless PNG: re-encoding a figure about compression artifacts would add its own. */
+          unoptimized
+        />
+        <figcaption className="mt-2 text-sm text-ink-600">
+          Screenshot text enlarged 2×. JPEG adds speckled “ringing” around letters; WebP stays cleaner and is smaller.
+        </figcaption>
+      </figure>
+      <figure className="my-6">
+        <Image
+          src="/images/blog/compression-test-artwork.png"
+          width={1264}
+          height={326}
+          alt="Three crops of a white wrench shape on a blue gradient enlarged 2×: the original has smooth edges, the JPEG at quality 60 shows faint blocky noise along the white edge, and the WebP at quality 80 shows slight softening."
+          className="h-auto w-full rounded-lg border border-line"
+          /* Served as the original lossless PNG: re-encoding a figure about compression artifacts would add its own. */
+          unoptimized
+        />
+        <figcaption className="mt-2 text-sm text-ink-600">
+          Logo artwork enlarged 2×. At normal size all three look the same; up close, JPEG shows noise along hard edges.
+        </figcaption>
+      </figure>
+      <p>What the numbers show:</p>
+      <ul>
+        <li>
+          <strong>For screenshots, WebP won clearly.</strong> At the same quality setting, WebP was 43% smaller than
+          JPEG (196.6 KB against 346.0 KB) and looked cleaner around text. JPEG was designed for photos and handles
+          sharp edges on flat colour poorly.
+        </li>
+        <li>
+          <strong>For the smooth graphic, JPEG was slightly smaller</strong> than WebP at quality 80 (49.3 KB against
+          52.3 KB). There is no format that always wins, which is why the tool lets you switch and compare.
+        </li>
+        <li>
+          <strong>Saving a PNG as PNG again made the screenshot 40% bigger.</strong> The browser’s built-in PNG encoder
+          compresses less tightly than the program that created the original. The tool warns you when this happens and
+          offers to download the original instead. For the artwork, the same setting saved 40%, because the original
+          file had been stored with little compression.
+        </li>
+        <li>
+          <strong>Dimensions mattered more than quality.</strong> Resizing the screenshot to 1280 px wide cut it to
+          65.5 KB, a third of the size of the full-resolution WebP. If an image will be shown at 1280 px, there is no
+          benefit in keeping 2880.
+        </li>
+        <li>
+          <strong>Target sizes may shrink the image.</strong> To get the screenshot under 200 KB as a JPEG, the tool
+          had to reduce it to 2592 × 1620, because even its lowest target quality (40%) wasn’t enough at full size. It
+          said so in a message. The graphic fitted easily at the highest quality the target mode uses (92%): 78.6 KB.
+        </li>
+      </ul>
 
       <h2 id="compare">{s.compare}</h2>
       <p>

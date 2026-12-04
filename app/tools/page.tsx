@@ -24,8 +24,8 @@ const details: Record<ToolSlug, { useFor: string; limits: string }> = {
   },
   "case-converter": {
     useFor:
-      "Fixing text typed with Caps Lock on, or formatting headings. Converts to UPPERCASE, lowercase, Title Case or Sentence case.",
-    limits: "Can’t recognise names and brands, so check proper nouns after converting.",
+      "Fixing text typed with Caps Lock on, formatting headings, or turning phrases into code and URL names. Converts to Title Case, Sentence case, UPPERCASE, lowercase, Capitalize Every Word, camelCase, snake_case and kebab-case.",
+    limits: "Keeps acronyms and names typed with their capitals, but can’t recognise names typed in lowercase, so check proper nouns after converting.",
   },
   "image-compressor": {
     useFor:
@@ -34,17 +34,17 @@ const details: Record<ToolSlug, { useFor: string; limits: string }> = {
   },
   "qr-code-generator": {
     useFor:
-      "Turning a link, email address, phone number, Wi-Fi details or short text into a QR code, and downloading it as a PNG in the size and colors you choose.",
-    limits: "Codes are static: they can’t be edited or tracked after you create them.",
+      "Turning a link, email address, phone number or short text into a QR code, or filling in a form for a Wi-Fi code. Choose the error correction and colors; each code is checked with a QR decoder before you download a PNG or SVG.",
+    limits: "Codes are static: they can’t be edited or tracked after you create them. No logos.",
   },
   "password-generator": {
     useFor:
-      "Creating a random password of 4 to 128 characters from the character types you choose, with an estimate of its strength.",
+      "Creating a random password of 4 to 128 characters from the character types you choose, optionally without look-alike characters, with an estimate of its strength.",
     limits: "It doesn’t store passwords. Save each one in a password manager.",
   },
   "percentage-calculator": {
     useFor:
-      "Finding a percentage of a number, what percent one number is of another, percentage increase or decrease, and the percentage difference between two values, with the formula shown.",
+      "Finding a percentage of a number, what percent one number is of another, percentage increase, decrease and difference, adding or subtracting a percentage, and the original value before a change (such as a price before tax), with the formula shown.",
     limits: "Results show up to six decimal places; round them for money and grades.",
   },
 };

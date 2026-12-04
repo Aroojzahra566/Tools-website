@@ -168,7 +168,7 @@ export default function Page() {
       </ol>
       <p>
         The exclusion applies to every figure: words, characters, sentences, reading time, unique words and the{" "}
-        <Link href="/blog/word-frequency-counter">word frequency table</Link>.
+        <Link href="/word-counter#word-frequency">word frequency table</Link>.
       </p>
 
       <h2 id="rules">{s.rules}</h2>
@@ -195,6 +195,53 @@ export default function Page() {
           in the next, everything between them is excluded, which is usually a sign of a missing bracket worth fixing.
         </li>
       </ul>
+      <p>We ran each rule through the counter’s own code to show exactly what happens:</p>
+      <div className="overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Text (option ticked)</th>
+              <th scope="col">Text that is counted</th>
+              <th scope="col">Words</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                The results (see Table 2 were clear and the trend continued. <em>(parentheses)</em>
+              </td>
+              <td>Unchanged: the “(” has no partner</td>
+              <td>11 → 11</td>
+            </tr>
+            <tr>
+              <td>
+                Sales rose (mainly in March (after the launch) and April) overall. <em>(parentheses)</em>
+              </td>
+              <td>Sales rose overall.</td>
+              <td>11 → 3</td>
+            </tr>
+            <tr>
+              <td>
+                Use the [draft] figures (not the final ones). <em>[square brackets]</em>
+              </td>
+              <td>Use the figures (not the final ones).</td>
+              <td>8 → 7</td>
+            </tr>
+            <tr>
+              <td>
+                The project began (as planned ⏎⏎ in May) and finished early. <em>(parentheses)</em>
+              </td>
+              <td>The project began and finished early.</td>
+              <td>10 → 6</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The first row is the safety rule at work: a missing “)” means nothing is removed, so the count doesn’t
+        suddenly drop. The last row shows why a bracket that spans a paragraph break deserves a second look: four words
+        across two paragraphs disappeared, which is right only if the bracket really was meant to close there.
+      </p>
 
       <h2 id="manual">{s.manual}</h2>
       <p>

@@ -9,7 +9,7 @@ export default function Page() {
   return (
     <ToolPage
       slug="percentage-calculator"
-      intro="Solve the most common percentage problems instantly: a percentage of a number, what percent one number is of another, and the percentage increase or decrease between two values."
+      intro="Solve the most common percentage problems instantly: a percentage of a number, what percent one number is of another, increases and decreases, adding or subtracting a percentage, and the original value before a change."
       tool={<PercentageCalculator />}
       faqs={[
         {
@@ -82,6 +82,21 @@ export default function Page() {
         difference by the average of the two values: <code>|X − Y| ÷ ((|X| + |Y|) ÷ 2) × 100</code>.{" "}
         <strong>Example:</strong> $40 and $60 differ by 20, and their average is 50, so the percentage difference is
         20 ÷ 50 × 100 = 40%. Unlike a percentage change, the result is the same whichever value you enter first.
+      </p>
+
+      <h3>Add or subtract X% from Y</h3>
+      <p>
+        Multiply Y by one plus the percentage as a decimal: <code>Y × (1 + X ÷ 100)</code>. Enter a negative X to
+        subtract. <strong>Examples:</strong> adding 20% VAT to $150 gives 150 × 1.2 = $180; taking 25% off $80 gives
+        80 × 0.75 = $60.
+      </p>
+      <h3>Original value before a change of X%</h3>
+      <p>
+        This is the reverse percentage: divide the new value by one plus the percentage as a decimal,{" "}
+        <code>Y ÷ (1 + X ÷ 100)</code>. <strong>Example:</strong> a price of $180 including 20% VAT was
+        180 ÷ 1.2 = $150 before tax. A common mistake is to subtract 20% of $180 instead, which gives $144, because the
+        20% was added to $150, not to $180. Likewise, a $60 item after 25% off was 60 ÷ 0.75 = $80. A 100% decrease
+        can’t be reversed, because every starting value ends at zero, so the calculator explains that instead.
       </p>
 
       <h2>How to calculate the percentage of marks</h2>

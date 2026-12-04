@@ -13,11 +13,26 @@ const s = {
   letters: "Characters, letters and numbers",
   emoji: "How emoji and accented letters are counted",
   platforms: "Limits that count characters their own way",
+  test: "Six real messages, measured five ways",
   differ: "Why tools report different totals",
   apps: "Counting characters in Word, Google Docs and Excel",
   use: "Using the Word Counter as a character counter",
   faq: "Frequently asked questions",
 };
+
+/**
+ * Measured on December 1, 2026: [message, Word Counter characters, UTF-16 units, UTF-8 bytes, SMS, X weighted count].
+ * SMS uses the GSM 03.38 alphabet (extension characters such as € and [ ] count as 2) and UCS-2 otherwise;
+ * X uses the weighting published in X's character-counting documentation.
+ */
+const measured: [string, string, number, number, number, string, number][] = [
+  ["Appointment reminder", "Hi Sara, your appointment is on Tue 3 Dec at 10:30. Reply YES to confirm or call 0300 1234567 to change it.", 107, 107, 107, "1 part (GSM-7, 107 of 160)", 107],
+  ["The same reminder with 🙂 added", "… to change it. 🙂", 109, 110, 112, "2 parts (UCS-2, 110 units; limit 70)", 110],
+  ["Sale text with € and brackets", "Sale [today only]: jackets €40 {was €60}.", 41, 41, 45, "1 part (GSM-7, 47 of 160)", 43],
+  ["Urdu delivery message", "السلام علیکم! آپ کا آرڈر کل پہنچ جائے گا۔", 41, 41, 73, "1 part (UCS-2, 41 of 70)", 41],
+  ["Post with a link and 👇", "New guide: … 👇 https://www.quicktoolsworld.com/blog/how-to-create-a-qr-code", 114, 115, 117, "2 parts (UCS-2)", 78],
+  ["Family and flag emoji", "👨‍👩‍👧 🇵🇰", 3, 13, 27, "1 part (UCS-2, 13 units)", 5],
+];
 
 export default function Page() {
   return (
@@ -237,6 +252,69 @@ export default function Page() {
         An emoji can therefore use two of the allowed characters. If a field rejects text that your counter says fits,
         emoji or other symbols are a likely cause.
       </p>
+
+      <h2 id="test">{s.test}</h2>
+      <p>
+        To show how far apart the methods can be, we measured six realistic messages on December 1, 2026: once with our
+        Word Counter’s code, and once each with the counting rules of browsers, file storage, text messages and X.
+        The SMS and X columns apply the published rules (the GSM 03.38 alphabet for SMS, and X’s weighting) with our
+        own script; carriers and apps can differ slightly in edge cases.
+      </p>
+      <div className="overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Message</th>
+              <th scope="col">Word Counter</th>
+              <th scope="col">Browser (UTF-16)</th>
+              <th scope="col">Bytes (UTF-8)</th>
+              <th scope="col">As a text message</th>
+              <th scope="col">X weighted</th>
+            </tr>
+          </thead>
+          <tbody>
+            {measured.map(([name, text, ours, utf16, bytes, sms, x]) => (
+              <tr key={name}>
+                <th scope="row">
+                  {name}
+                  <span className="mt-1 block font-mono text-xs font-normal text-ink-600">{text}</span>
+                </th>
+                <td>{ours}</td>
+                <td>{utf16}</td>
+                <td>{bytes}</td>
+                <td>{sms}</td>
+                <td>{x}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>What the measurements show:</p>
+      <ul>
+        <li>
+          <strong>One emoji can double the cost of a text message.</strong> The plain reminder fits in one 160-character
+          message. Adding a single 🙂 switches the whole message to the larger encoding, where the limit is 70, so the
+          same reminder becomes two parts. If you pay per message, check for emoji before sending in bulk.
+        </li>
+        <li>
+          <strong>Some ordinary symbols count double in SMS.</strong> €, [ ], {"{ }"}, ^, ~, | and \ are in the GSM
+          extension table and take two places each, which is why the 41-character sale text uses 47 of its 160.
+        </li>
+        <li>
+          <strong>Non-Latin scripts are not “heavier” on X, but they are in SMS.</strong> The Urdu message counts as 41 on
+          X, the same as its visible length, because Arabic script is weighted 1. As a text message it must use the
+          70-character encoding.
+        </li>
+        <li>
+          <strong>Links are fixed-length on X.</strong> The post’s 60-character address counts as 23, so the post scores
+          78 even though it is 114 characters long.
+        </li>
+        <li>
+          <strong>Bytes matter for storage, not for reading.</strong> The Urdu text is 41 characters but 73 bytes,
+          because each Arabic letter takes two bytes in UTF-8. Databases and some QR code limits count bytes, which is
+          why our QR Code Generator shows a byte counter rather than a character counter.
+        </li>
+      </ul>
 
       <h2 id="differ">{s.differ}</h2>
       <ul>

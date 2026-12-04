@@ -96,7 +96,7 @@ export function ToolFinder({ intro, aside }: { intro: ReactNode; aside?: ReactNo
             ))}
           </div>
         ) : (
-          <div className="mt-6 rounded-2xl border border-dashed border-line-strong bg-surface px-6 py-12 text-center">
+          <div className="mt-6 rounded-xl border border-dashed border-line-strong bg-surface px-6 py-12 text-center">
             <p className="font-medium text-ink-900">No tools match “{query.trim()}”.</p>
             <p className="mt-1 text-sm text-ink-600">Try a shorter word, such as “text”, “image” or “percent”.</p>
             <button type="button" onClick={() => setQuery("")} className="btn btn-secondary mt-5">

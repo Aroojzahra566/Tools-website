@@ -13,6 +13,8 @@ const s = {
   mobile: "On an Android phone, iPhone or iPad",
   numbers: "What the numbers mean",
   excluded: "What Google Docs doesn’t count",
+  trouble: "Word count missing or wrong? Causes and fixes",
+  report: "Which number to report for a word limit",
   compare: "Google Docs versus a standalone word counter",
   when: "When a separate counter is useful",
   faq: "Frequently asked questions",
@@ -136,7 +138,8 @@ export default function Page() {
       </ol>
       <p>
         The app shows words, characters and characters excluding spaces. To count part of the document, select the text
-        first. If you open a document in a phone’s web browser instead of the app, the menu layout may differ, so the
+        first. According to Google’s help page, word count isn’t available in the app for documents opened in Microsoft Office
+        compatibility mode (for example, a .docx file you haven’t converted to Google Docs format). If you open a document in a phone’s web browser instead of the app, the menu layout may differ, so the
         app is the more reliable option.
       </p>
 
@@ -181,6 +184,78 @@ export default function Page() {
         web addresses and symbols can be counted differently by different tools, so a small difference between Google
         Docs and another counter is normal.
       </p>
+
+      <h2 id="trouble">{s.trouble}</h2>
+      <p>
+        Most problems people report have a cause that Google’s own documentation explains. Work down this table
+        before assuming the count is broken:
+      </p>
+      <div className="overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">What you see</th>
+              <th scope="col">Likely cause</th>
+              <th scope="col">What to do</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>The total is lower than you expected</td>
+              <td>Headers, footers and footnotes are left out of the whole-document count</td>
+              <td>Count footnotes separately and add them, if your limit includes them</td>
+            </tr>
+            <tr>
+              <td>The total suddenly dropped to a few words</td>
+              <td>Some text is selected, so only the selection is counted</td>
+              <td>Click once in the text to clear the selection, then count again</td>
+            </tr>
+            <tr>
+              <td>Word count is missing from the menu in the app</td>
+              <td>The file is open in Microsoft Office compatibility mode</td>
+              <td>Convert it to Google Docs format, or use a computer</td>
+            </tr>
+            <tr>
+              <td>There is no Word count option at all</td>
+              <td>You are in Google Sheets or Slides, which don’t have one</td>
+              <td>Paste the text into a Doc or a standalone counter</td>
+            </tr>
+            <tr>
+              <td>The shortcut does nothing</td>
+              <td>The document doesn’t have keyboard focus, or an extension uses the same keys</td>
+              <td>Click inside the document, or use Tools › Word count</td>
+            </tr>
+            <tr>
+              <td>Another counter shows a different number</td>
+              <td>Counters split hyphenated words, numbers and links differently</td>
+              <td>Use the count of whoever sets the limit, and leave a small margin</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="report">{s.report}</h2>
+      <p>
+        Google Docs gives you a number; your instructions decide whether it is the right one. Before you submit,
+        check three things against the brief:
+      </p>
+      <ol>
+        <li>
+          <strong>What is included?</strong> If footnotes, the reference list, headings or appendices are excluded,
+          select only the counted text and use the selection count. If footnotes are included, add them, because Docs
+          leaves them out.
+        </li>
+        <li>
+          <strong>Whose count is official?</strong> If you submit through a portal that counts words itself, its number
+          is the one that applies. Paste a copy into the portal early to see whether it agrees with Docs.
+        </li>
+        <li>
+          <strong>How strict is the limit?</strong> If the limit is a maximum, aim a little under it, because different
+          counters can disagree by a few words on the same text. Our{" "}
+          <Link href="/blog/how-to-count-words-and-characters#test">test of four real texts</Link> shows how large that
+          gap can be for technical writing.
+        </li>
+      </ol>
 
       <h2 id="compare">{s.compare}</h2>
       <div className="overflow-x-auto">

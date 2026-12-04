@@ -4,7 +4,9 @@ import { useId, useState } from "react";
 import { CircleAlert, RotateCcw } from "lucide-react";
 import { CopyButton } from "@/components/ui/copy-button";
 import {
+  applyChange,
   formatNumber,
+  originalBeforeChange,
   parseNumber,
   percentChange,
   percentDifference,
@@ -22,6 +24,8 @@ interface Calculator {
   /** Human-readable sentence for a successful result. */
   describe: (a: number, b: number, result: number) => string;
   formula: string;
+  /** True when the result is a percentage rather than a plain number. */
+  percentResult: boolean;
 }
 
 const pct = (n: number) => `${formatNumber(n)}%`;
@@ -35,6 +39,7 @@ const calculators: Calculator[] = [
     compute: percentOf,
     describe: (a, b, r) => `${pct(a)} of ${formatNumber(b)} is ${formatNumber(r)}`,
     formula: "Result = (X ÷ 100) × Y",
+    percentResult: false,
   },
   {
     key: "is-what",
@@ -44,6 +49,7 @@ const calculators: Calculator[] = [
     compute: whatPercent,
     describe: (a, b, r) => `${formatNumber(a)} is ${pct(r)} of ${formatNumber(b)}`,
     formula: "Percentage = (X ÷ Y) × 100",
+    percentResult: true,
   },
   {
     key: "increase",
@@ -56,6 +62,7 @@ const calculators: Calculator[] = [
         ? `Going from ${formatNumber(a)} to ${formatNumber(b)} is an increase of ${pct(r)}`
         : `Going from ${formatNumber(a)} to ${formatNumber(b)} is a decrease of ${pct(-r)}, not an increase (a change of ${pct(r)})`,
     formula: "Increase = (Y − X) ÷ |X| × 100",
+    percentResult: true,
   },
   {
     key: "decrease",
@@ -71,6 +78,7 @@ const calculators: Calculator[] = [
         ? `Going from ${formatNumber(a)} to ${formatNumber(b)} is a decrease of ${pct(r)}`
         : `Going from ${formatNumber(a)} to ${formatNumber(b)} is an increase of ${pct(-r)}, not a decrease`,
     formula: "Decrease = (X − Y) ÷ |X| × 100",
+    percentResult: true,
   },
   {
     key: "difference",
@@ -81,6 +89,33 @@ const calculators: Calculator[] = [
     describe: (a, b, r) =>
       `The percentage difference between ${formatNumber(a)} and ${formatNumber(b)} is ${pct(r)}`,
     formula: "Difference = |X − Y| ÷ ((|X| + |Y|) ÷ 2) × 100",
+    percentResult: true,
+  },
+  {
+    key: "apply",
+    title: "Add or subtract X% from Y",
+    inputLabels: ["Percentage (X, − to subtract)", "Number (Y)"],
+    placeholders: ["20", "150"],
+    compute: (x, y) => applyChange(y, x),
+    describe: (x, y, r) =>
+      x >= 0
+        ? `${formatNumber(y)} increased by ${pct(x)} is ${formatNumber(r)}`
+        : `${formatNumber(y)} decreased by ${pct(-x)} is ${formatNumber(r)}`,
+    formula: "Result = Y × (1 + X ÷ 100)",
+    percentResult: false,
+  },
+  {
+    key: "original",
+    title: "Original value before a change of X%",
+    inputLabels: ["Percentage change (X, − for a decrease)", "Value after the change (Y)"],
+    placeholders: ["20", "180"],
+    compute: (x, y) => originalBeforeChange(y, x),
+    describe: (x, y, r) =>
+      x >= 0
+        ? `${formatNumber(r)} increased by ${pct(x)} gives ${formatNumber(y)}`
+        : `${formatNumber(r)} decreased by ${pct(-x)} gives ${formatNumber(y)}`,
+    formula: "Original = Y ÷ (1 + X ÷ 100)",
+    percentResult: false,
   },
 ];
 
@@ -107,7 +142,7 @@ function CalculatorCard({ calc, headingLevel = 2 }: { calc: Calculator; headingL
   const [b, setB] = useState("");
   const id = useId();
   const outcome = evaluate(calc, a, b);
-  const isPercentResult = calc.key !== "of";
+  const isPercentResult = calc.percentResult;
   const display =
     outcome.kind === "ok" ? (isPercentResult ? pct(outcome.value) : formatNumber(outcome.value)) : "";
   const invalidA = a.trim() !== "" && Number.isNaN(parseNumber(a));

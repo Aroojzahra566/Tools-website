@@ -16,9 +16,25 @@ const s = {
   hyphens: "Hyphenated words",
   table: "Style guide comparison",
   examples: "Before-and-after examples",
+  converter: "We ran eight titles through a converter: what each style still needs",
   checklist: "A quick checklist",
   faq: "Frequently asked questions",
 };
+
+/**
+ * Case Converter output (Title Case) on December 1, 2026, and the words each style guide would change.
+ * [input, converter output, AP fix, APA fix, Chicago fix, MLA fix]; "—" means no change.
+ */
+const converterRows: [string, string, string, string, string, string][] = [
+  ["how to set up a home office", "How to Set up a Home Office", "Up", "Up", "Up", "Up"],
+  ["a guide to living with less", "A Guide to Living with Less", "With", "With", "—", "—"],
+  ["walking through the city with a camera", "Walking Through the City with a Camera", "With", "With", "—", "through"],
+  ["what to do if your laptop won’t start", "What to Do if Your Laptop Won’t Start", "—", "—", "If", "If"],
+  ["lessons from a year without social media", "Lessons from a Year Without Social Media", "From", "From", "—", "without"],
+  ["the story behind the songs from the album", "The Story Behind the Songs from the Album", "From", "From", "—", "behind"],
+  ["notes on cooking over an open fire", "Notes on Cooking Over an Open Fire", "—", "—", "over", "over"],
+  ["why we like stories", "Why We Like Stories", "—", "—", "—", "—"],
+];
 
 export default function Page() {
   return (
@@ -276,6 +292,57 @@ export default function Page() {
         the prepositions “behind”, “from” and “with” change.
       </p>
 
+      <h2 id="converter">{s.converter}</h2>
+      <p>
+        Automatic converters can only apply one set of rules. To see how much hand-correction each style needs, we
+        converted eight everyday titles with our <Link href="/case-converter">Case Converter</Link> and listed the words
+        each guide would still change, using the rules in the table above:
+      </p>
+      <div className="overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Converter result</th>
+              <th scope="col">AP</th>
+              <th scope="col">APA</th>
+              <th scope="col">Chicago</th>
+              <th scope="col">MLA</th>
+            </tr>
+          </thead>
+          <tbody>
+            {converterRows.map(([input, output, ap, apa, chicago, mla]) => (
+              <tr key={input}>
+                <td>{output}</td>
+                <td>{ap}</td>
+                <td>{apa}</td>
+                <td>{chicago}</td>
+                <td>{mla}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>
+          <strong>Chicago needed the fewest changes</strong> (3 words in 8 titles), because the converter lowercases
+          from, into, onto and with, as Chicago does. AP and APA needed 5, almost all of them “From” or “With”. MLA needed
+          the most, 6, because it lowercases long prepositions such as through and behind.
+        </li>
+        <li>
+          <strong>One correction applies to every style:</strong> “Set Up”. A converter can’t tell that “up” belongs to
+          the verb, so phrasal verbs always need checking.
+        </li>
+        <li>
+          <strong>The converter’s list isn’t a strict length rule.</strong> It capitalizes some short prepositions, such
+          as “over”, “like” and “near”, which Chicago and MLA lowercase, while lowercasing four-letter “from” and
+          “with”, which AP and APA capitalize.
+        </li>
+        <li>
+          <strong>“Like” is a verb in the last title,</strong> so every style capitalizes it, and the converter got that
+          title right for all four.
+        </li>
+      </ul>
+
       <h2 id="checklist">{s.checklist}</h2>
       <ol>
         <li>Capitalize the first word, the last word and the first word after a colon.</li>
@@ -288,11 +355,11 @@ export default function Page() {
       <p>
         To apply the basic rules automatically, paste your title into the{" "}
         <Link href="/case-converter">Case Converter</Link> and select Title Case. Its list of minor words is a
-        simplified, general-purpose set that lowercases articles, short conjunctions and prepositions of up to four
-        letters. That matches Chicago for most prepositions; for AP or APA, capitalize “from”, “into”, “onto” and
-        “with” afterwards. Our guide to the{" "}
-        <Link href="/blog/title-case-converter">title case converter</Link> lists the other words to check after
-        converting.
+        simplified, general-purpose set that lowercases articles, short conjunctions and common short prepositions,
+        including from, into, onto and with, but not over, like or near. The test above shows the corrections each
+        style still needs. Our{" "}
+        <Link href="/blog/what-is-a-capitalization-converter#limits">capitalization converter guide</Link> lists the other words to
+        check after converting.
       </p>
 
       <ToolCallout tool="case-converter">

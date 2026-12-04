@@ -20,6 +20,11 @@ export interface Post {
   readingMinutes: number;
   /** The tool this article explains. Leave it out for overview articles that cover all the tools. */
   tool?: ToolSlug;
+  /**
+   * What was actually verified for this guide, shown in its "How we checked this guide" box. List only checks
+   * that were really done, with the method, so readers can judge the evidence.
+   */
+  checks: string[];
 }
 
 export const posts: readonly Post[] = [
@@ -28,44 +33,24 @@ export const posts: readonly Post[] = [
     title: "PDF Word Counter: How to Count Words in a PDF Accurately",
     metaTitle: "PDF Word Counter: Count Words in a PDF Online, Free",
     description:
-      "Count the words in a PDF in your browser, without uploading it. Learn why scanned PDFs need OCR and why PDF word counts can differ from Word or Google Docs.",
+      "Count the words in a PDF in your browser without uploading it, and see our test of how headers, hyphenation and columns change a PDF word count.",
     published: "2026-11-20",
-    updated: "2026-11-20",
-    readingMinutes: 6,
+    updated: "2026-12-01",
+    readingMinutes: 8,
     tool: "word-counter",
-  },
-  {
-    slug: "how-word-counters-work",
-    title: "How Word Counters Work: What Counts as a Word and Why Totals Differ",
-    metaTitle: "How Word Counters Work, and Why Word Counts Differ",
-    description:
-      "How word counters decide what a word is, why hyphens, numbers and links change the total between tools, and how to choose a counter you can trust for strict limits.",
-    published: "2026-11-20",
-    updated: "2026-11-20",
-    readingMinutes: 6,
-    tool: "word-counter",
-  },
-  {
-    slug: "word-frequency-counter",
-    title: "Word Frequency Counter: Find Your Most Repeated Words",
-    metaTitle: "Word Frequency Counter: Find Repeated Words in Text",
-    description:
-      "See how often each word appears in your text, why “the” always comes first, how stop words change the results, and how to use frequency to cut repetition.",
-    published: "2026-11-20",
-    updated: "2026-11-20",
-    readingMinutes: 5,
-    tool: "word-counter",
+    checks: ["Opened three PDFs made from text with a known word count (header and footer, hyphenated column, two columns) in the Word Counter and compared the totals.", "Confirmed that a file that isn’t a valid PDF gets a clear error message and that reading a PDF makes no network requests.", "Checked the Google Drive OCR instructions against Google’s help page."],
   },
   {
     slug: "word-counter-for-books",
     title: "Word Counter for Books: Manuscript Length, Chapters and Genre Ranges",
     metaTitle: "Word Counter for Books: Novel and Manuscript Word Counts",
     description:
-      "Count the words in a book manuscript, track chapter lengths and progress, and compare your draft with commonly quoted novel lengths by genre.",
+      "Count a manuscript’s words, track chapters, and compare your draft with genre ranges and the word counts of ten classic books we counted ourselves.",
     published: "2026-11-20",
-    updated: "2026-11-20",
-    readingMinutes: 6,
+    updated: "2026-12-01",
+    readingMinutes: 8,
     tool: "word-counter",
+    checks: ["Counted ten Project Gutenberg books with the Word Counter’s own counting code, and with a simple split at spaces for comparison.", "Checked the length categories against the Nebula Awards rules published by SFWA.", "Genre ranges are commonly quoted guidance, cited to Writer’s Digest, not measurements of our own."],
   },
   {
     slug: "word-counter-without-brackets",
@@ -74,9 +59,10 @@ export const posts: readonly Post[] = [
     description:
       "Count words while leaving out text in parentheses, square brackets or curly braces, such as citations and stage directions, with worked examples and manual methods.",
     published: "2026-11-20",
-    updated: "2026-11-20",
-    readingMinutes: 5,
+    updated: "2026-12-01",
+    readingMinutes: 6,
     tool: "word-counter",
+    checks: ["Recalculated every count in the examples with the Word Counter’s own code.", "Ran the unclosed, nested, separate-type and cross-paragraph bracket rules through the code and recorded the results.", "Find-and-replace patterns for Word and Google Docs are standard wildcard and regular-expression syntax; check them on a copy."],
   },
   {
     slug: "how-to-calculate-percentage-increases",
@@ -88,71 +74,43 @@ export const posts: readonly Post[] = [
     updated: "2026-11-28",
     readingMinutes: 7,
     tool: "percentage-calculator",
+    checks: ["Recalculated all worked examples, practice answers and the CAGR example independently in Python.", "Tested the embedded calculator with normal values, a zero starting value and text input."],
   },
   {
     slug: "how-to-check-word-count-on-google-docs",
     title: "How to Check Word Count on Google Docs (Computer, Phone and Tablet)",
     metaTitle: "How to Check Word Count on Google Docs: Shortcut and Steps",
     description:
-      "Find the word count in Google Docs from the Tools menu or with Ctrl + Shift + C, count selected text, keep a live count on screen, and check it on your phone.",
+      "Find the word count in Google Docs on a computer or phone, count a selection, keep a live count, and fix a count that is missing or looks wrong.",
     published: "2026-11-06",
-    updated: "2026-11-06",
-    readingMinutes: 6,
+    updated: "2026-12-01",
+    readingMinutes: 8,
     tool: "word-counter",
+    checks: ["Checked every step against Google’s Docs word count and keyboard shortcut help pages on December 1, 2026.", "We haven’t run our own side-by-side test inside Google Docs; behaviour Google doesn’t document, such as document tabs, isn’t described as fact."],
   },
   {
     slug: "online-character-counter",
     title: "Character Counter Guide: What Counts as a Character, Including Emoji",
     metaTitle: "Character Counter: What Counts, Spaces, Emoji and Limits",
     description:
-      "How an online character counter treats spaces, punctuation, line breaks, accented letters and emoji, why X and SMS count differently, and how to count in Excel.",
+      "How spaces, line breaks, accents and emoji are counted, with six real messages measured five ways: characters, browser units, bytes, SMS parts and X’s count.",
     published: "2026-11-06",
-    updated: "2026-11-06",
-    readingMinutes: 7,
+    updated: "2026-12-01",
+    readingMinutes: 9,
     tool: "word-counter",
-  },
-  {
-    slug: "title-case-converter",
-    title: "Title Case Converter: How to Convert Headings to Title Case",
-    metaTitle: "Title Case Converter: Convert Headings, With Examples",
-    description:
-      "How a title case converter decides which words to capitalize, with before-and-after examples, the words it can get wrong, and how AP and Chicago differ.",
-    published: "2026-11-06",
-    updated: "2026-11-06",
-    readingMinutes: 6,
-    tool: "case-converter",
+    checks: ["Measured six messages with the Word Counter’s code and computed UTF-16 length, UTF-8 bytes, SMS parts (GSM 03.38 rules) and X’s weighted count with our own script.", "Checked X’s weighting and link length against X’s character-counting documentation."],
   },
   {
     slug: "what-words-not-to-capitalize-in-a-title",
     title: "What Words Should Not Be Capitalized in a Title?",
     metaTitle: "Words Not to Capitalize in a Title: AP, APA, Chicago, MLA",
     description:
-      "Articles, short conjunctions and short prepositions usually stay lowercase in titles, but AP, APA, Chicago and MLA differ. See the rules, exceptions and examples.",
+      "Which words stay lowercase in AP, APA, Chicago and MLA titles, with eight titles converted automatically and the corrections each style still needs.",
     published: "2026-11-06",
-    updated: "2026-11-06",
-    readingMinutes: 6,
+    updated: "2026-12-01",
+    readingMinutes: 8,
     tool: "case-converter",
-  },
-  {
-    slug: "free-qr-code-generator",
-    title: "How to Choose a Free QR Code Generator (and Avoid Codes That Expire)",
-    metaTitle: "Free QR Code Generator Guide: Avoid Codes That Expire",
-    description:
-      "What “free” means on QR code generators, why some free codes stop working, how to check a code is static, and how to create and download one without signing up.",
-    published: "2026-11-06",
-    updated: "2026-11-06",
-    readingMinutes: 7,
-    tool: "qr-code-generator",
-  },
-  {
-    slug: "easy-to-use-online-tools-for-everyday-tasks",
-    title: "Easy-to-Use Online Tools for Everyday Tasks: A Practical Guide to QuickToolsWorld",
-    metaTitle: "Easy-to-Use Online Tools: A Guide to QuickToolsWorld",
-    description:
-      "What QuickToolsWorld’s six free online tools do, how to use each one step by step, and how students, writers and professionals can save time with them.",
-    published: "2026-11-04",
-    updated: "2026-11-04",
-    readingMinutes: 15,
+    checks: ["Checked the preposition rules against Chicago’s own Q&A on its 18th edition, APA’s minor-word definition and MLA’s style guidance.", "Converted eight titles with our Case Converter and listed the words each style would still change, using those rules."],
   },
   {
     slug: "how-to-compress-images-online",
@@ -164,28 +122,31 @@ export const posts: readonly Post[] = [
     updated: "2026-10-25",
     readingMinutes: 11,
     tool: "image-compressor",
+    checks: ["Compressed a screenshot and a graphic with six settings each in the Image Compressor in Chrome; all twelve downloads matched the size shown.", "Made the before-and-after crops from those downloaded files.", "No camera photograph was tested; photo advice is general guidance."],
   },
   {
     slug: "how-to-create-a-qr-code",
-    title: "How to Create a QR Code from a Link or Text",
-    metaTitle: "How to Create a QR Code from a Link, Text or Wi-Fi",
+    title: "How to Create a QR Code That Never Expires: Links, Text and Wi-Fi",
+    metaTitle: "How to Create a Free QR Code That Never Expires",
     description:
-      "Create a QR code from a link, text or Wi-Fi details, choose the size and colors, test it before printing, and learn when you need a dynamic code.",
+      "Create a static QR code for a link, text or Wi-Fi, avoid free codes that expire, and see our tests of how contrast, logos and long links affect scanning.",
     published: "2026-10-22",
-    updated: "2026-10-25",
-    readingMinutes: 10,
+    updated: "2026-11-29",
+    readingMinutes: 11,
     tool: "qr-code-generator",
+    checks: ["Measured code size and damage tolerance with the same QR library the tool uses and the jsQR decoder.", "Tested colour pairs with the generator’s own scan check in Chrome at 512 and 1024 px.", "Not tested: scanning with several phone models. Test printed codes with your own phones."],
   },
   {
     slug: "how-to-create-strong-passwords",
-    title: "How to Create a Strong Password, With Examples",
-    metaTitle: "How to Create a Strong Password, With Examples",
+    title: "How to Create a Strong Password and Keep It Secure",
+    metaTitle: "How to Create a Strong, Secure Password, With Examples",
     description:
-      "See what strong and weak passwords look like, how long a password should be, and how to create one with a generator, your browser or random words.",
+      "Create a strong password or passphrase, see exactly how our generator picks characters, then keep accounts safe with a password manager, MFA and breach checks.",
     published: "2026-10-22",
-    updated: "2026-11-04",
-    readingMinutes: 8,
+    updated: "2026-12-01",
+    readingMinutes: 14,
     tool: "password-generator",
+    checks: ["Described the generator’s method from its source code and checked 5,000 generated passwords for look-alike characters and all four character types.", "Entropy figures are calculated (length × log₂ of the pool size); length guidance is cited to CISA and NIST."],
   },
   {
     slug: "how-to-calculate-percentages",
@@ -194,42 +155,34 @@ export const posts: readonly Post[] = [
     description:
       "Learn how to calculate a percentage of a number, exam marks, increases, decreases and percentage points, with simple formulas and worked examples.",
     published: "2026-10-22",
-    updated: "2026-10-25",
-    readingMinutes: 8,
+    updated: "2026-12-01",
+    readingMinutes: 9,
     tool: "percentage-calculator",
+    checks: ["Recalculated every worked example, including the weighted-percentage examples, independently in Python.", "Checked that each calculator panel named in the guide exists and gives the stated result."],
   },
   {
     slug: "how-to-count-words-and-characters",
-    title: "How to Count Words and Characters, With and Without Spaces",
+    title: "How to Count Words and Characters, and Why Counters Disagree",
     metaTitle: "How to Count Words and Characters, With and Without Spaces",
     description:
-      "How word, character, sentence and paragraph counts work, when spaces count, common word and character limits, and how to check your text online.",
+      "What counts as a word or character, how spaces, hyphens, links and emoji change the total, common limits, and a test of four real texts counted two ways.",
     published: "2026-10-25",
-    updated: "2026-10-25",
-    readingMinutes: 8,
+    updated: "2026-11-29",
+    readingMinutes: 10,
     tool: "word-counter",
-  },
-  {
-    slug: "how-to-create-a-secure-password",
-    title: "How to Create a Secure Password and Protect Your Accounts",
-    metaTitle: "How to Create a Secure Password and Protect Your Accounts",
-    description:
-      "A secure password is strong, unique and well protected. Learn how passwords get stolen and how password managers, MFA and breach checks keep accounts safe.",
-    published: "2026-10-31",
-    updated: "2026-11-04",
-    readingMinutes: 7,
-    tool: "password-generator",
+    checks: ["Counted four real texts with the Word Counter’s code and with a whitespace split, checked with the wc command.", "Recalculated every example in the guide with the counter’s code."],
   },
   {
     slug: "what-is-a-capitalization-converter",
-    title: "What Is a Capitalization Converter? Uppercase, Lowercase, Title and Sentence Case",
-    metaTitle: "Capitalization Converter: Uppercase, Lowercase, Title Case",
+    title: "Capitalization Converter Guide: Title Case, Sentence Case and More",
+    metaTitle: "Capitalization and Title Case Converter: How It Works",
     description:
-      "What a capitalization converter does, how to convert uppercase to lowercase and back, and when to use title case or sentence case, with real examples.",
+      "How a capitalization converter handles title case, sentence case, camelCase and snake_case, where AP, APA, Chicago and MLA differ, and which words to check.",
     published: "2026-10-31",
-    updated: "2026-11-06",
-    readingMinutes: 7,
+    updated: "2026-12-01",
+    readingMinutes: 8,
     tool: "case-converter",
+    checks: ["Generated every before-and-after example with the Case Converter’s own code, including acronyms, iPhone-style names and programming cases.", "Style-guide differences are summarised here and checked in detail in our title capitalization guide."],
   },
 ];
 

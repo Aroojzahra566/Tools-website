@@ -22,7 +22,11 @@ export default function ContactPage() {
           <h1 className="mt-6 text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl">Contact Us</h1>
           <p className="mt-3 max-w-2xl text-lg leading-relaxed text-ink-600">
             Have a question, found a problem with one of our tools, or want to share feedback? Send us a message using
-            the form below.
+            the form below. Messages go to the operator of {siteConfig.name}, who runs the site and its guides (see{" "}
+            <Link href="/about#who-runs-it" className="text-brand-600 underline underline-offset-2">
+              who runs QuickToolsWorld
+            </Link>
+            ). If you’re reporting a mistake, include the page and the text, file or numbers that caused it.
           </p>
         </div>
       </div>
@@ -40,14 +44,14 @@ export default function ContactPage() {
 
           <section
             aria-labelledby="contact-email-heading"
-            className="mt-6 flex flex-col gap-3 rounded-2xl border border-line bg-paper p-5 sm:flex-row sm:items-center sm:gap-4 sm:p-6"
+            className="mt-6 flex flex-col gap-3 rounded-xl border border-line bg-paper p-5 sm:flex-row sm:items-center sm:gap-4 sm:p-6"
           >
             <span className="hidden size-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-100 sm:flex">
               <Mail className="size-5" aria-hidden="true" />
             </span>
             <div className="min-w-0">
               <h2 id="contact-email-heading" className="text-sm font-medium text-ink-600">
-                Prefer email? Write to our support team
+                Prefer email? Write to us
               </h2>
               <a
                 href={`mailto:${email}`}
@@ -72,7 +76,7 @@ export default function ContactPage() {
               </li>
               <li>
                 <strong>My word count differs from Word or Google Docs.</strong> Small differences are normal; see{" "}
-                <Link href="/blog/how-word-counters-work" className="font-medium text-brand-600 underline underline-offset-2">
+                <Link href="/blog/how-to-count-words-and-characters" className="font-medium text-brand-600 underline underline-offset-2">
                   why word counts differ between tools
                 </Link>
                 .

@@ -39,6 +39,14 @@ export default function PrivacyPolicyPage() {
       updated={siteConfig.privacyLastUpdated}
       lead={`This policy explains what information ${siteConfig.name} handles, which services process it, and the choices you have.`}
     >
+      <h2 id="who">Who is responsible</h2>
+      <p>
+        {siteConfig.name} is an independently run website. This policy is published by the operator of{" "}
+        {siteConfig.name}, who is responsible for the site and for the personal information described here. The
+        operator publishes under the {siteConfig.name} name rather than a personal name. You can reach the operator at{" "}
+        <Email /> for any privacy question or request.
+      </p>
+
       <h2 id="summary">In brief</h2>
       <ul>
         <li>The six tools process what you enter in your browser. It is not sent to us or stored.</li>
@@ -138,11 +146,25 @@ export default function PrivacyPolicyPage() {
             message. We will use one before ads are shown in those regions.
           </p>
           <p>
-            You can control personalised advertising in{" "}
+            Third-party vendors, including Google, use cookies to serve ads based on your previous visits to this
+            website or other websites. Google’s use of advertising cookies enables it and its partners to serve ads
+            based on those visits. Google may also allow other certified ad vendors to serve ads through AdSense,
+            and those vendors may use cookies in the same way.
+          </p>
+          <p>
+            You can opt out of personalised advertising from Google in{" "}
             <a href="https://adssettings.google.com/" {...ext}>
               Google’s ad settings
+            </a>
+            , and opt out of personalised advertising from many other vendors at{" "}
+            <a href="https://www.aboutads.info/choices/" {...ext}>
+              aboutads.info
             </a>{" "}
-            and read{" "}
+            or, in Europe,{" "}
+            <a href="https://www.youronlinechoices.eu/" {...ext}>
+              youronlinechoices.eu
+            </a>
+            . You can also read{" "}
             <a href="https://policies.google.com/technologies/partner-sites" {...ext}>
               how Google uses information from sites that use its services
             </a>

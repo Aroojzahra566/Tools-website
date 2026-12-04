@@ -10,6 +10,7 @@ const s = {
   how: "How to count the words in a PDF",
   types: "Text-based PDFs versus scanned PDFs",
   differ: "Why PDF word counts can differ",
+  test: "We tested three common PDF problems",
   clean: "Cleaning up extracted text before you trust the total",
   other: "Other ways to get a PDF word count",
   examples: "Practical examples",
@@ -114,8 +115,8 @@ export default function Page() {
       <ul>
         <li>
           <strong>Headers, footers and page numbers repeat on every page.</strong> In the original file they are stored
-          once and many word processors leave them out of the count. In a PDF they are ordinary text on each page, so a
-          30-page report with a one-line header and a page number can gain dozens of words.
+          once and many word processors leave them out of the count. In a PDF they are ordinary text on each page (our
+          test below measured 10 extra words per page).
         </li>
         <li>
           <strong>Hyphenated line breaks.</strong> If the PDF hyphenates long words at the end of a line, the extracted
@@ -137,9 +138,69 @@ export default function Page() {
         <li>
           <strong>Different word rules.</strong> Every counter makes its own decisions about hyphens, numbers and
           symbols. The QuickToolsWorld counter, for example, counts “well-known” as two words. Our guide to{" "}
-          <Link href="/blog/how-word-counters-work">how word counters decide what a word is</Link> compares these rules in detail.
+          <Link href="/blog/how-to-count-words-and-characters#rules">how word counters decide what a word is</Link> compares these rules in detail.
         </li>
       </ul>
+
+      <h2 id="test">{s.test}</h2>
+      <p>
+        To put numbers on these effects, we created three PDFs from text whose word count we already knew, using
+        Chrome’s “Save as PDF”, and opened each one in our Word Counter on December 1, 2026:
+      </p>
+      <div className="overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">PDF</th>
+              <th scope="col">Words in the original text</th>
+              <th scope="col">Words counted from the PDF</th>
+              <th scope="col">Difference</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Two-page report with a running header and “Page 1 of 2” footer</td>
+              <td>585</td>
+              <td>605</td>
+              <td>+20 (+3.4%)</td>
+            </tr>
+            <tr>
+              <td>Justified, automatically hyphenated narrow column</td>
+              <td>80</td>
+              <td>104</td>
+              <td>+24 (+30%)</td>
+            </tr>
+            <tr>
+              <td>Simple two-column page</td>
+              <td>195</td>
+              <td>195</td>
+              <td>0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>
+          <strong>Headers and footers add up page by page.</strong> The header “Riverside Community Garden – Annual
+          Report 2026” and the footer “Page 1 of 2” added 10 words to every page. Over a 30-page report, that would be
+          about 300 words that the original document’s word count never included.
+        </li>
+        <li>
+          <strong>Hyphenation had the biggest effect.</strong> Words broken across lines came out as two pieces, such as
+          “telecommunica-” and “tions”, and each piece was counted. Long words in a narrow, justified column made this
+          sample 30% longer. Ordinary documents have far fewer breaks, but technical and academic text with long words
+          is affected most.
+        </li>
+        <li>
+          <strong>The columns were read in the right order.</strong> The two-column page came out in reading order
+          with an identical count. More complex layouts, such as magazine pages with sidebars and captions, can still
+          come out scrambled, so skim the extracted text before trusting it.
+        </li>
+      </ul>
+      <p>
+        These PDFs were made in one program; files from other software can behave differently, but the same three
+        checks apply to any PDF.
+      </p>
 
       <h2 id="clean">{s.clean}</h2>
       <p>

@@ -4,22 +4,23 @@ import type { ToolSlug } from "@/lib/tools";
 /**
  * Small app-style logo for each tool: a rounded tile with a simple drawn glyph.
  * Drawn in a 32×32 box, so it stays sharp from 16px up to large sizes.
- * Colors come from the brand palette (navy, electric blue, lavender).
+ * Colors come from the brand palette only: deep navy, professional blue and a light blue accent.
  */
 
 const W = "#ffffff";
 const NAVY = "#0b1a33";
-const BLUE = "#2f6bff";
+const BLUE = "#2f6bff"; // details only; tiles use BLUE_DARK
 const BLUE_DARK = "#1f4fd6";
 const BLUE_TINT = "#dce6ff";
-const LILAC = "#c3b6f7";
-const LILAC_DARK = "#5b45c8";
-const LILAC_TINT = "#e7e1fd";
+// Former lavender accents, now mapped onto the blue palette so every tile uses the same three colours.
+const LILAC = "#9cbaff"; // light blue accent
+const LILAC_DARK = NAVY;
+const LILAC_TINT = BLUE_TINT;
 
 const round = { strokeLinecap: "round", strokeLinejoin: "round", fill: "none" } as const;
 
 const logos: Record<ToolSlug, { bg: string; glyph: ReactNode }> = {
-  // Lines of text, with a lavender "count" dot at the end of the last line.
+  // Lines of text, with a light blue "count" dot at the end of the last line.
   "word-counter": {
     bg: BLUE_DARK,
     glyph: (
@@ -60,7 +61,7 @@ const logos: Record<ToolSlug, { bg: string; glyph: ReactNode }> = {
   },
   // A lock shackle over a masked password field.
   "password-generator": {
-    bg: BLUE,
+    bg: BLUE_DARK,
     glyph: (
       <>
         <path d="M11.5 13v-2.5a4.5 4.5 0 0 1 9 0V13" stroke={W} strokeWidth="2.4" {...round} />

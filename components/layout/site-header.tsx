@@ -83,7 +83,7 @@ function ToolsMenu({ pathname }: { pathname: string }) {
       {open && (
         <div
           id={menuId}
-          className="absolute top-full left-1/2 z-50 mt-2 w-[34rem] -translate-x-1/2 rounded-2xl border border-line bg-paper p-3 shadow-(--shadow-card-hover)"
+          className="absolute top-full left-1/2 z-50 mt-2 w-[34rem] -translate-x-1/2 rounded-xl border border-line bg-paper p-3 shadow-(--shadow-card-hover)"
         >
           <ul className="grid grid-cols-2 gap-1">
             {tools.map((tool) => {

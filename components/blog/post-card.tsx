@@ -27,7 +27,7 @@ export function PostCard({ post, headingLevel = "h3" }: { post: Post; headingLev
       <Heading className="mt-3 text-lg leading-snug font-semibold text-ink-900">
         <Link
           href={postPath(post.slug)}
-          className="after:absolute after:inset-0 after:rounded-2xl group-hover:text-brand-700 focus-visible:outline-none"
+          className="after:absolute after:inset-0 after:rounded-xl group-hover:text-brand-700 focus-visible:outline-none"
         >
           {post.title}
         </Link>

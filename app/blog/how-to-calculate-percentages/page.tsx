@@ -13,6 +13,7 @@ const s = {
   increase: "How to calculate a percentage increase",
   decrease: "How to calculate a percentage decrease",
   marks: "How to calculate the percentage of marks",
+  weighted: "Weighted percentages: when parts count differently",
   difference: "How to calculate the percentage difference between two numbers",
   points: "Percentage change versus percentage points",
   shopping: "Shopping discounts, worked step by step",
@@ -221,6 +222,32 @@ export default function Page() {
         institution specifies.
       </p>
 
+      <h2 id="weighted">{s.weighted}</h2>
+      <p>
+        Adding up marks only works when every part counts equally. Many courses weight their parts instead, for
+        example coursework 40% and the final exam 60%. Then each score is multiplied by its weight before adding:
+      </p>
+      <p>
+        <strong>Formula:</strong> overall = (score₁ × weight₁) + (score₂ × weight₂) + … with the weights written as
+        decimals that add up to 1.
+      </p>
+      <ul>
+        <li>
+          Coursework 72% (weight 0.4) and exam 85% (weight 0.6): 0.4 × 72 + 0.6 × 85 = 28.8 + 51 ={" "}
+          <strong>79.8%</strong>. A simple average of the two scores would give 78.5%, which understates the result
+          because the stronger score carries more weight.
+        </li>
+        <li>
+          Three parts weighted 20%, 30% and 50%, with scores 90%, 70% and 64%: 0.2 × 90 + 0.3 × 70 + 0.5 × 64 = 18 + 21 +
+          32 = <strong>71%</strong>. The simple average would be 74.7%; here the low score is in the heaviest part.
+        </li>
+      </ul>
+      <p>
+        You can also work backwards to see what you need. With coursework of 72% worth 40%, an overall 80% needs an exam
+        score of (80 − 0.4 × 72) ÷ 0.6 = 51.2 ÷ 0.6 = about <strong>85.3%</strong>. If the weights don’t add up to 100%,
+        check the course rules before calculating; some courses include parts that are pass or fail only.
+      </p>
+
       <h2 id="difference">{s.difference}</h2>
       <p>
         <strong>Formula:</strong> difference = |X − Y| ÷ ((|X| + |Y|) ÷ 2) × 100
@@ -377,7 +404,7 @@ export default function Page() {
           },
           {
             q: "How do I reverse a percentage to find the original number?",
-            a: "Divide by the remaining fraction. If $64 is the price after 20% off, it is 80% of the original, so 64 ÷ 0.8 = $80. If $43.20 includes 8% tax, the price before tax was 43.20 ÷ 1.08 = $40.",
+            a: "Divide by the remaining fraction. If $64 is the price after 20% off, it is 80% of the original, so 64 ÷ 0.8 = $80. If $43.20 includes 8% tax, the price before tax was 43.20 ÷ 1.08 = $40. The Percentage Calculator’s “Original value before a change of X%” panel does this for you: enter −20 and 64, or 8 and 43.20.",
           },
         ]}
       />

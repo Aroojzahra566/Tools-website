@@ -13,7 +13,7 @@ export function Faq({ items, headingId = "faq" }: { items: FaqItem[]; headingId?
       <h2 id={headingId} className="text-2xl font-semibold tracking-tight text-ink-900">
         Frequently asked questions
       </h2>
-      <div className="mt-6 divide-y divide-line rounded-2xl border border-line bg-paper">
+      <div className="mt-6 divide-y divide-line rounded-xl border border-line bg-paper">
         {items.map((item) => (
           <details key={item.question} className="group px-5 py-1 [&_summary::-webkit-details-marker]:hidden">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-4 text-left font-medium text-ink-900">

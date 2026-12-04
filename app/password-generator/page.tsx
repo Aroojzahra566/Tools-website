@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ToolPage } from "@/components/tool-page";
 import { PasswordGenerator } from "@/components/tools/password-generator";
 import { toolMetadata } from "@/lib/metadata";
-import { CHARACTER_SETS } from "@/lib/tools/password";
+import { AMBIGUOUS, CHARACTER_SETS } from "@/lib/tools/password";
 
 export const metadata = toolMetadata("password-generator");
 
@@ -43,7 +43,7 @@ export default function Page() {
       <h2>How to generate a password</h2>
       <ol>
         <li>Set the length with the slider or type a number from 4 to 128.</li>
-        <li>Tick the character types you want: uppercase, lowercase, numbers and symbols.</li>
+        <li>Tick the character types you want: uppercase, lowercase, numbers and symbols. Tick <strong>Avoid look-alike characters</strong> if you will need to read or type the password by hand.</li>
         <li>Select <strong>Generate password</strong>. Changing an option creates a new password that matches it.</li>
         <li>Select <strong>Copy password</strong> and paste it where you need it, ideally into a password manager.</li>
       </ol>
@@ -62,6 +62,14 @@ export default function Page() {
         <li><strong>Numbers:</strong> <code>{CHARACTER_SETS.numbers}</code></li>
         <li><strong>Symbols:</strong> <code>{CHARACTER_SETS.symbols}</code></li>
       </ul>
+      <p>
+        <strong>Avoid look-alike characters</strong> removes <code>{AMBIGUOUS.split("").join(" ")}</code>, which are
+        easy to confuse on paper or in some fonts. That shrinks the full pool from 87 to 82 characters, so a 16-character
+        password drops from about 103 to about 102 bits: a negligible cost when someone has to copy the password from a
+        screen or a printed card. A step-by-step account of how each character is chosen, including how the tool
+        avoids modulo bias, is in our{" "}
+        <Link href="/blog/how-to-create-strong-passwords#method">password guide</Link>.
+      </p>
 
       <h2>Understanding the strength estimate</h2>
       <p>
@@ -154,7 +162,7 @@ export default function Page() {
       </ul>
       <p>
         Password managers, two-step sign-in and what to do after a data breach are explained in{" "}
-        <Link href="/blog/how-to-create-a-secure-password">how to create a secure password and protect your accounts</Link>
+        <Link href="/blog/how-to-create-strong-passwords#protect">the second half of our password guide</Link>
         . To share a Wi-Fi password with guests, you can also turn it into a code with the{" "}
         <Link href="/qr-code-generator">QR Code Generator</Link>.
       </p>

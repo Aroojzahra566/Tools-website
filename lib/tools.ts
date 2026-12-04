@@ -44,7 +44,7 @@ export const tools: readonly Tool[] = [
     slug: "image-compressor",
     name: "Image Compressor",
     summary:
-      "Reduce image file size and download an optimized image.",
+      "Shrink JPG, PNG or WebP images to a size limit such as 100 KB, without uploading them.",
     metaTitle: "Image Compressor – Compress JPG & PNG to 100KB or 200KB",
     h1: "Compress Images Online for Smaller File Sizes",
     metaDescription:
@@ -56,12 +56,12 @@ export const tools: readonly Tool[] = [
     slug: "qr-code-generator",
     name: "QR Code Generator",
     summary:
-      "Create downloadable QR codes from text or URLs.",
+      "Create static QR codes for links, text or Wi-Fi, checked to scan, as PNG or SVG.",
     metaTitle: "Free QR Code Generator – No Sign-Up, Codes Never Expire",
     h1: "Create and Download QR Codes Online",
     metaDescription:
-      "Create a free QR code from a link or text, choose its size and colors, and download it as a PNG. Static codes never expire and have no tracking.",
-    keywords: ["qr", "qr code", "barcode", "code", "link", "url", "website", "scan", "wifi", "menu"],
+      "Create a free QR code for a link, text or Wi-Fi network, check that it scans, and download a PNG or SVG. Static codes never expire and have no tracking.",
+    keywords: ["qr", "qr code", "barcode", "code", "link", "url", "website", "scan", "wifi", "wi-fi", "menu", "svg", "print"],
     related: ["image-compressor", "password-generator", "word-counter"],
   },
   {
@@ -72,7 +72,7 @@ export const tools: readonly Tool[] = [
     metaTitle: "Random Password Generator – Strong & Secure Passwords",
     h1: "Generate Strong Random Passwords",
     metaDescription:
-      "Generate strong random passwords up to 128 characters with letters, numbers and symbols. Passwords are created in your browser, never sent.",
+      "Generate strong random passwords up to 128 characters, with an option to avoid look-alike characters. Created in your browser and never sent.",
     keywords: ["password", "passcode", "secure", "strong", "random", "security", "login", "pin", "generator"],
     related: ["qr-code-generator", "word-counter", "case-converter"],
   },
@@ -80,24 +80,24 @@ export const tools: readonly Tool[] = [
     slug: "case-converter",
     name: "Case Converter",
     summary:
-      "Transform text between uppercase, lowercase, and other common case styles.",
+      "Convert text to title case, sentence case, uppercase, lowercase, camelCase and more.",
     metaTitle: "Case Converter – Upper, Lower, Title & Sentence Case",
     h1: "Convert Text to Uppercase, Lowercase and More",
     metaDescription:
-      "Convert text to UPPERCASE, lowercase, Title Case or Sentence case in one click, then copy the result. A free case converter in your browser.",
-    keywords: ["uppercase", "lowercase", "upper", "lower", "caps", "capital", "capitalize", "title case", "sentence case", "text", "convert"],
+      "Convert text to Title Case, Sentence case, UPPERCASE, lowercase, camelCase, snake_case or kebab-case. Keeps names like iPhone intact. Free, in your browser.",
+    keywords: ["uppercase", "lowercase", "upper", "lower", "caps", "capital", "capitalize", "title case", "sentence case", "text", "convert", "camelcase", "camel case", "snake case", "kebab case", "slug", "variable"],
     related: ["word-counter", "password-generator", "percentage-calculator"],
   },
   {
     slug: "percentage-calculator",
     name: "Percentage Calculator",
     summary:
-      "Calculate percentages, increases, and decreases in seconds.",
+      "Percentages, increases, decreases, adding a percentage and reverse percentages.",
     metaTitle: "Percentage Calculator – Increase, Decrease & Difference",
     h1: "Calculate Percentages Online",
     metaDescription:
-      "Calculate X% of Y, percentage of marks, percentage increase or decrease, and percentage difference between two numbers. Each answer shows its formula.",
-    keywords: ["percent", "percentage", "%", "math", "calculator", "calculate", "increase", "decrease", "discount", "change", "growth", "sale", "tax", "tip", "grade", "marks", "difference", "between two numbers"],
+      "Calculate X% of Y, marks, percentage increase or decrease, difference, adding a percentage and the original value before a change. Formulas shown.",
+    keywords: ["percent", "percentage", "%", "math", "calculator", "calculate", "increase", "decrease", "discount", "change", "growth", "sale", "tax", "tip", "grade", "marks", "difference", "between two numbers", "reverse", "original price", "vat", "before tax", "add percentage"],
     related: ["word-counter", "case-converter", "image-compressor"],
   },
 ];

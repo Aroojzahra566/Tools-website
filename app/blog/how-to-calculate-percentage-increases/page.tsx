@@ -400,7 +400,7 @@ export default function Page() {
           },
           {
             q: "How do I find the original number before a percentage increase?",
-            a: "Divide the new number by 1 plus the percentage as a decimal. If $92 is the price after a 15% rise, the original was 92 ÷ 1.15 = $80. Don’t subtract 15% from $92; that gives $78.20, which is wrong.",
+            a: "Divide the new number by 1 plus the percentage as a decimal. If $92 is the price after a 15% rise, the original was 92 ÷ 1.15 = $80. Don’t subtract 15% from $92; that gives $78.20, which is wrong. The Percentage Calculator has an “Original value before a change of X%” panel for exactly this.",
           },
           {
             q: "Why doesn’t a 20% decrease cancel out a 20% increase?",

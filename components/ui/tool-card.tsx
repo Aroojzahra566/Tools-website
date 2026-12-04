@@ -13,7 +13,7 @@ export function ToolCard({ tool, headingLevel = "h3" }: { tool: Tool; headingLev
     <article className="group card relative flex h-full flex-col p-6 transition-colors duration-150 hover:border-brand-200 has-focus-visible:border-brand-600">
       <ToolLogo slug={tool.slug} className="size-11 rounded-xl" />
       <Heading className="mt-4 text-lg font-semibold text-ink-900">
-        <Link href={toolPath(tool.slug)} className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none">
+        <Link href={toolPath(tool.slug)} className="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none">
           {tool.name}
         </Link>
       </Heading>

@@ -9,7 +9,7 @@ export default function Page() {
   return (
     <ToolPage
       slug="case-converter"
-      intro="Change the capitalization of any text in one click. Convert to UPPERCASE, lowercase, Title Case or Sentence case, then copy the result."
+      intro="Change the capitalization of any text in one click: Title Case, Sentence case, UPPERCASE, lowercase or Capitalize Every Word, plus camelCase, snake_case and kebab-case for code, file names and URLs."
       tool={<CaseConverter />}
       faqs={[
         {
@@ -46,11 +46,11 @@ export default function Page() {
       <h2>How to convert text case</h2>
       <ol>
         <li>Type or paste your text into the <strong>Original text</strong> box.</li>
-        <li>Choose a style: UPPERCASE, lowercase, Title Case or Sentence case. The result updates instantly.</li>
+        <li>Choose a style. The result updates instantly, and your original text is never changed.</li>
         <li>Select <strong>Copy result</strong>. To apply another conversion on top, select <strong>Use as input</strong>.</li>
       </ol>
 
-      <h2>The four styles</h2>
+      <h2>The styles</h2>
       <ul>
         <li>
           <strong>UPPERCASE</strong> makes every letter a capital. Useful for short labels and acronyms; long passages
@@ -66,6 +66,14 @@ export default function Page() {
         <li>
           <strong>Sentence case</strong> capitalizes the first word of each sentence and the word “I”. This is how
           ordinary prose is written, and many websites use it for headings.
+        </li>
+        <li>
+          <strong>Capitalize Every Word</strong> capitalizes every word, including “of” and “the”, like Excel’s{" "}
+          <code>PROPER</code> function.
+        </li>
+        <li>
+          <strong>camelCase, snake_case and kebab-case</strong> join words without spaces for variable names, database
+          columns, file names and URL slugs. Each line is converted separately, so you can paste a list of names.
         </li>
       </ul>
 
@@ -98,7 +106,7 @@ export default function Page() {
               <th scope="row">Sentence case</th>
               <td>The quick brown fox jumps over the lazy dog.</td>
               <td>Hello world. This is a test! Is it working?</td>
-              <td>How to set up a nasa account in 5 steps</td>
+              <td>How to set up a NASA account in 5 steps</td>
             </tr>
             <tr>
               <th scope="row">lowercase</th>
@@ -106,13 +114,20 @@ export default function Page() {
               <td>hello world. this is a test! is it working?</td>
               <td>how to set up a nasa account in 5 steps</td>
             </tr>
+            <tr>
+              <th scope="row">kebab-case</th>
+              <td>the-quick-brown-fox-jumps-over-the-lazy-dog</td>
+              <td>hello-world-this-is-a-test-is-it-working</td>
+              <td>how-to-set-up-a-nasa-account-in-5-steps</td>
+            </tr>
           </tbody>
         </table>
       </div>
       <p>
-        The third example shows both limits of automatic conversion. Title Case keeps “NASA” because it was already in
-        capitals, but writes “Set up” where many style guides would capitalize “Up”, because “up” is on the list of
-        small words. Sentence case can’t tell that “NASA” is an acronym, so it becomes “nasa”.
+        The third example shows what the converter can and can’t judge. Title Case and Sentence case keep “NASA”
+        because it was typed in capitals, but Title Case writes “Set up” where many style guides would capitalize
+        “Up”, because “up” is on the list of small words and the converter can’t tell it is part of the verb “set
+        up”. In the first example, the whole text is in capitals, so nothing can be kept as an acronym.
       </p>
 
       <h2>How Title Case decides which words to capitalize</h2>
@@ -126,27 +141,28 @@ export default function Page() {
           of, off, on, onto, or, per, so, than, the, to, up, via, vs, with and yet.
         </li>
         <li>
-          Words already written entirely in capitals, such as “PDF” or “UK”, are kept, unless your whole text is in
-          capitals. In that case everything is converted, because the tool can’t tell acronyms from shouting.
+          Words already written entirely in capitals, such as “PDF” or “UK”, and names with capitals inside them, such as
+          “iPhone”, “eBay” or “YouTube”, are kept as typed, unless your whole text is in capitals. In that case
+          everything is converted, because the tool can’t tell acronyms from shouting.
         </li>
       </ul>
       <p>
         This is a simplified headline style. AP, Chicago, APA and MLA each have their own rules for short words, so
         check the guide you follow for important titles. Our guide to{" "}
         <Link href="/blog/what-words-not-to-capitalize-in-a-title">words not to capitalize in a title</Link> compares
-        them, and the <Link href="/blog/title-case-converter">title case conversion guide</Link> lists the words worth
+        them, and the <Link href="/blog/what-is-a-capitalization-converter#limits">capitalization converter guide</Link> lists the words worth
         checking after you convert.
       </p>
 
       <h2>Limitations of automatic conversion</h2>
       <p>
         Software can’t reliably tell whether a word is a name, a brand or an abbreviation. Expect to review the result
-        for proper nouns (people, places, days and months), brand names with unusual capitals such as “iPhone”, and
-        abbreviations followed by full stops, such as “e.g.”, which Sentence case can mistake for the end of a
+        for proper nouns typed in lowercase (people, places, days and months), brand names typed without their
+        capitals (“iphone” can’t be recognised, although “iPhone” typed correctly is kept), and abbreviations followed by full stops, such as “e.g.”, which Sentence case can mistake for the end of a
         sentence.
       </p>
       <p>
-        Your original text is never changed by switching styles, so you can compare all four before copying. To check
+        Your original text is never changed by switching styles, so you can compare styles before copying. To check
         the length of your text, use the <Link href="/word-counter">Word Counter</Link>.
       </p>
       <p>

@@ -34,6 +34,7 @@ export function PasswordGenerator() {
     lowercase: true,
     numbers: true,
     symbols: true,
+    avoidAmbiguous: false,
   });
   const [password, setPassword] = useState("");
   const [visible, setVisible] = useState(true);
@@ -229,6 +230,21 @@ export function PasswordGenerator() {
             </label>
           ))}
         </div>
+
+        <label className="mt-2 flex cursor-pointer items-start gap-3 rounded-lg border border-line px-3 py-2.5 transition-colors hover:bg-surface has-checked:border-brand-200 has-checked:bg-brand-50/50">
+          <input
+            type="checkbox"
+            checked={options.avoidAmbiguous ?? false}
+            onChange={(e) => update({ avoidAmbiguous: e.target.checked })}
+            className="mt-0.5 size-4 accent-brand-600"
+          />
+          <span>
+            <span className="block text-sm font-medium text-ink-900">Avoid look-alike characters</span>
+            <span className="block text-xs text-ink-600">
+              Leaves out <span className="font-mono">I O l 0 1</span>, for passwords you have to read or type by hand.
+            </span>
+          </span>
+        </label>
 
         {noGroups && (
           <Notice tone="error" live className="mt-4">

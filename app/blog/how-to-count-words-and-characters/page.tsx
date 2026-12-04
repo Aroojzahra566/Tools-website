@@ -12,13 +12,24 @@ const s = {
   difference: "Words versus characters",
   spaces: "Character count with and without spaces",
   sentences: "How sentences and paragraphs are counted",
+  how: "How online word counting works",
+  rules: "What counts as a word? Tricky cases compared",
+  test: "We counted four real texts two ways",
+  differences: "Other reasons counters disagree",
   steps: "How to count words and characters online",
   limits: "Common word and character limits",
-  uses: "When an accurate count matters",
-  differences: "Why counters sometimes disagree",
+  choose: "How to choose a word counter you can trust",
   tips: "Tips for hitting a word or character limit",
   faq: "Frequently asked questions",
 };
+
+/** Measured on November 28, 2026: [text, our words, whitespace-split words, characters, characters without spaces]. */
+const testRows: [string, number, number, number, number][] = [
+  ["Preamble to the US Constitution", 52, 52, 327, 276],
+  ["Technical note with a link, time and version number", 30, 25, 172, 148],
+  ["Social media post with emoji and hashtags", 17, 18, 94, 77],
+  ["Essay paragraph with citations", 24, 25, 155, 131],
+];
 
 export default function Page() {
   return (
@@ -31,8 +42,9 @@ export default function Page() {
         differ by 15–20% in ordinary English text.
       </p>
       <p>
-        This guide explains what each number means, how spaces, sentences and paragraphs are counted, the limits you
-        are most likely to meet, and why two tools can give slightly different totals for the same text.
+        This guide explains what each number means, how counters decide what a word is, the limits you are most likely
+        to meet, and why two tools can give different totals for the same text, with a test on four real texts that
+        shows how big the differences get.
       </p>
 
       <ToolCallout tool="word-counter">
@@ -166,6 +178,209 @@ export default function Page() {
         important, check that the text has the line breaks you expect after pasting.
       </p>
 
+      <h2 id="how">{s.how}</h2>
+      <p>Counting words takes a program two steps:</p>
+      <ol>
+        <li>
+          <strong>Split the text into pieces.</strong> The simplest approach cuts the text wherever there is a space,
+          tab or line break. A more careful approach uses language rules to find word boundaries, which also separates
+          words joined by punctuation.
+        </li>
+        <li>
+          <strong>Decide which pieces are words.</strong> A lone dash, an emoji or a bullet symbol is a piece of text,
+          but most people wouldn’t call it a word. Good counters skip anything that contains no letters or digits.
+        </li>
+      </ol>
+      <p>
+        The QuickToolsWorld <Link href="/word-counter">Word Counter</Link> uses the second approach. It relies on the
+        Unicode word-boundary rules built into modern browsers (the <code>Intl.Segmenter</code> feature), which
+        understand punctuation in many languages, including Urdu, Hindi and Arabic, and can split Chinese and Japanese
+        into dictionary words even though those languages don’t use spaces.
+      </p>
+
+      <h2 id="rules">{s.rules}</h2>
+      <p>
+        Most of the time both approaches agree. The table below shows where they don’t. The “space-based” column is
+        what a counter gets by splitting only on whitespace; the right-hand column is what the QuickToolsWorld Word
+        Counter reports.
+      </p>
+      <div className="overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Text</th>
+              <th scope="col">Space-based count</th>
+              <th scope="col">QuickToolsWorld count</th>
+              <th scope="col">Why</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>don’t</code></td>
+              <td>1</td>
+              <td>1</td>
+              <td>Contractions stay together</td>
+            </tr>
+            <tr>
+              <td><code>well-known</code></td>
+              <td>1</td>
+              <td>2</td>
+              <td>A hyphen separates two words</td>
+            </tr>
+            <tr>
+              <td><code>state-of-the-art</code></td>
+              <td>1</td>
+              <td>4</td>
+              <td>Each hyphenated part is counted</td>
+            </tr>
+            <tr>
+              <td><code>3.14</code></td>
+              <td>1</td>
+              <td>1</td>
+              <td>A decimal number is one word</td>
+            </tr>
+            <tr>
+              <td><code>9:30</code></td>
+              <td>1</td>
+              <td>2</td>
+              <td>The colon separates the hours and minutes</td>
+            </tr>
+            <tr>
+              <td><code>U.S.A.</code></td>
+              <td>1</td>
+              <td>1</td>
+              <td>Abbreviations with full stops stay together</td>
+            </tr>
+            <tr>
+              <td><code>https://example.com/page</code></td>
+              <td>1</td>
+              <td>3</td>
+              <td>Slashes split a web address into parts</td>
+            </tr>
+            <tr>
+              <td><code>— (a lone dash)</code></td>
+              <td>1</td>
+              <td>0</td>
+              <td>No letters or digits, so not a word</td>
+            </tr>
+            <tr>
+              <td><code>🙂 great</code></td>
+              <td>2</td>
+              <td>1</td>
+              <td>Emoji aren’t counted as words</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Neither approach is “correct”; they reflect different conventions. Space-based counting matches how many
+        people count words by eye, while boundary-based counting handles punctuation and other languages more
+        consistently. The practical lesson is that hyphen-heavy, technical or link-filled text can produce noticeably
+        different totals in different tools. For a strict limit, use the count from the system you are submitting to.
+      </p>
+
+      <h2 id="test">{s.test}</h2>
+      <p>
+        To see how much the rules matter in practice, we counted four real pieces of text with our Word Counter’s code
+        and with a plain whitespace split, the method used by the command-line tool <code>wc -w</code> and by many
+        simple scripts. We ran both on November 28, 2026 and checked the whitespace figures with <code>wc -w</code>{" "}
+        itself.
+      </p>
+      <div className="overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Text</th>
+              <th scope="col">QuickToolsWorld</th>
+              <th scope="col">Whitespace split</th>
+              <th scope="col">Characters (no spaces)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {testRows.map(([name, ours, ws, chars, nospace]) => (
+              <tr key={name}>
+                <td>{name}</td>
+                <td>{ours} words</td>
+                <td>{ws} words</td>
+                <td>
+                  {chars} ({nospace})
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>What caused each difference:</p>
+      <ul>
+        <li>
+          <strong>The Preamble to the US Constitution</strong> is ordinary prose with no hyphens, numbers or links, and
+          both methods agree on 52 words. For most essays and articles, any reasonable counter gives the same total.
+        </li>
+        <li>
+          <strong>The technical note</strong> (“Update to version 16.4.6 before 9:30 on Friday. The well-known fix is
+          described at https://example.com/docs/upgrade — it’s a one-line change…”) differs by five words, 20%. Our
+          counter splits “9:30” into two, “well-known” and “one-line” into two each, and the web address into four
+          (“https”, “example.com”, “docs”, “upgrade”), while not counting the lone dash. Version numbers such as
+          “16.4.6” and file names such as “next.config.ts” stay as one word in both.
+        </li>
+        <li>
+          <strong>The social post</strong> (“Launch day! 🚀 Our new e-book is live: 50% off…”) goes the other way. The
+          whitespace split counts each emoji as a word; we don’t, but we split “e-book” into two.
+        </li>
+        <li>
+          <strong>The essay paragraph</strong> differs by one word: the ampersand in “Lee &amp; Park” is counted by the
+          whitespace split but has no letters or digits, so we skip it.
+        </li>
+      </ul>
+      <p>
+        The lesson: plain prose counts the same everywhere, but technical writing, social posts and text full of links
+        can vary by up to 20% between tools. If you are close to a strict limit, check the count in the system that
+        enforces it. If citations are part of the difference, our guide to{" "}
+        <Link href="/blog/word-counter-without-brackets">counting words without brackets</Link> shows how to exclude
+        them.
+      </p>
+
+      <h2 id="differences">{s.differences}</h2>
+      <p>
+        Different tools can disagree by a few words on the same text, because there is no single rule for what counts
+        as a word. Take <code>It’s 2026, and state-of-the-art tools cost $0.</code>:
+      </p>
+      <ul>
+        <li>
+          The <Link href="/word-counter">Word Counter</Link> follows the Unicode word rules built into your browser. It
+          counts “It’s” as one word and splits “state-of-the-art” at the hyphens, giving 10 words.
+        </li>
+        <li>
+          A program that only splits text at spaces would count “state-of-the-art” and “$0.” as one word each, giving
+          7.
+        </li>
+      </ul>
+      <p>Other things that commonly cause differences:</p>
+      <ul>
+        <li>
+          <strong>Hyphenated words</strong> such as “e-mail” or “well-known”.
+        </li>
+        <li>
+          <strong>Numbers, times and symbols</strong>, for example “9:30”, “$0” or “50%”.
+        </li>
+        <li>
+          <strong>Web addresses and email addresses</strong>, which some tools treat as one word and others split
+          into parts.
+        </li>
+        <li>
+          <strong>Text that doesn’t paste</strong>, such as text inside images, and sometimes footnotes, text boxes or
+          comments in a document.
+        </li>
+        <li>
+          <strong>Languages without spaces</strong>, such as Chinese and Japanese, where word boundaries have to be
+          estimated.
+        </li>
+      </ul>
+      <p>
+        If an exact count decides whether your submission is accepted, use the count shown by the system you are
+        submitting to, and leave yourself a small margin.
+      </p>
+
       <h2 id="steps">{s.steps}</h2>
       <ol>
         <li>
@@ -259,78 +474,29 @@ export default function Page() {
         headings, footnotes, quotations and the reference list are included.
       </p>
 
-      <h2 id="uses">{s.uses}</h2>
-      <ul>
+      <h2 id="choose">{s.choose}</h2>
+      <p>Before you paste an important document into any word counter, check these points:</p>
+      <ol>
         <li>
-          <strong>Academic writing:</strong> essays, dissertations and abstracts often have strict word limits, and
-          going over can cost marks.
+          <strong>Privacy.</strong> Does the tool process text in your browser, or send it to a server? This matters
+          for unpublished manuscripts, business documents and anything confidential.
         </li>
         <li>
-          <strong>Applications:</strong> college essays, scholarship forms, grant proposals and job applications
-          frequently cut off text that is too long, sometimes without warning.
+          <strong>Transparency.</strong> Does the page explain how it counts hyphenated words, numbers and other
+          languages? A counter that documents its rules is easier to trust.
         </li>
         <li>
-          <strong>Professional writing:</strong> press releases, product descriptions and executive summaries work best
-          when they are short and focused.
+          <strong>Live updates.</strong> Counts that update as you edit make it easy to cut text to a limit.
         </li>
         <li>
-          <strong>Speeches and presentations:</strong> speaking time tells you whether a talk fits its slot before you
-          rehearse it.
+          <strong>The features you need.</strong> For example, <Link href="/blog/pdf-word-counter">opening PDFs</Link>,{" "}
+          <Link href="/blog/word-counter-without-brackets">excluding bracketed citations</Link>, or a frequency list
+          for editing.
         </li>
         <li>
-          <strong>Websites and social media:</strong> page titles, meta descriptions, captions and posts all have
-          practical or enforced character limits.
+          <strong>No sign-up.</strong> Counting words shouldn’t require an account or an email address.
         </li>
-        <li>
-          <strong>Translation and copywriting:</strong> quotes are often priced per word or per character, so both
-          sides need the same count.
-        </li>
-      </ul>
-
-      <h2 id="differences">{s.differences}</h2>
-      <p>
-        Different tools can disagree by a few words on the same text, because there is no single rule for what counts
-        as a word. Take <code>It’s 2026, and state-of-the-art tools cost $0.</code>:
-      </p>
-      <ul>
-        <li>
-          The <Link href="/word-counter">Word Counter</Link> follows the Unicode word rules built into your browser. It
-          counts “It’s” as one word and splits “state-of-the-art” at the hyphens, giving 10 words.
-        </li>
-        <li>
-          A program that only splits text at spaces would count “state-of-the-art” and “$0.” as one word each, giving
-          7.
-        </li>
-      </ul>
-      <p>Other things that commonly cause differences:</p>
-      <ul>
-        <li>
-          <strong>Hyphenated words</strong> such as “e-mail” or “well-known”.
-        </li>
-        <li>
-          <strong>Numbers, times and symbols</strong>, for example “9:30”, “$0” or “50%”.
-        </li>
-        <li>
-          <strong>Web addresses and email addresses</strong>, which some tools treat as one word and others split
-          into parts.
-        </li>
-        <li>
-          <strong>Text that doesn’t paste</strong>, such as text inside images, and sometimes footnotes, text boxes or
-          comments in a document.
-        </li>
-        <li>
-          <strong>Languages without spaces</strong>, such as Chinese and Japanese, where word boundaries have to be
-          estimated.
-        </li>
-      </ul>
-      <p>
-        For a side-by-side table of how hyphens, times, links and emoji are counted, see{" "}
-        <Link href="/blog/how-word-counters-work">how word counters work</Link>.
-      </p>
-      <p>
-        If an exact count decides whether your submission is accepted, use the count shown by the system you are
-        submitting to, and leave yourself a small margin.
-      </p>
+      </ol>
 
       <h2 id="tips">{s.tips}</h2>
       <p>To cut words without losing meaning:</p>
@@ -383,9 +549,24 @@ export default function Page() {
             q: "Do headings and references count toward a word limit?",
             a: "It depends on the rules you are given. Many universities exclude the reference list and sometimes headings, tables or appendices, while others count everything. Check your assignment brief or ask, and remember that an online counter counts whatever text you paste into it.",
           },
+          {
+            q: "Which word counter is the most accurate?",
+            a: "There is no single correct count, because tools follow different rules for hyphens, numbers and symbols. For a strict limit, the most accurate count is the one used by whoever sets the limit, such as your school’s submission system. Otherwise, choose a counter that explains its rules.",
+          },
+          {
+            q: "Do word counters count numbers as words?",
+            a: "Usually, yes. A number such as 2026 or 3.14 counts as one word in most counters. Times and ratios such as 9:30 may count as one or two, depending on the tool.",
+          },
+          {
+            q: "Are hyphenated words counted as one word or two?",
+            a: "It depends on the counter. Counters that split on spaces treat “well-known” as one word, while counters that follow Unicode word rules, including QuickToolsWorld’s, count it as two.",
+          },
+          {
+            q: "Is it safe to paste private text into an online word counter?",
+            a: "Check how the tool works first. The QuickToolsWorld Word Counter counts text in your browser and doesn’t upload, store or log it.",
+          },
         ]}
       />
-
     </ArticleLayout>
   );
 }

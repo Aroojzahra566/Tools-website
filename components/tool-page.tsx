@@ -89,19 +89,19 @@ export function ToolPage({
         <div className="mx-auto mt-14 max-w-3xl">
           <div className="prose-content">{children}</div>
           {guides.length > 0 && (
-            <aside className="mt-10 flex gap-4 rounded-2xl border border-lilac-100 bg-lilac-50/60 p-5 sm:p-6">
-              <BookOpen className="mt-0.5 size-5 shrink-0 text-lilac-600" aria-hidden="true" />
+            <aside className="mt-10 flex gap-4 rounded-xl border border-brand-100 bg-brand-50/60 p-5 sm:p-6">
+              <BookOpen className="mt-0.5 size-5 shrink-0 text-brand-700" aria-hidden="true" />
               <div className="min-w-0">
-                <p className="text-sm font-semibold tracking-wide text-lilac-600 uppercase">
+                <p className="text-sm font-semibold tracking-wide text-brand-700 uppercase">
                   {guides.length === 1 ? "Read the guide" : "Read the guides"}
                 </p>
-                <ul className={guides.length === 1 ? "" : "mt-1 divide-y divide-lilac-100"}>
+                <ul className={guides.length === 1 ? "" : "mt-1 divide-y divide-brand-100"}>
                   {guides.map((guide) => (
                     <li key={guide.slug} className={guides.length === 1 ? "" : "py-3 last:pb-0"}>
                       <p className="mt-1 font-semibold text-ink-900">
                         <Link
                           href={postPath(guide.slug)}
-                          className="underline decoration-lilac-300 underline-offset-4 hover:text-brand-600"
+                          className="underline decoration-brand-200 underline-offset-4 hover:text-brand-600"
                         >
                           {guide.title}
                         </Link>

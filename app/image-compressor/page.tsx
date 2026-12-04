@@ -150,7 +150,9 @@ export default function Page() {
       <p>
         Results differ from image to image. A detailed photo of leaves compresses less than a plain sky, and an image
         that was already compressed may barely shrink, or even grow. The tool shows the exact size before you download,
-        and tells you when the new file is larger than the original.
+        and tells you when the new file is larger than the original. In{" "}
+        <Link href="/blog/how-to-compress-images-online#test">our test of a screenshot and a graphic</Link>, WebP was 43%
+        smaller than JPEG for the screenshot, while JPEG was slightly smaller for the graphic.
       </p>
 
       <h2>Tips for smaller files</h2>

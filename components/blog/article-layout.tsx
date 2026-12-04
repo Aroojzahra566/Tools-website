@@ -74,7 +74,7 @@ export function ArticleLayout({
           <p className="mt-5 flex flex-wrap gap-x-2 gap-y-1 text-sm text-ink-600">
             <span>
               By{" "}
-              <Link href="/about" className="font-medium text-ink-800 hover:text-brand-600">
+              <Link href="/about#who-runs-it" className="font-medium text-ink-800 hover:text-brand-600">
                 {siteConfig.author.name}
               </Link>
             </span>
@@ -110,7 +110,7 @@ export function ArticleLayout({
         <aside className="lg:order-2">
           <nav
             aria-label="Table of contents"
-            className="rounded-2xl border border-line bg-paper p-5 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto"
+            className="rounded-xl border border-line bg-paper p-5 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto"
           >
             <p className="text-sm font-semibold text-ink-900">On this page</p>
             <ol className="mt-3 space-y-1 text-sm">
@@ -128,11 +128,31 @@ export function ArticleLayout({
           </nav>
         </aside>
 
-        <article className="prose-content min-w-0 lg:order-1">{children}</article>
+        <article className="prose-content min-w-0 max-w-[46rem] lg:order-1">{children}</article>
       </div>
 
       <div className="container-page pb-20">
-        <div className="mx-auto max-w-3xl lg:mx-0">
+        <div className="mx-auto max-w-[46rem] lg:mx-0">
+          <section aria-labelledby="how-checked" className="mb-8 rounded-xl border border-line bg-surface p-5 sm:p-6">
+            <h2 id="how-checked" className="text-base font-semibold text-ink-900">
+              How we checked this guide
+            </h2>
+            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-700">
+              {post.checks.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
+            <p className="mt-3 text-sm text-ink-600">
+              Last checked <time dateTime={post.updated}>{formatDate(post.updated)}</time> by {siteConfig.name}.{" "}
+              <Link href="/about#editorial" className="font-medium text-brand-600 hover:text-brand-700">
+                How guides are made
+              </Link>{" "}
+              ·{" "}
+              <Link href="/about#corrections" className="font-medium text-brand-600 hover:text-brand-700">
+                Report a mistake
+              </Link>
+            </p>
+          </section>
           {post.tool ? <ToolCallout tool={post.tool} /> : <AllToolsCallout />}
           <Link
             href="/blog"

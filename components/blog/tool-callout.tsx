@@ -7,7 +7,7 @@ import { getTool, toolPath, type ToolSlug } from "@/lib/tools";
 export function ToolCallout({ tool, children }: { tool: ToolSlug; children?: React.ReactNode }) {
   const t = getTool(tool);
   return (
-    <aside className="my-8 flex flex-col gap-4 rounded-2xl border border-brand-100 bg-brand-50/60 p-5 sm:flex-row sm:items-center sm:p-6">
+    <aside className="my-8 flex flex-col gap-4 rounded-xl border border-brand-100 bg-brand-50/60 p-5 sm:flex-row sm:items-center sm:p-6">
       <ToolLogo slug={tool} className="size-12" />
       <div className="min-w-0 flex-1">
         <p className="m-0! font-semibold text-ink-900">Try the free {t.name}</p>
@@ -24,7 +24,7 @@ export function ToolCallout({ tool, children }: { tool: ToolSlug; children?: Rea
 /** Link to the All Tools page, for overview articles that cover every tool. */
 export function AllToolsCallout({ children }: { children?: React.ReactNode }) {
   return (
-    <aside className="my-8 flex flex-col gap-4 rounded-2xl border border-brand-100 bg-brand-50/60 p-5 sm:flex-row sm:items-center sm:p-6">
+    <aside className="my-8 flex flex-col gap-4 rounded-xl border border-brand-100 bg-brand-50/60 p-5 sm:flex-row sm:items-center sm:p-6">
       <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-ink-900 text-white" aria-hidden="true">
         <LayoutGrid className="size-6" />
       </span>

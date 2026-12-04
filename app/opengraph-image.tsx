@@ -18,10 +18,10 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#fcfbf8",
+          background: "#f5f7fa",
           padding: 72,
           fontFamily: "sans-serif",
-          borderTop: "12px solid #2f6bff",
+          borderTop: "12px solid #1f4fd6",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
@@ -45,7 +45,7 @@ export default function OpengraphImage() {
                 fontSize: 24,
                 color: "#33425e",
                 background: "#ffffff",
-                border: "2px solid #e7e3da",
+                border: "2px solid #e3e7ee",
                 borderRadius: 999,
                 padding: "8px 20px",
               }}
