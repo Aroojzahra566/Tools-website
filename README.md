@@ -103,26 +103,27 @@ Other options: Netlify, Cloudflare (via OpenNext), or any Node.js server with `n
 
 If you ever make the non-`www` address primary instead, set `NEXT_PUBLIC_SITE_URL=https://quicktoolsworld.com` and redeploy so canonical URLs match.
 
-## Contact form (Brevo)
+## Contact form (Cloudflare Email Service)
 
-The Contact page has a form that sends messages to `support@quicktoolsworld.com` through [Brevo](https://www.brevo.com)'s transactional email API. The form posts to `app/api/contact/route.ts`, which runs on the server. The Brevo API key never reaches the browser.
+The Contact page has a form. It posts to `app/api/contact/route.ts`, which runs on the server, validates the message and sends it as an email through the [Cloudflare Email Sending REST API](https://developers.cloudflare.com/email-service/api/send-emails/rest-api/). The visitor's address is set as Reply-To, so replying in your inbox answers them. The Cloudflare token never reaches the browser. Incoming mail to `support@quicktoolsworld.com` is handled separately by Cloudflare Email Routing.
 
-**Environment variables** (server-only; add them to `.env.local` locally and to your host's environment settings in production):
+**Environment variables** (server-only; add them to `.env.local` locally and to Vercel → Project → Settings → Environment Variables in production):
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `BREVO_API_KEY` | Yes | Brevo API v3 key (Brevo → SMTP & API → API keys) |
-| `CONTACT_TO_EMAIL` | No | Inbox that receives messages (default `support@quicktoolsworld.com`) |
-| `CONTACT_FROM_EMAIL` | No | Sender address. **It must be verified in Brevo** (default `support@quicktoolsworld.com`) |
-| `CONTACT_FROM_NAME` | No | Sender name (default "QuickToolsWorld Contact Form") |
+| `CLOUDFLARE_ACCOUNT_ID` | Yes | Account that owns `quicktoolsworld.com` |
+| `CLOUDFLARE_EMAIL_API_TOKEN` | Yes | API token with **Email Sending: Edit** permission |
+| `CONTACT_TO_EMAIL` | Yes | Inbox that receives messages. On the Workers Free plan it **must be a verified Email Routing destination address** |
+| `CONTACT_FROM_EMAIL` | No | Sender on the onboarded domain (default `support@quicktoolsworld.com`) |
 
-**Required one-time setup in Brevo.** Without it, messages are not delivered:
+**One-time setup in Cloudflare:**
 
-1. In Brevo, open **Senders, domains & dedicated IPs → Domains** and add `quicktoolsworld.com`. Brevo shows DNS records to add: a Brevo code TXT record, DKIM and DMARC.
-2. Add those records in your DNS (currently managed at Hostinger), and update your SPF record to include Brevo, for example `v=spf1 include:_spf.mail.hostinger.com include:spf.brevo.com ~all`. Use the exact values Brevo shows you.
-3. Wait for Brevo to show the domain as **Authenticated**. A quicker alternative is **Senders → Add a sender** for `support@quicktoolsworld.com` and clicking the verification link Brevo emails to that inbox. Authenticating the domain gives better deliverability.
+1. **Compute → Email Service → Email Sending → Onboard Domain** → `quicktoolsworld.com`. Cloudflare adds the sending DNS records itself (MX/SPF on `cf-bounce.quicktoolsworld.com`, DKIM, and DMARC if none exists). Wait until the domain shows as ready.
+2. Make sure the receiving inbox is listed and verified under **Email Routing → Destination addresses**.
+3. **My Profile → API Tokens → Create Token → Custom token**, permission *Account → Email Sending → Edit*, limited to your account. Copy the token once.
+4. Add the four variables in Vercel and redeploy.
 
-Until the sender is verified, the server refuses to send and the form shows an error pointing visitors to the email address. Brevo accepts API requests from unverified senders and rejects them afterwards, which would otherwise create false "sent" messages.
+Sending to verified destination addresses is free on the Workers Free plan. If something is wrong, the form shows an error with the email address, and the Vercel function log names the cause (for example an unverified recipient or a domain that isn't onboarded yet), without logging message contents or the token.
 
 **Spam protection:** hidden honeypot field, minimum fill time (3 seconds), same-origin check, per-IP rate limit (5 messages per 10 minutes, kept in memory per server instance), duplicate-submission guard, and length limits. Messages are not stored by the site and their contents are never logged.
 

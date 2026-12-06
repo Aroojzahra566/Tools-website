@@ -13,8 +13,6 @@ export const metadata = pageMetadata({
 /*
  * This policy describes what the code actually does. Parts of it follow the configuration,
  * so the page never describes something that isn't set up:
- *  - Brevo is named only when BREVO_API_KEY is configured (read at build time; only a
- *    true/false value reaches the page, never the key).
  *  - The advertising section depends on lib/ads.ts: whether the AdSense script loads, and
  *    whether ad units are switched on.
  * Update privacyLastUpdated in lib/site.ts whenever this text changes, and review the
@@ -30,7 +28,6 @@ function Email() {
 export default function PrivacyPolicyPage() {
   const scriptLoaded = adsConfig.scriptLoaded;
   const adsShown = adsConfig.enabled;
-  const brevo = Boolean(process.env.BREVO_API_KEY);
 
   return (
     <InfoPage
@@ -92,16 +89,12 @@ export default function PrivacyPolicyPage() {
       <p>
         If you use the <Link href="/contact">contact form</Link>, we receive your name, email address, chosen subject
         and message. The form sends them to our server, which passes them on as an email to our support inbox
-        {brevo ? (
-          <>
-            {" "}
-            through our email delivery provider,{" "}
-            <a href="https://www.brevo.com/legal/privacypolicy/" {...ext}>
-              Brevo
-            </a>
-          </>
-        ) : null}
-        . The email is stored by our email hosting provider. If you email <Email /> directly, we receive whatever you
+        through{" "}
+        <a href="https://www.cloudflare.com/privacypolicy/" {...ext}>
+          Cloudflare
+        </a>{" "}
+        (Cloudflare Email Service). Cloudflare also forwards emails sent to <Email /> to that inbox, where they are
+        stored by our email provider. If you email <Email /> directly, we receive whatever you
         include in that email.
       </p>
       <p>

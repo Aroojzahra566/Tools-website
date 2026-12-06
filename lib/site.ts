@@ -35,7 +35,7 @@ export const siteConfig = {
   /** Shown on legal pages. Update when you change a policy. */
   legalLastUpdated: "December 1, 2026",
   /** "Last updated" date shown on the Privacy Policy. Change it whenever the policy changes. */
-  privacyLastUpdated: "December 1, 2026",
+  privacyLastUpdated: "December 7, 2026",
   /**
    * ISO date used as sitemap lastModified for the homepage, tools and info pages.
    * Change it only when the content of those pages meaningfully changes.
