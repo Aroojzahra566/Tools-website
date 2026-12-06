@@ -18,7 +18,7 @@ type Status =
   | { kind: "idle" }
   | { kind: "sending" }
   | { kind: "sent" }
-  | { kind: "failed"; message: string };
+  | { kind: "failed"; message: string; mailto?: string };
 
 /**
  * Contact form. Messages are sent to /api/contact, which delivers them by email.
@@ -50,6 +50,13 @@ export function ContactForm({ email }: { email: string }) {
   function blur(field: ContactField) {
     setTouched((t) => ({ ...t, [field]: true }));
     setErrors((e) => ({ ...e, [field]: validateContact(values)[field] }));
+  }
+
+  /** A mailto: link with the visitor's message filled in, used when the form can't deliver it. */
+  function mailtoLink(): string {
+    const subject = `[Contact] ${values.subject} from ${values.name}`;
+    const body = `${values.message}\n\n---\nFrom: ${values.name} <${values.email}>`;
+    return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
   async function onSubmit(e: FormEvent) {
@@ -92,12 +99,16 @@ export function ContactForm({ email }: { email: string }) {
         setStatus({
           kind: "failed",
           message: data.error ?? `Your message could not be sent. Please email us at ${email}.`,
+          // When delivery itself fails (not a problem with what the visitor typed), offer to send the same
+          // message from their own email app so nothing they wrote is lost.
+          mailto: res.status >= 500 ? mailtoLink() : undefined,
         });
       }
     } catch {
       setStatus({
         kind: "failed",
         message: `We couldn’t reach the server. Check your connection and try again, or email us at ${email}.`,
+        mailto: mailtoLink(),
       });
     }
     requestAnimationFrame(() => statusRef.current?.focus());
@@ -215,7 +226,16 @@ export function ContactForm({ email }: { email: string }) {
             Thank you, your message has been sent. We’ll reply to the email address you provided as soon as we can.
           </Notice>
         )}
-        {status.kind === "failed" && <Notice tone="error">{status.message}</Notice>}
+        {status.kind === "failed" && (
+          <Notice tone="error">
+            {status.message}
+            {status.mailto && (
+              <a href={status.mailto} className="mt-2 block font-semibold underline underline-offset-2">
+                Open your email app with this message
+              </a>
+            )}
+          </Notice>
+        )}
       </div>
 
       <button

@@ -34,8 +34,8 @@ const recentIds = new Map<string, number>();
  * for 10 minutes; failures are rechecked on the next attempt.
  */
 let senderVerifiedAt = 0;
-async function senderIsVerified(apiKey: string, from: string): Promise<boolean> {
-  if (Date.now() - senderVerifiedAt < 10 * 60 * 1000) return true;
+async function checkSender(apiKey: string, from: string): Promise<"ok" | "unauthorized" | "unverified"> {
+  if (Date.now() - senderVerifiedAt < 10 * 60 * 1000) return "ok";
   const headers = { "api-key": apiKey, accept: "application/json" };
   const domain = from.split("@")[1]?.toLowerCase();
   try {
@@ -43,6 +43,19 @@ async function senderIsVerified(apiKey: string, from: string): Promise<boolean> 
       fetch("https://api.brevo.com/v3/senders", { headers, signal: AbortSignal.timeout(10_000) }),
       fetch("https://api.brevo.com/v3/senders/domains", { headers, signal: AbortSignal.timeout(10_000) }),
     ]);
+    if (sendersRes.status === 401 || domainsRes.status === 401) {
+      // Brevo answers 401 for an invalid key, and also when "Authorised IPs" is on and this server's IP
+      // isn't listed. Serverless hosts such as Vercel use changing IPs, so that setting blocks every request.
+      const detail = ((await sendersRes.json().catch(() => ({}))) as { message?: string }).message ?? "";
+      console.error(
+        `[contact] Brevo rejected the API key (401). ${
+          /IP address/i.test(detail)
+            ? "The request came from an IP address that isn't in Brevo's Authorised IPs list: turn off IP blocking in Brevo (Security › Authorised IPs)."
+            : "Check that BREVO_API_KEY is a valid, active API key."
+        }`,
+      );
+      return "unauthorized";
+    }
     const senders = sendersRes.ok
       ? (((await sendersRes.json()) as { senders?: { email?: string; active?: boolean }[] }).senders ?? [])
       : [];
@@ -53,9 +66,9 @@ async function senderIsVerified(apiKey: string, from: string): Promise<boolean> 
       senders.some((x) => x.active && x.email?.toLowerCase() === from.toLowerCase()) ||
       domains.some((d) => d.authenticated && d.domain_name?.toLowerCase() === domain);
     if (ok) senderVerifiedAt = Date.now();
-    return ok;
+    return ok ? "ok" : "unverified";
   } catch {
-    return false;
+    return "unverified";
   }
 }
 
@@ -180,7 +193,11 @@ export async function POST(request: Request) {
     `Sent from the contact form at ${siteConfig.url}/contact. Reply to this email to answer the sender.`,
   ].join("\n");
 
-  if (!(await senderIsVerified(apiKey, from))) {
+  const sender = await checkSender(apiKey, from);
+  if (sender === "unauthorized") {
+    return json(503, { ok: false, error: `The contact form isn’t available right now. ${fallback}` });
+  }
+  if (sender === "unverified") {
     console.error(
       `[contact] Sender ${from} is not a verified Brevo sender or authenticated domain; not sending. Verify it in Brevo (Senders, domains & dedicated IPs).`,
     );
