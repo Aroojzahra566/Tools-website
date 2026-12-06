@@ -18,6 +18,7 @@ const s = {
   points: "Percentage change versus percentage points",
   shopping: "Shopping discounts, worked step by step",
   everyday: "Everyday uses",
+  plusTest: "Why “200 + 10%” gives two different answers",
   calculator: "Using the Percentage Calculator",
   mistakes: "Common mistakes",
   faq: "Frequently asked questions",
@@ -332,10 +333,58 @@ export default function Page() {
         </li>
       </ul>
 
+      <h2 id="plus-test">{s.plusTest}</h2>
+      <p>
+        Adding a percentage looks like the simplest calculation, but the same keystrokes don’t give the same result
+        everywhere. On December 7, 2026 we typed “200 + 10%” into three places:
+      </p>
+      <div className="overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Where we typed it</th>
+              <th scope="col">Result</th>
+              <th scope="col">How it read “10%”</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Google Search calculator (200 + 10%)</td>
+              <td>220</td>
+              <td>10% of 200, added to 200</td>
+            </tr>
+            <tr>
+              <td>
+                Google Sheets (<code>=200+10%</code>)
+              </td>
+              <td>200.1</td>
+              <td>The number 0.1, added to 200</td>
+            </tr>
+            <tr>
+              <td>Our Percentage Calculator (“Add or subtract X% from Y”, 10 and 200)</td>
+              <td>220</td>
+              <td>10% of 200, added to 200</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Spreadsheets treat the percent sign as “divide by 100”, so <code>10%</code> is simply 0.1. To add 10% in Google
+        Sheets or Excel, multiply instead: <code>=200*(1+10%)</code> gave 220 in our test, and <code>=200*10%</code>{" "}
+        gave the 10% on its own (20). The same rule explains a related surprise: when we typed 0.125 and applied
+        percentage formatting, Sheets displayed 12.50%. The stored value is still 0.125.
+      </p>
+      <p>
+        The lesson: if a total from a spreadsheet looks almost unchanged after “adding a percentage”, check whether the
+        formula added 0.1 instead of 10% of the value.
+      </p>
+
       <h2 id="calculator">{s.calculator}</h2>
       <p>
         The <Link href="/percentage-calculator">Percentage Calculator</Link> has a separate panel for each calculation in
-        this guide: X% of Y, X as a percentage of Y (which also works for marks), increase, decrease and difference:
+        this guide: X% of Y, X as a percentage of Y (which also works for marks), increase, decrease and difference. Two
+        more panels add or subtract a percentage and work out the original value before a change, such as a price
+        before tax:
       </p>
       <ol>
         <li>Find the panel that matches your question, such as “What is X% of Y?”.</li>

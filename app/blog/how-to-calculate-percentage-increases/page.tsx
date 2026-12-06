@@ -18,6 +18,7 @@ const s = {
   backwards: "Working backwards from a percentage increase",
   years: "Increases over several years",
   excel: "Percentage increase in Excel and Google Sheets",
+  sheetsTest: "We typed the common mistakes into Google Sheets",
   difference: "Percentage increase versus percentage difference",
   check: "How to check your answer",
   mistakes: "Mistakes to watch for",
@@ -271,6 +272,70 @@ export default function Page() {
         </li>
       </ul>
       <p>These formulas work the same way in Microsoft Excel and Google Sheets.</p>
+
+      <h2 id="sheets-test">{s.sheetsTest}</h2>
+      <p>
+        To see what each mistake actually produces, on December 7, 2026 we typed these formulas into a new Google
+        Sheets spreadsheet, using a price that rose from 200 to 250 (a 25% increase). The results column shows exactly
+        what Sheets displayed before any formatting.
+      </p>
+      <div className="overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Formula typed</th>
+              <th scope="col">Sheets showed</th>
+              <th scope="col">What happened</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <code>=(250-200)/200</code>
+              </td>
+              <td>0.25</td>
+              <td>Correct. Format the cell as a percentage to see 25%</td>
+            </tr>
+            <tr>
+              <td>
+                <code>=250/200-1</code>
+              </td>
+              <td>0.25</td>
+              <td>Correct, using the multiplier method</td>
+            </tr>
+            <tr>
+              <td>
+                <code>=250-200/200</code>
+              </td>
+              <td>249</td>
+              <td>
+                Wrong: without brackets, Sheets divides first (200 ÷ 200 = 1) and then subtracts it from 250
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <code>=(250-200)/250</code>
+              </td>
+              <td>0.2</td>
+              <td>Wrong: divided by the new value, so it shows a 20% increase instead of 25%</td>
+            </tr>
+            <tr>
+              <td>
+                <code>=200*1.2*0.8</code>
+              </td>
+              <td>192</td>
+              <td>A 20% rise followed by a 20% fall leaves you 4% below where you started, not back at 200</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Two of these are easy to miss because the answer looks plausible. A missing bracket usually gives an obviously
+        wrong number like 249, but dividing by the wrong value gives 20% instead of 25%, which looks perfectly
+        reasonable. If you aren’t sure, check the result in the{" "}
+        <Link href="/percentage-calculator">Percentage Calculator</Link>: its percentage change panel gives 25% for 200
+        to 250.
+      </p>
 
       <h2 id="difference">{s.difference}</h2>
       <p>

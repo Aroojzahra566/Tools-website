@@ -18,6 +18,7 @@ const s = {
   sentence: "What is sentence case?",
   code: "camelCase, snake_case and kebab-case",
   apps: "Changing case in Word, Google Docs and Excel",
+  test: "Our test: four headings in Google Docs, Google Sheets and our converter",
   limits: "Words to check after converting",
   choose: "Title case or sentence case for headings?",
   faq: "Frequently asked questions",
@@ -327,6 +328,83 @@ export default function Page() {
         cases, which is where an online converter helps.
       </p>
 
+      <h2 id="test">{s.test}</h2>
+      <p>
+        To see how the built-in options compare in practice, on December 7, 2026 we typed four awkward headings into
+        Google Docs and applied <strong>Format › Text › Capitalization › Title Case</strong>, wrapped the same headings
+        in <code>=PROPER()</code> in Google Sheets, and converted them with our Case Converter’s Title Case. Each
+        heading targets a known problem: minor words, a brand name and an acronym, apostrophes, and text typed in
+        capitals.
+      </p>
+      <div className="overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Typed</th>
+              <th scope="col">Google Docs Title Case</th>
+              <th scope="col">
+                Google Sheets <code>PROPER</code>
+              </th>
+              <th scope="col">Our Title Case</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>the lord of the rings: the return of the king</td>
+              <td>The Lord Of The Rings: The Return Of The King</td>
+              <td>The Lord Of The Rings: The Return Of The King</td>
+              <td>The Lord of the Rings: The Return of the King</td>
+            </tr>
+            <tr>
+              <td>how to use an iPhone for NASA research</td>
+              <td>How To Use An Iphone For Nasa Research</td>
+              <td>How To Use An Iphone For Nasa Research</td>
+              <td>How to Use an iPhone for NASA Research</td>
+            </tr>
+            <tr>
+              <td>don’t stop: o’brien’s e-mail guide</td>
+              <td>Don’t Stop: O’brien’s E-Mail Guide</td>
+              <td>Don’T Stop: O’Brien’S E-Mail Guide</td>
+              <td>Don’t Stop: O’brien’s E-Mail Guide</td>
+            </tr>
+            <tr>
+              <td>WHY 10 TIPS ARE BETTER THAN 5</td>
+              <td>Why 10 Tips Are Better Than 5</td>
+              <td>Why 10 Tips Are Better Than 5</td>
+              <td>Why 10 Tips Are Better than 5</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>What the test showed:</p>
+      <ul>
+        <li>
+          <strong>Docs’ “Title Case” and Sheets’ PROPER both capitalize every word.</strong> Neither keeps “of”, “the”
+          or “to” lowercase, so neither produces title case in the AP, APA, Chicago or MLA sense.
+        </li>
+        <li>
+          <strong>Both lowercase the rest of every word.</strong> “iPhone” became “Iphone” and “NASA” became “Nasa”
+          in Docs and in Sheets, even though they were typed correctly. Our converter kept both.
+        </li>
+        <li>
+          <strong>PROPER capitalizes after every apostrophe.</strong> It produced “Don’T” and “O’Brien’S”. Docs got
+          “Don’t” right.
+        </li>
+        <li>
+          <strong>Names with an apostrophe need a manual fix in every tool.</strong> Docs and our converter both wrote
+          “O’brien’s”; only PROPER produced the correct “O’Brien”, and only because it capitalizes after every
+          apostrophe.
+        </li>
+        <li>
+          <strong>Our converter treats “than” as a minor word.</strong> Some style guides capitalize it, so check
+          comparisons such as “Better than” against the style you follow.
+        </li>
+      </ul>
+      <p>
+        Docs also changed the text as we typed: it capitalized the first letter of each line and turned straight
+        apostrophes into curly ones. Neither affected the comparison.
+      </p>
+
       <h2 id="limits">{s.limits}</h2>
       <p>Capitalization depends on meaning, which software can only guess. Check:</p>
       <ul>
@@ -346,6 +424,10 @@ export default function Page() {
         <li>
           <strong>Short adverbs.</strong> “Why Is It so Hard to Say No?” lowercases “so”, which here is an adverb that
           most styles capitalize.
+        </li>
+        <li>
+          <strong>Names with an apostrophe.</strong> “o’brien” becomes “O’brien”, not “O’Brien”. Fix names like this
+          by hand.
         </li>
         <li>
           <strong>Abbreviations with full stops.</strong> A full stop in “vs.” or “e.g.” looks like the end of a

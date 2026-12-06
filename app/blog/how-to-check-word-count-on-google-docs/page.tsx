@@ -13,6 +13,7 @@ const s = {
   mobile: "On an Android phone, iPhone or iPad",
   numbers: "What the numbers mean",
   excluded: "What Google Docs doesn’t count",
+  test: "Our test: eight tricky lines in Google Docs and our Word Counter",
   trouble: "Word count missing or wrong? Causes and fixes",
   report: "Which number to report for a word limit",
   compare: "Google Docs versus a standalone word counter",
@@ -181,8 +182,122 @@ export default function Page() {
       </p>
       <p>
         Also remember that word counters don’t all split words the same way. Hyphenated words, numbers such as “9:30”,
-        web addresses and symbols can be counted differently by different tools, so a small difference between Google
-        Docs and another counter is normal.
+        web addresses and symbols can be counted differently by different tools. Our test below shows how large the
+        difference can be.
+      </p>
+
+      <h2 id="test">{s.test}</h2>
+      <p>
+        On December 7, 2026 we typed eight lines into a new Google Doc in Chrome. Each line targets one thing word
+        counters disagree about. We read Docs’ count for each line by selecting it and pressing <kbd>⌘</kbd> +{" "}
+        <kbd>Shift</kbd> + <kbd>C</kbd>, then typed the same lines into our{" "}
+        <Link href="/word-counter">Word Counter</Link> in the same browser.
+      </p>
+      <div className="overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Test line</th>
+              <th scope="col">Google Docs</th>
+              <th scope="col">Our Word Counter</th>
+              <th scope="col">Why they differ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>The quick brown fox jumps over the lazy dog.</td>
+              <td>9</td>
+              <td>9</td>
+              <td>Plain prose: no difference</td>
+            </tr>
+            <tr>
+              <td>A well-known, state-of-the-art, up-to-date tool.</td>
+              <td>5</td>
+              <td>11</td>
+              <td>Docs keeps each hyphenated word whole; we count each part</td>
+            </tr>
+            <tr>
+              <td>Meet at 9:30 or 10.45 and bring $1,250.50 for 3 people.</td>
+              <td>15</td>
+              <td>12</td>
+              <td>
+                Docs split all three numbers at the colon, point and comma (9 + 30, 10 + 45, 1 + 250 + 50); we split
+                only “9:30”
+              </td>
+            </tr>
+            <tr>
+              <td>Visit https://www.quicktoolsworld.com/word-counter or email support@quicktoolsworld.com today.</td>
+              <td>12</td>
+              <td>13</td>
+              <td>Both tools break the web address and email address into several words</td>
+            </tr>
+            <tr>
+              <td>One word—another word – a third - a fourth.</td>
+              <td>7</td>
+              <td>8</td>
+              <td>Docs read “word—another” (an em dash with no spaces) as one word</td>
+            </tr>
+            <tr>
+              <td>I’m sure it’s the students’ choice, isn’t it?</td>
+              <td>8</td>
+              <td>8</td>
+              <td>Contractions count as one word in both</td>
+            </tr>
+            <tr>
+              <td>Emoji test 👍 🎉 done.</td>
+              <td>5</td>
+              <td>3</td>
+              <td>Docs counted each emoji as a word; we don’t</td>
+            </tr>
+            <tr>
+              <td>C++ and C# / Node.js &amp; React (v19) are listed.</td>
+              <td>9</td>
+              <td>9</td>
+              <td>Same total</td>
+            </tr>
+            <tr>
+              <th scope="row">Whole document</th>
+              <td>
+                <strong>70</strong>
+              </td>
+              <td>
+                <strong>73</strong>
+              </td>
+              <td>The line differences partly cancel out</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>What the test showed:</p>
+      <ul>
+        <li>
+          <strong>Ordinary sentences gave identical counts.</strong> Every difference came from hyphens, numbers with
+          punctuation, dashes, emoji or links.
+        </li>
+        <li>
+          <strong>Hyphens made the biggest single difference.</strong> One line of hyphenated words was 5 words in Docs
+          and 11 in our counter. Text full of compounds such as “long-term” or “evidence-based” will count higher in
+          our tool than in Docs.
+        </li>
+        <li>
+          <strong>Docs splits numbers that contain punctuation.</strong> “$1,250.50” counted as three words in Docs. A
+          report with many figures, times or prices can therefore count higher in Docs.
+        </li>
+        <li>
+          <strong>Characters differed for two exact reasons.</strong> Docs showed 397 characters and our counter 402.
+          We count each of the seven line breaks as a character and Docs doesn’t (402 − 7 = 395); Docs counts each of
+          the two emoji as two characters and we count them as one (395 + 2 = 397). Without spaces, the figures were
+          342 in Docs and 340 in our counter: the same two emoji.
+        </li>
+        <li>
+          <strong>Docs changed the text as we typed.</strong> It turned straight apostrophes into curly ones and made
+          “Node.js” into a link. Neither changed the count, but text copied out of Docs isn’t always exactly what you
+          typed.
+        </li>
+      </ul>
+      <p>
+        The practical rule: for normal prose the two counts match, so use whichever is convenient. For text with many
+        hyphens, figures or emoji, check the count in the tool your limit is measured with.
       </p>
 
       <h2 id="trouble">{s.trouble}</h2>
@@ -251,7 +366,7 @@ export default function Page() {
         </li>
         <li>
           <strong>How strict is the limit?</strong> If the limit is a maximum, aim a little under it, because different
-          counters can disagree by a few words on the same text. Our{" "}
+          counters can disagree by a few words on the same text (3 words on our 70-word test document above). Our{" "}
           <Link href="/blog/how-to-count-words-and-characters#test">test of four real texts</Link> shows how large that
           gap can be for technical writing.
         </li>

@@ -36,7 +36,7 @@ export const tools: readonly Tool[] = [
     metaTitle: "Word Counter – Free Word Count & Character Counter Online",
     h1: "Free Online Word Counter",
     metaDescription:
-      "Free word count counter: paste text or open a PDF to count words, characters and sentences, find repeated words, and exclude bracketed text.",
+      "Free online word counter: paste text or open a PDF to count words, characters and sentences, find repeated words, and leave out bracketed text.",
     keywords: ["word count", "character count", "characters", "letters", "length", "essay", "reading time", "text", "writing", "words", "pdf", "word frequency", "repeated words", "brackets", "parentheses", "manuscript", "book"],
     related: ["case-converter", "password-generator", "percentage-calculator"],
   },

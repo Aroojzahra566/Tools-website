@@ -69,24 +69,24 @@ export const posts: readonly Post[] = [
     title: "How to Calculate Percentage Increase: Formula, Examples and Calculator",
     metaTitle: "How to Calculate Percentage Increase, With Calculator",
     description:
-      "Work out a percentage increase in three steps or with the calculator, with price, pay, exam and sales examples, yearly growth, Excel formulas and answer checks.",
+      "Work out a percentage increase in three steps, with price, pay and sales examples, yearly growth, and five spreadsheet formulas we tested in Google Sheets.",
     published: "2026-11-06",
-    updated: "2026-11-28",
-    readingMinutes: 7,
+    updated: "2026-12-07",
+    readingMinutes: 8,
     tool: "percentage-calculator",
-    checks: ["Recalculated all worked examples, practice answers and the CAGR example independently in Python.", "Tested the embedded calculator with normal values, a zero starting value and text input."],
+    checks: ["Recalculated all worked examples, practice answers and the CAGR example independently in Python.", "Typed five correct and incorrect percentage-increase formulas into Google Sheets on December 7, 2026 and recorded what each one displayed.", "Tested the embedded calculator with normal values, a zero starting value and text input."],
   },
   {
     slug: "how-to-check-word-count-on-google-docs",
     title: "How to Check Word Count on Google Docs (Computer, Phone and Tablet)",
     metaTitle: "How to Check Word Count on Google Docs: Shortcut and Steps",
     description:
-      "Find the word count in Google Docs on a computer or phone, count a selection, keep a live count, and fix a count that is missing or looks wrong.",
+      "Find the word count in Google Docs on a computer or phone, count a selection, fix a wrong count, and see our test of where Docs and other counters disagree.",
     published: "2026-11-06",
-    updated: "2026-12-01",
-    readingMinutes: 8,
+    updated: "2026-12-07",
+    readingMinutes: 10,
     tool: "word-counter",
-    checks: ["Checked every step against Google’s Docs word count and keyboard shortcut help pages on December 1, 2026.", "We haven’t run our own side-by-side test inside Google Docs; behaviour Google doesn’t document, such as document tabs, isn’t described as fact."],
+    checks: ["Typed eight test lines into a new Google Doc on December 7, 2026 and recorded Docs’ word and character counts for the whole document and for each line selected on its own.", "Typed the same lines into our Word Counter in Chrome and compared the results line by line.", "Checked every step against Google’s Docs word count and keyboard shortcut help pages. Behaviour we didn’t test and Google doesn’t document, such as document tabs, isn’t described as fact."],
   },
   {
     slug: "online-character-counter",
@@ -155,10 +155,10 @@ export const posts: readonly Post[] = [
     description:
       "Learn how to calculate a percentage of a number, exam marks, increases, decreases and percentage points, with simple formulas and worked examples.",
     published: "2026-10-22",
-    updated: "2026-12-01",
-    readingMinutes: 9,
+    updated: "2026-12-07",
+    readingMinutes: 10,
     tool: "percentage-calculator",
-    checks: ["Recalculated every worked example, including the weighted-percentage examples, independently in Python.", "Checked that each calculator panel named in the guide exists and gives the stated result."],
+    checks: ["Recalculated every worked example, including the weighted-percentage examples, independently in Python.", "Typed “200 + 10%” into Google Search’s calculator, Google Sheets and our Percentage Calculator on December 7, 2026 and recorded each result.", "Checked that each calculator panel named in the guide exists and gives the stated result."],
   },
   {
     slug: "how-to-count-words-and-characters",
@@ -177,12 +177,12 @@ export const posts: readonly Post[] = [
     title: "Capitalization Converter Guide: Title Case, Sentence Case and More",
     metaTitle: "Capitalization and Title Case Converter: How It Works",
     description:
-      "How a capitalization converter handles title case, sentence case, camelCase and snake_case, where AP, APA, Chicago and MLA differ, and which words to check.",
+      "How title case, sentence case and camelCase converters work, and our test of Google Docs, Google Sheets and our converter on four tricky headings.",
     published: "2026-10-31",
-    updated: "2026-12-01",
-    readingMinutes: 8,
+    updated: "2026-12-07",
+    readingMinutes: 9,
     tool: "case-converter",
-    checks: ["Generated every before-and-after example with the Case Converter’s own code, including acronyms, iPhone-style names and programming cases.", "Style-guide differences are summarised here and checked in detail in our title capitalization guide."],
+    checks: ["Applied Google Docs’ Title Case and Google Sheets’ PROPER function to four test headings on December 7, 2026 and compared them with our Case Converter.", "Generated every before-and-after example with the Case Converter’s own code, including acronyms, iPhone-style names and programming cases.", "Style-guide differences are summarised here and checked in detail in our title capitalization guide."],
   },
 ];
 
